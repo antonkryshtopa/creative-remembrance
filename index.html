@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Creative Remembrance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=VT323&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, archival, tender — the Figma layouts untouched, only seen through glass
+   IDEA: the whole site is a broadcast on an old JVC tube set; menu items are channels
+   PICTURE: the cut-out green TV from the design, showing a different scene on every channel
+   COLOUR and TYPE: paper texture on white, ink black, rose #bf8997, sage #b3cac4; Times New Roman; VT323 for the on-screen display
+   LAYOUT: fluid — Figma's 1920 grid in --u units (1u = 1/1920 of screen width); reading text never drops below 16px */
+:root{color-scheme:light;--ink:#000;--rose:#bf8997;--sage:#b3cac4;--osd:#5dff7a}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0a0a09;overflow:hidden}
+body{font-family:"Times New Roman",Times,"Liberation Serif",serif;color:var(--ink)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block}
+h1,h2,h3{font-weight:400}
+
+/* ---------- the tube ---------- */
+.crt{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,#1b1b19,#080807 70%);--r:32px/38px}
+.power{position:absolute;inset:0;overflow:hidden;isolation:isolate;animation:on 1.5s cubic-bezier(.2,.7,.2,1) both}
+.tube{position:absolute;inset:0;z-index:0;overflow:hidden;background:#e4e0df;--bgo:1;--k:1;--u:calc(var(--k) * 1px)}
+.tube::before{content:"";position:absolute;inset:0;background:url(assets/paper.jpg) center/cover;opacity:var(--bgo);transition:opacity .4s}
+.stage{position:absolute;inset:0;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+.stage::-webkit-scrollbar{display:none}
+/* corners: the dark colour outside the rounded glass is the same one the edge gradient fades into, ramped so there is no seam */
+.edge{border-radius:var(--r);--ec:8,8,7;box-shadow:0 0 0 160px rgb(var(--ec)),inset 0 0 6px 2px rgba(var(--ec),.85),inset 0 0 22px 6px rgba(var(--ec),.42),inset 0 0 90px 18px rgba(var(--ec),.26)}
+.flat .crt .power{border-radius:0}
+
+/* ---------- languages: one block per language, only the current one shows ---------- */
+html[data-lang=en] [data-l]:not([data-l=en]),html[data-lang=de] [data-l]:not([data-l=de]),html[data-lang=uk] [data-l]:not([data-l=uk]){display:none!important}
+.bt{display:flex;flex-direction:column;gap:inherit}
+
+/* ---------- pages ---------- */
+.page{display:none;position:relative;width:100%}
+.page.on{display:block}
+.sec{height:max(100%,calc(1080 * var(--u)))}
+.sec.team{height:max(100%,calc(1846 * var(--u)))}
+.stage p,.stage a,.stage h1,.stage h2,.stage h3,.stage span,.stage dt,.stage dd{text-shadow:-.3px 0 rgba(255,0,40,.08),.3px 0 rgba(0,110,255,.08)}
+.flat .stage *{text-shadow:none!important}
+.paras{display:flex;flex-direction:column;gap:max(12px,calc(12 * var(--u)));font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+
+/* shared section header (Figma "Row | Header") */
+.head{position:absolute;left:calc(32 * var(--u));top:calc(32 * var(--u));width:calc(1856 * var(--u));display:flex;gap:calc(16 * var(--u));align-items:flex-start;z-index:2}
+.head.static{position:relative;left:auto;top:auto;width:auto;padding:calc(32 * var(--u)) calc(32 * var(--u)) 0}
+.head>div{flex:1;display:flex;gap:calc(16 * var(--u));align-items:center}
+.logo{flex:1;font-size:max(20px,calc(24 * var(--u)));font-style:italic;white-space:nowrap}
+.lang{flex:1;display:flex;gap:max(14px,calc(16 * var(--u)));font-size:max(18px,calc(22 * var(--u)))}
+.lang a.on{font-weight:700;font-style:italic}
+@media (hover:hover){.lang a:hover,.nav a:hover,.insta:hover,.logo:hover,.imp a:hover,.back:hover{color:var(--rose)}}
+.lead{flex:1;font-size:max(30px,calc(46 * var(--u)));line-height:1.1;letter-spacing:-.02em;text-indent:calc(160 * var(--u))}
+.lead i{font-style:italic}
+.row{position:absolute;left:calc(32 * var(--u));top:calc(483 * var(--u));width:calc(1856 * var(--u));z-index:2}
+.bar{position:relative;display:flex;align-items:flex-end;min-height:max(43px,calc(44 * var(--u)))}
+.menu{display:flex;justify-content:space-between;align-items:center;gap:32px;width:calc(919 * var(--u));min-width:max-content;
+  font-size:max(17px,calc(18 * var(--u)));line-height:1.35;white-space:nowrap}
+.nav{display:flex;gap:max(24px,calc(56 * var(--u)))}
+.nav a.on{color:var(--rose);font-weight:700;font-style:italic}
+.tl{position:absolute;right:calc(100% - 1232 * var(--u));bottom:0;display:flex;flex-direction:column;align-items:flex-end;text-align:right;
+  font-size:max(16px,calc(16 * var(--u)));line-height:1.35;white-space:nowrap}
+.tl b{font-style:italic}
+@media (max-width:1199px){.tl{position:static;margin-left:56px}}
+.tvbox{position:absolute;right:0;top:calc(205 * var(--u));width:calc(484 * var(--u));height:calc(470 * var(--u));overflow:hidden;pointer-events:none}
+.tvbox img{width:100%;height:auto;filter:drop-shadow(-1px 0 rgba(255,0,30,.18)) drop-shadow(1px 0 rgba(0,90,255,.18))}
+.flat .tvbox img{filter:none}
+.imp{position:absolute;left:calc(32 * var(--u));right:calc(32 * var(--u));bottom:calc(32 * var(--u));display:flex;justify-content:space-between;
+  font-size:max(17px,calc(18 * var(--u)));line-height:1.35}
+.imp.flow{position:static;margin:calc(104 * var(--u)) calc(32 * var(--u)) 0;padding-bottom:calc(32 * var(--u))}
+
+/* home */
+.cols{position:absolute;left:calc(32 * var(--u));top:calc(483 * var(--u) + max(43px,calc(44 * var(--u))) + max(20px,calc(25 * var(--u))));
+  display:flex;gap:max(16px,calc(16 * var(--u)));font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+.cols p{width:max(330px,calc(452 * var(--u)))}
+
+/* participants */
+.plist{position:absolute;left:calc(32 * var(--u));right:calc(32 * var(--u));bottom:calc(80 * var(--u));display:flex;flex-wrap:wrap;justify-content:center;
+  gap:calc(12 * var(--u)) calc(36 * var(--u));font-size:max(30px,calc(56 * var(--u)));line-height:1;letter-spacing:-.02em;white-space:nowrap}
+.plist a{transition:opacity .2s}
+.plist a:nth-child(even){font-style:italic}
+.plist a:not([href]){cursor:default}
+.plist a.hot{opacity:0}
+.pov{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .25s;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);background:rgba(255,255,255,.01)}
+.pov.show{opacity:1}
+.pov figure{position:absolute;left:50%;top:50%;width:calc(608 * var(--u));height:calc(780 * var(--u));transform:translate(-50%,-50%)}
+.pov img{width:100%;height:100%;object-fit:cover}
+.pov figcaption{position:absolute;left:calc(397 * var(--u));top:calc(658 * var(--u));color:#fff;font-style:italic;font-size:max(30px,calc(56 * var(--u)));
+  line-height:1;letter-spacing:-.02em;white-space:nowrap;text-shadow:0 0 12px rgba(0,0,0,.25)}
+
+/* discussion group */
+.dhd{position:absolute;width:calc(764 * var(--u));display:block}
+.dhd.one{left:calc(32 * var(--u));top:calc(672 * var(--u))}
+.dhd.two{left:calc(578 * var(--u));top:calc(848 * var(--u))}
+.dhd.three{left:calc(1124 * var(--u));top:calc(1024 * var(--u))}
+.sec.discussion{height:max(100%,calc(1296 * var(--u)))}
+.dhd .q{display:block;font-size:max(24px,calc(36 * var(--u)));line-height:1.1;letter-spacing:-.02em;text-indent:calc(160 * var(--u))}
+.dhd .who{position:absolute;left:0;top:calc(6 * var(--u));font-style:italic;font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+a.dhd:hover .q{color:var(--rose)}
+.detail .head .lead{text-indent:calc(160 * var(--u))}
+.dbody{display:flex;gap:calc(16 * var(--u));padding:0 calc(32 * var(--u));margin-top:calc(64 * var(--u))}
+.speaker{flex:1;display:flex;flex-direction:column;gap:calc(24 * var(--u))}
+.speaker figure{width:calc(296 * var(--u));height:calc(380 * var(--u))}
+.speaker.no-photo{padding-top:calc(6 * var(--u))}
+.speaker img{width:100%;height:100%;object-fit:cover}
+.sname{font-style:italic;font-size:max(28px,calc(40 * var(--u)));line-height:1;letter-spacing:-.02em}
+.dright{flex:1;display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.rte{width:max(460px,calc(608 * var(--u)));display:flex;flex-direction:column;gap:calc(32 * var(--u))}
+.h3c{display:flex;flex-direction:column;gap:calc(24 * var(--u))}
+.rte h3,.questions p{font-style:italic;font-size:max(20px,calc(24 * var(--u)));line-height:1.2}
+.questions{display:flex;flex-direction:column}
+.questions p{width:max(230px,calc(296 * var(--u)));margin-bottom:calc(-12 * var(--u))}
+.questions p.wide{width:max(340px,calc(452 * var(--u)))}
+.questions .qr{align-self:flex-end;text-align:right}
+.dtl{display:flex;flex-direction:column;align-items:flex-end;text-align:right;font-size:max(16px,calc(16 * var(--u)));line-height:1.35;white-space:nowrap}
+.dtl b{font-style:italic}
+
+/* team */
+.member{position:absolute;left:calc(var(--x) * var(--u));top:calc(var(--y) * var(--u));width:calc(296 * var(--u));display:flex;flex-direction:column;gap:calc(16 * var(--u))}
+.member.right{align-items:flex-end}
+.member.open{z-index:3}
+.photo{display:block;width:100%;height:calc(380 * var(--u))}
+.photo img{width:100%;height:100%;object-fit:cover;transition:filter .2s}
+.photo:hover img{filter:brightness(1.06) contrast(1.05)}
+.photo:focus-visible,.close:focus-visible,.pj-btn:focus-visible,.switch:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+.mname{width:calc(296 * var(--u));font-size:max(17px,calc(18 * var(--u)));line-height:1.35}
+.bio{position:relative;width:max(340px,calc(452 * var(--u)));height:max(300px,calc(380 * var(--u)));overflow:auto;scrollbar-width:thin;
+  padding:max(56px,calc(64 * var(--u))) calc(24 * var(--u)) calc(24 * var(--u));background:var(--sage);display:flex;flex-direction:column;gap:max(8px,calc(8 * var(--u)));
+  font-size:max(16px,calc(16 * var(--u)));line-height:1.35;isolation:isolate}
+.bio::before{content:"";position:absolute;inset:0;background:url(assets/paper.jpg) center/cover;opacity:.3;z-index:-1}
+.bio[hidden]{display:none}
+.bio a{text-decoration:underline}
+.close{position:sticky;top:calc(-1 * max(56px,calc(64 * var(--u))));align-self:flex-end;margin:calc(-1 * max(56px,calc(64 * var(--u)))) calc(-24 * var(--u)) 0 0;
+  flex:none;width:max(36px,calc(40 * var(--u)));height:max(36px,calc(40 * var(--u)));background:#d4d3c2 url(assets/close.svg) center/16px no-repeat}
+.close+*{margin-top:max(16px,calc(24 * var(--u)))}
+.member.open .photo{display:none}
+
+/* project pages */
+.project{padding:0 calc(32 * var(--u)) calc(32 * var(--u))}
+.phead{position:sticky;top:0;z-index:3;display:flex;gap:calc(16 * var(--u));align-items:flex-start;margin:0 calc(-32 * var(--u));padding:0 calc(32 * var(--u))}
+.phead .back{flex:1;padding-top:calc(32 * var(--u));font-size:max(20px,calc(24 * var(--u)));font-style:italic}
+.langbar{width:calc(920 * var(--u));flex:none}
+.langbar nav{width:calc(764 * var(--u));min-width:max-content;display:flex;justify-content:space-between;gap:24px;padding:calc(32 * var(--u));background:var(--sage);
+  font-size:max(18px,calc(24 * var(--u)));white-space:nowrap}
+.langbar a.on{font-weight:700;font-style:italic}
+.langbar a:hover{color:#fff}
+.pbody{display:flex;gap:calc(16 * var(--u));margin-top:calc(104 * var(--u));align-items:flex-start}
+.pj-left{flex:1;position:sticky;top:calc(140 * var(--u));display:flex;flex-direction:column;gap:calc(40 * var(--u))}
+.pj-left .paras{width:max(340px,calc(452 * var(--u)))}
+.pj-name,.pj-title{font-style:italic;font-size:max(40px,calc(64 * var(--u)));line-height:1;letter-spacing:-.02em}
+.pj-name{white-space:nowrap}
+.pj-body{flex:1;width:calc(764 * var(--u));max-width:calc(920 * var(--u));display:flex;flex-direction:column;gap:calc(72 * var(--u))}
+.pj-body{flex:0 0 calc(920 * var(--u));padding-right:calc(156 * var(--u))}
+.pj-title-row{display:flex;justify-content:space-between;align-items:flex-start;gap:24px}
+.pj-title-row.end{align-items:flex-end}
+.pj-title{width:calc(260 * var(--u));min-width:min-content}
+.pj-title.wide{width:calc(340 * var(--u))}
+.pj-title.nowrap{width:auto;white-space:nowrap}
+.pj-meta{width:max(200px,calc(260 * var(--u)));min-height:calc(192 * var(--u));display:flex;flex-direction:column;justify-content:space-between;text-align:right;
+  font-size:max(17px,calc(18 * var(--u)));line-height:1.35}
+.end .pj-meta{min-height:0;justify-content:flex-end}
+.pj-btn{align-self:flex-start;margin-top:calc(-32 * var(--u));background:#270f20;color:#fff;font-style:italic;font-size:max(18px,calc(20 * var(--u)));line-height:1.35;
+  padding:calc(12 * var(--u)) calc(32 * var(--u));transition:background .2s}
+.pj-btn:hover{background:var(--rose)}
+.pj-gallery{position:relative}
+.pj-img{margin:0;overflow:hidden;width:100%}
+.pj-img img{width:100%;height:100%;object-fit:cover}
+.pj-aside{position:absolute;left:calc(-312 * var(--u));top:calc(162 * var(--u));width:calc(296 * var(--u))}
+.pj-gallery.mid .pj-aside{top:50%;transform:translateY(-50%)}
+.pj-aside.small{left:calc(-207 * var(--u));width:calc(191 * var(--u))}
+.pj-quote{font-size:max(30px,calc(46 * var(--u)));line-height:1.1;letter-spacing:-.02em;text-indent:calc(150 * var(--u))}
+.pj-quote i{font-style:italic}
+.pj-stack{display:flex;flex-direction:column;gap:calc(12 * var(--u))}
+.credits{display:flex;gap:calc(16 * var(--u));font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+.credits>div{flex:1;display:flex;flex-direction:column;gap:calc(12 * var(--u))}
+.cr-h{font-weight:700;font-style:italic}
+.credits dl div{display:flex;gap:12px}
+.credits dt{font-style:italic}
+.pj-note{font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+.project .imp.flow{margin:calc(128 * var(--u)) 0 0;padding-bottom:0}
+
+/* impressum: plain legal text in the right-hand column */
+.imp-body{margin:calc(64 * var(--u)) 0 0 calc(968 * var(--u));width:max(440px,calc(608 * var(--u)));display:flex;flex-direction:column;gap:max(14px,calc(16 * var(--u)));
+  font-size:max(16px,calc(16 * var(--u)));line-height:1.45}
+.imp-h{font-style:italic;font-size:max(20px,calc(24 * var(--u)));line-height:1.2;margin-top:max(16px,calc(24 * var(--u)))}
+.imp-body a{text-decoration:underline}
+.detail.impressum .imp.flow{margin-top:calc(104 * var(--u))}
+
+/* barcamp */
+.barcamp>*:not(.head){margin-top:calc(var(--gap) * var(--u))}
+.bc-lead{font-size:max(28px,calc(40 * var(--u)));line-height:1.15}
+.bc-col{margin-left:calc(968 * var(--u));width:max(440px,calc(608 * var(--u)))}
+.bc-h3{font-style:italic;font-size:max(20px,calc(24 * var(--u)));line-height:1.2}
+.bc-cluster{position:relative;height:calc(613 * var(--u))}
+.bc-img{margin:0;overflow:hidden}
+.bc-img img{width:100%;height:100%;object-fit:cover}
+.bc-cluster .main{position:absolute;left:calc(500 * var(--u));top:0;width:calc(920 * var(--u));height:calc(613 * var(--u))}
+.bc-cluster .side{position:absolute;top:calc(104 * var(--u));width:calc(608 * var(--u));height:calc(405 * var(--u))}
+.bc-cluster .l{left:calc(32 * var(--u))}.bc-cluster .r{left:calc(1280 * var(--u))}
+.bc-img.wide{margin-left:calc(var(--x) * var(--u));width:calc(920 * var(--u));aspect-ratio:920/613}
+.cities{display:flex;flex-direction:column;width:max(240px,calc(296 * var(--u)));margin-top:max(24px,calc(32 * var(--u)))}
+.cities p{font-style:italic;font-size:max(20px,calc(24 * var(--u)));line-height:1.2;margin-bottom:calc(-12 * var(--u));padding-left:calc(var(--pl,0) * var(--u))}
+.cities p:last-child{margin-bottom:0}
+.cities p.r{width:calc(var(--w) * var(--u));text-align:right}
+.bc-quote{position:relative;margin-left:calc(968 * var(--u));width:max(500px,calc(764 * var(--u)))}
+.bc-quote .who{position:absolute;left:0;top:calc(6 * var(--u));font-style:italic;font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+.bc-quote p{font-size:max(24px,calc(32 * var(--u)));line-height:1.1;letter-spacing:-.02em;text-indent:calc(160 * var(--u))}
+.barcamp .imp.flow{margin-top:calc(104 * var(--u))}
+
+/* (unused) no signal */
+.nosig{position:absolute;left:0;right:0;top:calc(640 * var(--u));text-align:center;font:max(56px,calc(110 * var(--u)))/1 VT323,"Courier New",monospace;color:var(--osd);
+  text-shadow:0 0 10px rgba(93,255,122,.8),0 0 2px #000;animation:blink 1.2s steps(1) infinite}
+.nosig small{display:block;font-size:.4em;letter-spacing:2px;margin-top:10px}
+@keyframes blink{50%{opacity:.35}}
+
+/* video window (trailer) */
+.vmodal{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(16px,4vw,72px);background:rgba(8,8,7,.82);animation:vin .3s ease both}
+.vmodal[hidden]{display:none}
+.vbox{position:relative;width:min(100%,calc((100vh - 140px) * 1560 / 1080),1200px)}
+.vbox video{display:block;width:100%;aspect-ratio:1560/1080;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vclose{position:absolute;right:0;top:-48px;width:40px;height:40px;background:#d4d3c2 url(assets/close.svg) center/16px no-repeat}
+.vclose:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+@keyframes vin{from{opacity:0}}
+button.pj-btn{font-family:inherit;cursor:pointer}
+
+/* on-screen display */
+.osd{position:absolute;z-index:6;right:calc(72 * var(--u));bottom:calc(60 * var(--u));font:max(44px,calc(76 * var(--u)))/1 VT323,"Courier New",monospace;color:var(--osd);text-align:right;
+  text-shadow:0 0 8px rgba(93,255,122,.8),0 0 2px #000,3px 3px 0 rgba(0,0,0,.35);opacity:0;transition:opacity .25s;pointer-events:none}
+.osd small{display:block;font-size:.53em;letter-spacing:2px;margin-top:6px}
+.osd.show{opacity:1}
+
+/* ---------- glass layers ---------- */
+.fx{position:absolute;inset:0;pointer-events:none}
+.scan{background:repeating-linear-gradient(to bottom,rgba(5,7,14,.08) 0 1px,transparent 1px 3px)}
+.mask{background:repeating-linear-gradient(90deg,rgba(255,0,0,.02) 0 1px,rgba(0,255,0,.02) 1px 2px,rgba(0,80,255,.02) 2px 3px)}
+.noise{width:100%;height:100%;opacity:.035;mix-blend-mode:overlay}
+.noise.storm{opacity:.95;mix-blend-mode:normal}
+.nosignal .noise{opacity:.22;mix-blend-mode:normal}
+.roll{background:linear-gradient(to bottom,transparent,rgba(255,255,255,.03) 45%,rgba(255,255,255,.05) 50%,transparent);height:22%;animation:roll 8s linear infinite}
+.flick{background:#000;animation:flick 5s steps(1) infinite}
+.vig{background:radial-gradient(ellipse 75% 70% at 50% 48%,rgba(255,250,235,.06),transparent 60%),
+  radial-gradient(ellipse 120% 115% at 50% 50%,transparent 62%,rgba(0,0,0,.16) 100%)}
+.glass{background:radial-gradient(ellipse 60% 40% at 22% 8%,rgba(255,255,255,.07),transparent 70%),linear-gradient(165deg,rgba(255,255,255,.04),transparent 40%)}
+.flat .fx,.flat .osd{display:none}
+
+@keyframes on{0%{transform:scale(.004,.003);filter:brightness(8)}20%{transform:scale(1,.004);filter:brightness(6)}
+  48%{transform:scale(1,1);filter:brightness(1.9) contrast(1.2)}100%{transform:none;filter:none}}
+@keyframes roll{from{transform:translateY(-30%)}to{transform:translateY(480%)}}
+@keyframes flick{0%{opacity:0}31%{opacity:.015}32%{opacity:0}66%{opacity:.01}67%{opacity:0}88%{opacity:.02}89%{opacity:0}}
+.jolt .stage{animation:jolt .45s steps(6) both}
+@keyframes jolt{0%{translate:0 0}20%{translate:-14px 6px}40%{translate:10px -30px}60%{translate:-6px 18px}80%{translate:4px -4px}100%{translate:0 0}}
+
+/* ---------- power switch ---------- */
+.switch{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:5;width:44px;height:44px;opacity:.75;border-radius:50%;border:1px solid #333;background:#151513;
+  color:#8f8a85;font:22px/1 "Times New Roman",serif;display:grid;place-items:center}
+.switch:hover{color:#ddd;opacity:1}
+.switch[aria-pressed=false]{color:var(--rose)}
+.flat .crt{background:#fff}
+
+/* small laptops and landscape tablets: project pages keep two columns, side images join the flow */
+@media (min-width:900px) and (max-width:1279px){
+  .pj-left{padding-right:24px}
+  .pj-left .paras{width:auto}
+  .pj-body{padding-right:0}
+  .pj-title,.pj-title.wide{width:auto;max-width:62%}
+  .pj-gallery{display:flex;flex-direction:column;gap:12px}
+  .pj-aside,.pj-aside.small,.pj-gallery.mid .pj-aside{position:static;transform:none;width:48%;align-self:flex-end}
+  .pj-aside.small{width:30%}
+}
+
+/* ================= phone & small tablet: one column, after the Figma mobile frames (393 wide, 12px margins) ================= */
+@media (max-width:899px){
+  .crt{--r:20px/24px}
+  .edge{box-shadow:0 0 0 120px rgb(var(--ec)),inset 0 0 4px 1px rgba(var(--ec),.8),inset 0 0 14px 4px rgba(var(--ec),.36),inset 0 0 44px 8px rgba(var(--ec),.22)}
+  .scan{background:repeating-linear-gradient(to bottom,rgba(5,7,14,.065) 0 1px,transparent 1px 3px)}
+  .stage p,.stage a,.stage h1,.stage h2,.stage h3,.stage span,.stage dt,.stage dd{text-shadow:none}
+
+  /* section pages become a flowing column */
+  .sec,.sec.team,.sec.discussion{height:auto;min-height:100%;flex-direction:column;padding:16px 14px 0}
+  .sec.on{display:flex}
+  .sec>*{order:4}
+  .sec>.head{order:1}.sec>.tvbox{order:2}.sec>.row{order:3}.sec>.imp{order:9}
+  .head,.row{position:static;width:auto}
+  .head{flex-direction:column;gap:0}
+  .head>div{width:100%;justify-content:space-between}
+  .logo{flex:none;font-size:20px}
+  .lang{flex:none;gap:14px;font-size:17px}
+  .lead{font-size:clamp(24px,6.6vw,30px);line-height:1.15;text-indent:24%;margin-top:clamp(64px,22vw,110px)}
+  .tvbox{position:relative;top:auto;align-self:flex-end;width:52%;max-width:300px;height:auto;aspect-ratio:484/470;margin:24px -14px 0 0}
+  .row{margin-top:28px}
+  .bar{display:block;min-height:0}
+  .menu{display:grid;grid-template-columns:1fr auto;align-items:start;width:auto;min-width:0;font-size:17px;line-height:1.5}
+  .nav{flex-direction:column;gap:0}
+  .tl,.tl[class]{position:absolute;right:0;bottom:2px;margin:0;font-size:15px;line-height:1.3}
+  .imp,.imp.flow{position:static;margin:auto 0 0;padding:48px 0 calc(70px + env(safe-area-inset-bottom));font-size:16px}
+  .detail .imp.flow,.project .imp.flow,.barcamp .imp.flow{margin-top:56px;padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+
+  /* home */
+  .cols{position:static;flex-direction:column;gap:12px;margin-top:32px;font-size:16px}
+  .cols p{width:auto}
+
+  /* participants */
+  .plist{position:static;margin-top:36px;gap:8px 18px;font-size:clamp(28px,7.6vw,34px)}
+  .pov{pointer-events:auto;cursor:pointer}
+  .pov:not(.show){pointer-events:none}
+  .pov figure{width:min(72vw,380px);height:auto;aspect-ratio:608/780}
+  .pov figcaption{left:44%;top:86%;font-size:clamp(26px,7vw,34px)}
+
+  /* discussion group */
+  .dhd,.dhd.one,.dhd.two,.dhd.three{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;margin-top:40px}
+  .dhd.one{margin-top:44px}
+  .dhd .q{font-size:clamp(22px,5.9vw,26px);text-indent:30%}
+  .dhd .who{top:4px;font-size:15px}
+
+  /* internal discussion page */
+  .detail{padding:0 14px}
+  .head.static{padding:16px 0 0}
+  .detail .head .lead{text-indent:24%}
+  .dbody{flex-direction:column;padding:0;margin-top:32px;gap:24px}
+  .speaker{gap:14px}
+  .speaker figure{width:48%;max-width:240px;height:auto;aspect-ratio:296/380}
+  .sname{font-size:30px}
+  .dright{flex-direction:column;gap:0}
+  .dtl{order:-1;align-self:flex-end;margin:-58px 0 32px;font-size:15px}
+  .rte{width:auto;gap:32px}
+  .h3c{gap:16px}
+  .rte h3,.questions p{font-size:21px}
+  .questions p{width:62%;margin-bottom:-6px}
+  .questions p.wide{width:80%}
+
+  /* team: zig-zag column, bio opens full width */
+  .member{position:static;width:44%;max-width:300px;margin-top:28px;gap:10px}
+  .member.z{align-self:flex-end}
+  .member+.member{margin-top:-96px}
+  .member.open,.member.open+.member{margin-top:28px}
+  .member.right{align-items:stretch}
+  .photo{height:auto;aspect-ratio:296/380}
+  .mname{width:auto;font-size:17px}
+  .member.open{width:100%}
+  .bio{width:100%;height:auto;max-height:70vh;padding:56px 18px 20px;font-size:16px}
+  .close{top:-56px;margin:-56px -18px 0 0;width:44px;height:44px}
+  .close+*{margin-top:16px}
+
+  /* project pages: work first, artist's bio at the end */
+  .project{padding:0 14px}
+  .phead{position:relative;margin:0;padding:16px 0 0;align-items:center}
+  .phead .back{padding:0;font-size:20px}
+  .langbar{width:auto}
+  .langbar nav{width:auto;min-width:0;background:none;padding:0;gap:14px}
+  .langbar a{font-size:0}
+  .langbar a::after{content:attr(data-s);font-size:17px}
+  .langbar a:hover{color:var(--rose)}
+  .pbody{flex-direction:column;margin-top:48px;gap:0}
+  .pj-left{order:2;position:static;margin-top:72px;gap:24px}
+  .pj-left .paras{width:auto}
+  .pj-name{white-space:normal;font-size:clamp(34px,9vw,42px)}
+  .pj-body{flex:auto;width:100%;max-width:none;padding:0;gap:44px}
+  .pj-title-row,.pj-title-row.end{flex-direction:column;align-items:stretch;gap:16px}
+  .pj-title,.pj-title.wide,.pj-title.nowrap{width:auto;font-size:clamp(34px,9vw,42px);white-space:normal}
+  .pj-meta,.end .pj-meta{width:auto;min-height:0;flex-direction:row-reverse;justify-content:space-between;align-items:flex-start;gap:16px;font-size:15px}
+  .pj-meta p:first-child{white-space:nowrap}
+  .pj-meta p:last-child{text-align:left}
+  .pj-btn{align-self:stretch;text-align:center;margin-top:-20px;padding:12px 20px;font-size:19px}
+  .pj-gallery{display:flex;flex-direction:column;gap:12px}
+  .pj-aside,.pj-aside.small,.pj-gallery.mid .pj-aside{position:static;transform:none;width:60%;align-self:center}
+  .pj-aside.small{width:42%}
+  .pj-quote{font-size:clamp(25px,6.8vw,30px);text-indent:22%}
+  .credits{flex-direction:column;gap:28px}
+  .credits dl div{flex-wrap:wrap;gap:0 10px}
+
+  .imp-body{margin:32px 0 0;width:auto}
+
+  /* barcamp */
+  .barcamp>*:not(.head){margin-top:calc(var(--gap) * .5px)}
+  .bc-lead{font-size:clamp(23px,6.2vw,28px)}
+  .bc-col,.bc-quote{margin-left:0;width:auto}
+  .bc-h3{font-size:20px}
+  .bc-cluster{height:auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-left:-14px;margin-right:-14px}
+  .bc-cluster .main,.bc-cluster .side{position:static;width:auto;height:auto}
+  .bc-cluster .main{grid-column:1/3;aspect-ratio:920/613}
+  .bc-cluster .side{aspect-ratio:608/405}
+  .bc-img.wide{margin-left:-14px;width:calc(100% + 28px)}
+  .cities{width:72%;margin:28px auto 0}
+  .cities p{font-size:22px;margin-bottom:-6px;padding-left:calc(var(--pl,0) * 1px)}
+  .cities p.r{width:calc(var(--w) * .3%);align-self:flex-end;width:auto}
+  .bc-quote p{font-size:clamp(22px,6vw,26px);text-indent:30%}
+  .bc-quote .who{top:4px;font-size:15px}
+
+  /* glass UI */
+  .osd{right:18px;bottom:70px;font-size:40px}
+  .switch{width:40px;height:40px;bottom:max(12px,env(safe-area-inset-bottom))}
+}
+@media (max-width:899px) and (hover:none){ .photo:hover img{filter:none} }
+
+@media (prefers-reduced-motion:reduce){.power,.roll,.flick,.nosig{animation:none}.jolt .stage{animation:none}}
+</style>
+</head>
+<body>
+<main class="crt" id="crt">
+  <div class="power">
+    <div class="tube" id="tube">
+      <div class="stage" id="stage">
+<section class="page sec home" data-page="home">
+  <div data-hdr></div>
+  <div class="tvbox"><img src="assets/tv-home.webp" alt="Green JVC television on a wall bracket showing the discussion group's workspace"></div>
+  <div class="cols">
+    <p data-l="en">In 2026, we brought together 16 young artists and cultural practitioners from Ukraine and Germany to explore topics such as the interpretation of history, civic responsibility, and the role of art, digital archives and (social) media in shaping cultures of remembrance in a time marked by wars and crises.</p><p data-l="de">Mit 16 jungen Künstler*innen und Kulturarbeiter*innen aus der Ukraine und Deutschland befassten wir uns im Jahr 2026 mit Themen wie Geschichtsdeutung, zivilgesellschaftlicher Verantwortung sowie der Rolle von Kunst, digitalen Archiven und (sozialen) Medien in der Erinnerungskultur in einer Zeit, die von Kriegen und Krisen geprägt wird.</p><p data-l="uk">У 2026 році ми зібрали 16 мист_кинь та культурних діяч_ок з України та Німеччини, щоб разом дослідити, як ми інтерпретуємо історію, осмислюємо громадянську відповідальність і яку роль відіграють мистецтво, цифрові архіви та (соціальні) медіа у формуванні культури пам’яті в часи воєн та криз.</p>
+    <p data-l="en">Our process included online lectures and discussion sessions, as well as an in-person gathering at a BarCamp in Düsseldorf. Supported by two mentors, all members of the discussion group created their own works. This website presents our collective showcase. The project of ‘Erinnerungsort Alter Schlachthof’, ‘Toler.Space’ and ‘Insha Osvita’ was funded by the Foundation Remembrance, Responsibility and Future (EVZ).</p><p data-l="de">Teil unseres Prozesses waren digitale Vorträge und Diskussionsrunden sowie ein Zusammenkommen beim BarCamp in Düsseldorf. Alle Mitglieder der Diskussionsgruppe haben, betreut von zwei Mentor*innen, ihre eigenen Arbeiten erstellt.  Diese Webseite ist unsere Werkschau.  Das Projekt vom ‘Erinnerungsort Alter Schlachthof’, von ‘Toler.Space’ und ‘Insha Osvita’ wurde von Juni 2026 bis Dezember 2026 von der Stiftung Erinnerung, Verantwortung und Zukunft (EVZ) gefördert.</p><p data-l="uk">Цей проєкт охопив серію онлайн-дискусій та офлайн-зустріч учасниць і учасників у Дюссельдорфі. За підтримки менторів усі учасниці та учасники Creative Remembrance створили свої мистецькі мікропроєкти; цей сайт формує нашу спільну виставку. Проєкт реалізовано «Erinnerungsort Alter Schlachthof», спільно з Київським Освітнім Центром «Простір Толерантності» та ГО «Інша Освіта» за фінансової підтримки Фонду «Пам’ять, відповідальність і майбутнє» (Stiftung Erinnerung, Verantwortung und Zukunft / EVZ Foundation). Проєкт тривав із червня до грудня 2026 року.</p>
+  </div>
+  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page sec participants" data-page="participants">
+  <div data-hdr></div>
+  <div class="tvbox"><img src="assets/tv-participants.webp" alt="Green JVC television showing a laptop in the workshop room" loading="lazy"></div>
+  <nav class="plist" id="plist" aria-label="Participants"></nav>
+  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page detail barcamp" data-page="barcamp">
+  <header class="head static">
+    <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <h1 class="lead bc-lead" data-l="en">In September, we met for the 4-day barcamp in Düsseldorf. We spent this time discussing, exploring, and engaging with the landscapes of <i>remembrance</i> — urban, symbolic, personal, and collective.</h1><h1 class="lead bc-lead" data-l="de">Im September trafen wir uns zum viertägigen Barcamp in Düsseldorf. Wir nutzten diese Zeit, um über <i>Erinnerungslandschaften</i> – städtische, symbolische, persönliche und kollektive – zu diskutieren, sie zu erkunden und uns mit ihnen auseinanderzusetzen.</h1><h1 class="lead bc-lead" data-l="uk">У вересні ми зустрілися наживо на п’ятиденному баркемпі в Дюссельдорфі. Цей час ми присвятили дослідженню, обговоренню та взаємодії з <i>пам’яттю</i> і її ландшафтами — міськими, символічними, особистими й колективними.</h1>
+  </header>
+
+  <div class="bc-col" style="--gap:64">
+    <h3 class="bc-h3" data-l="en">The barcamp provided a space to meet in person and work on artistic microprojects, drawing inspiration from presentations, workshops, mentoring meetings, and conversations.</h3><h3 class="bc-h3" data-l="de">Das Barcamp bot einen Raum, um sich persönlich zu treffen und an künstlerischen Mikroprojekten zu arbeiten, wobei wir uns von Vorträgen, Workshops, Mentoring-Treffen und Gesprächen inspirieren ließen.</h3><h3 class="bc-h3" data-l="uk">Баркемп став простором для зустрічей та роботи над мистецькими мікропроєктами, а також — презентацій, воркшопів, менторських зустрічей і розмов.</h3>
+  </div>
+
+  <div class="bc-cluster" style="--gap:104">
+    <figure class="bc-img main"><img src="assets/bc-13.jpg" alt="Participants working at a table during the barcamp" loading="lazy"></figure>
+    <figure class="bc-img side l"><img src="assets/bc-36.jpg" alt="Workshop room with a long table" loading="lazy"></figure>
+    <figure class="bc-img side r"><img src="assets/bc-40.jpg" alt="Participants drawing and writing on the floor" loading="lazy"></figure>
+  </div>
+
+  <div class="bc-col" style="--gap:80">
+    <div class="paras" data-l="en">
+      <p>The participants worked on their projects with the support of Cornelius and Dariia, who organized lectures, presentations, mentoring sessions, and workshops on collaborative artistic practices across various media, including photography and performance. We also dedicated some time to exploring the memory landscape near the Düsseldorf University of Applied Sciences that hosted the barcamp.</p>
+      <p>At the barcamp, we held a separate open event, a screening of Dariia’s film <i>The Dolphin Who Lives His Life and Eats Cakes</i> — a summer road movie brimming with youthful insights and reflections on love, time, and life. The film follows a young person on a month-and-a-half journey:</p>
+    </div><div class="paras" data-l="de"><p>Die Teilnehmenden arbeiteten an ihren Projekten mit Unterstützung von Cornelius und Dariia, die Vorträge, Präsentationen, Mentoring-Sitzungen und Workshops zu kollaborativen künstlerischen Praktiken in verschiedenen Medien, darunter Fotografie und Performance, organisierten. Wir widmeten auch einige Zeit der Erkundung der Erinnerungslandschaft in der Nähe der Hochschule Düsseldorf, an der das Barcamp stattfand.</p><p>Im Rahmen des Barcamps veranstalteten wir eine separate öffentliche Veranstaltung, eine Vorführung von Dariias Film „The Dolphin Who Lives His Life and Eats Cakes“ – ein Sommer-Roadmovie voller jugendlicher Einsichten und Reflexionen über Liebe, Zeit und das Leben. Der Film begleitet einen jungen Menschen auf einer anderthalbmonatigen Reise: Kramatorsk – Charkiw – Dnipro – Krywyj Rih – Oleschky-Sande – Cherson – Oleksandrivka – Ternopil – Travneve – Mariupol – Odessa.</p></div><div class="paras" data-l="uk"><p>Учасниці й учасники працювали над своїми проєктами за менторської підтримки Корнеліуса та Дар’ї, які підготували лекції, презентації та воркшопи, присвячені колаборативним мистецьким практикам у різних медіа, зокрема, у фотографії та перформансі. Окремий час ми також присвятили дослідженню меморіального ландшафту поблизу Дюссельдорфського університету прикладних наук, де відбувався баркемп.</p><p>У межах баркемпу також відбулася окрема відкрита подія — показ фільму Дар’ї «Дельфін, який живе своїм життям і їсть торти». Це літнє роуд-муві, сповнене вражень і роздумів про любов, час і життя. У центрі фільму — подорож, що триває півтора місяці, за маршрутом: Краматорськ — Харків — Дніпро — Кривий Ріг — Олешки-Санде — Херсон — Олександрівка — Тернопіль — Травневе — Маріуполь — Одеса.</p></div>
+    <div class="cities">
+      <p style="--pl:0" data-l="en">Kramatorsk</p><p style="--pl:0" data-l="de">Kramatorsk</p><p style="--pl:0" data-l="uk">Краматорськ</p>
+      <p class="r" style="--w:260" data-l="en">Kharkiv</p><p class="r" style="--w:260" data-l="de">Charkiw</p><p class="r" style="--w:260" data-l="uk">Харків</p>
+      <p style="--pl:30" data-l="en">Dnipro</p><p style="--pl:30" data-l="de">Dnipro</p><p style="--pl:30" data-l="uk">Дніпро</p>
+      <p class="r" style="--w:296" data-l="en">Kryvyi Rih</p><p class="r" style="--w:296" data-l="de">Krywyj Rih</p><p class="r" style="--w:296" data-l="uk">Кривий Ріг</p>
+      <p style="--pl:0" data-l="en">Oleshky-Sande</p><p style="--pl:0" data-l="de">Oleschky-Sande</p><p style="--pl:0" data-l="uk">Олешки-Санде</p>
+      <p class="r" style="--w:260" data-l="en">Kherson</p><p class="r" style="--w:260" data-l="de">Cherson</p><p class="r" style="--w:260" data-l="uk">Херсон</p>
+      <p style="--pl:20" data-l="en">Oleksandrivka</p><p style="--pl:20" data-l="de">Oleksandriwka</p><p style="--pl:20" data-l="uk">Олександрівка</p>
+      <p class="r" style="--w:296" data-l="en">Ternopil</p><p class="r" style="--w:296" data-l="de">Ternopil</p><p class="r" style="--w:296" data-l="uk">Тернопіль</p>
+      <p style="--pl:0" data-l="en">Travneve</p><p style="--pl:0" data-l="de">Trawnewe</p><p style="--pl:0" data-l="uk">Травневе</p>
+      <p class="r" style="--w:296" data-l="en">Mariupol</p><p class="r" style="--w:296" data-l="de">Mariupol</p><p class="r" style="--w:296" data-l="uk">Маріуполь</p>
+      <p style="--pl:40" data-l="en">Odesa</p><p style="--pl:40" data-l="de">Odesa</p><p style="--pl:40" data-l="uk">Одеса</p>
+    </div>
+  </div>
+
+  <figure class="bc-img wide" style="--gap:88;--x:500"><img src="assets/bc-21.jpg" alt="Dariia speaking in front of a screen at the film screening" loading="lazy"></figure>
+
+  <blockquote class="bc-quote" style="--gap:80">
+    <span class="who" data-l="en">Dariia said:</span><span class="who" data-l="de">Dariia sagte:</span><span class="who" data-l="uk">Дарія розповіла:</span>
+    <p data-l="en">“The film was shot in 2021, when I was 19. It was a time of my first art residencies, traveling with friends, falling in love, and intense experiences with the world. The film also captures the last period of peace — before the full-scale invasion — when the cities where these events took place still existed in a different reality.”</p><p data-l="de">„Der Film entstand 2021, als ich 19 war. Es war eine Zeit meiner ersten Kunstresidenzen, in der ich mit Freunden reiste, mich verliebte und intensive Erfahrungen mit der Welt machte. Der Film fängt auch die letzte Phase des Friedens ein – vor der russischen Vollinvasion –, als die Städte, in denen diese Ereignisse stattfanden, noch in einer anderen Realität existierten“, so Dariia.</p><p data-l="uk">«Фільм було знято у 2021 році, коли мені було 19. Це був час моїх перших мистецьких резиденцій, подорожей із друзями, закоханості та інтенсивного пізнання світу. У фільмі також зафіксовано останній період мирного життя до повномасштабного вторгнення, коли міста, у яких відбувалися ці події, ще існували в іншій реальності», — розповіла Дар’я.</p>
+  </blockquote>
+
+  <div class="bc-col" style="--gap:40">
+    <div class="paras" data-l="en">
+      <p>The screening was followed by a discussion inviting project participants and Düsseldorf University students to reflect on memory and nostalgia — both personal and collective.</p>
+      <p>Cornelius presented his ongoing artistic research project, digital debris. The project explores the digital memories of places in present-day Ukraine that no longer exist or have been damaged. These places persist in digital memory through Google reviews of cafes, restaurants, and leisure facilities, through Facebook posts and comments, YouTube videos, Instagram photo galleries, and countless other traces on the internet. These are just a few examples of memories of an everyday life that no longer exists — memories that make visible the ruptures between analog and digital reality.</p>
+    </div><div class="paras" data-l="de"><p>Im Anschluss an die Filmvorführung fand eine Diskussion statt, zu der Projektteilnehmer*innen und Studierende der Universität Düsseldorf eingeladen waren, um über Erinnerung und Nostalgie – sowohl auf persönlicher als auch auf kollektiver Ebene – nachzudenken.</p><p>Cornelius stellte sein laufendes künstlerisches Forschungsprojekt „digital debris“ vor. Das Projekt untersucht die digitalen Erinnerungen an Orte in der heutigen Ukraine, die nicht mehr existieren oder beschädigt wurden. Diese Orte bleiben im digitalen Gedächtnis erhalten – durch Google-Bewertungen von Cafés, Restaurants und Freizeiteinrichtungen, durch Facebook-Beiträge und -Kommentare, YouTube-Videos, Instagram-Fotogalerien und unzählige andere Spuren im Internet. Dies sind nur einige Beispiele für Erinnerungen an einen Alltag, der nicht mehr existiert – Erinnerungen, die die Brüche zwischen analoger und digitaler Realität sichtbar machen.</p></div><div class="paras" data-l="uk"><p>Показ фільму завершився відкритою дискусією про пам’ять та ностальгію, до якої долучилися учасниці й учасники проєкту, а також студентки й студенти Дюссельдорфського університету.</p><p>Корнеліус також представив свій мистецький дослідницький проєкт «digital debris», над яким він наразі працює. У межах проєкту він досліджує цифрові сліди пам’яті про місця в Україні, які більше не існують або зазнали руйнування. Ці місця продовжують жити в цифровій пам’яті  у відгуках на Google про треті простори, зокрема, кав’ярні й ресторани, у дописах і коментарях на Facebook, відео на YouTube, сторінках в Instagram та в безлічі інших слідів, що лишаються в інтернеті. Це лише кілька прикладів цифрових свідчень повсякденного життя, якого більше немає, що підкреслюють розриви між аналоговою та цифровою реальністю.</p></div>
+  </div>
+
+  <figure class="bc-img wide" style="--gap:104;--x:500"><img src="assets/bc-3.jpg" alt="Participants gathered in a room on the last day of the barcamp" loading="lazy"></figure>
+
+  <div class="bc-col" style="--gap:80">
+    <div class="paras" data-l="en">
+      <p>On the last day of the barcamp, the participants pitched their microprojects, received feedback from mentors and one another, and reflected on how our individual impressions and experiences are woven together through memory.</p>
+    </div><div class="paras" data-l="de"><p>Am letzten Tag des Barcamps stellten die Teilnehmer*innen ihre Mikroprojekte vor, erhielten Feedback von Mentor*innen und untereinander und reflektierten darüber, wie unsere individuellen Eindrücke und Erfahrungen durch die Erinnerung miteinander verwoben sind.</p></div><div class="paras" data-l="uk"><p>В останній день баркемпу учасниці й учасники презентували свої мікропроєкти, отримали відгуки від менторів та одне одного, а також поговорили про те, як наші особисті враження й досвіди переплітаються крізь пам’ять і завдяки їй.</p></div>
+  </div>
+
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page sec discussion" data-page="discussion-group">
+  <div data-hdr></div>
+  <div class="tvbox"><img src="assets/tv-discussion.webp" alt="Green JVC television showing a speaker at the discussion" loading="lazy"></div>
+  <a class="dhd one" href="#discussion-eva">
+    <span class="who">Eva Piňosová</span>
+    <span class="q">Artistic Approaches to Remembrance and Contemporary Documentation: A Thought-Provoking Consideration</span>
+  </a>
+  <a class="dhd two" href="#discussion-diana">
+    <span class="who">Diana Vonnak</span>
+    <span class="q" data-l="en">How does war change our understanding of what is worth preserving? What role do institutions play in this? Can heritage bring communities together?</span><span class="q" data-l="de">Wie verändert Krieg unser Verständnis davon, was es wert ist, bewahrt zu werden?  Welche Rolle spielen Institutionen dabei? Kann Kulturerbe Gemeinschaften zusammenbringen?</span><span class="q" data-l="uk">Як війна змінює наш погляд на те, що важливо зберегти? Яка в цьому роль інституцій? Чи може спадщина об’єднувати громади?</span>
+  </a>
+  <a class="dhd three" href="#discussion-iryna">
+    <span class="who">Iryna Eihelson</span>
+    <span class="q" data-l="en">Which historical events evoke strong emotions in us, and why? How to take care of yourself when engaging with trauma-related topics while working with remembrance cultures?</span><span class="q" data-l="de">Welche historischen Ereignisse wecken starke Emotionen in uns, und warum? Wie kann man auf sich selbst achten, wenn man sich im Rahmen der Erinnerungskultur mit traumabezogenen Themen auseinandersetzt?</span><span class="q" data-l="uk">Які історичні події викликають у нас сильні емоції та чому? Як турбуватися про себе, працюючи з травматичними темами в контексті культури пам’яті?</span>
+  </a>
+  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page detail" data-page="discussion-eva" data-title="Eva Piňosová" data-parent="discussion-group">
+  <header class="head static">
+    <div><a class="logo back" href="#discussion-group" data-l="en">Back</a><a class="logo back" href="#discussion-group" data-l="de">Zurück</a><a class="logo back" href="#discussion-group" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <h1 class="lead">Artistic Approaches to <i>Remembrance</i> and Contemporary Documentation: A Thought-Provoking Consideration</h1>
+  </header>
+  <div class="dbody">
+    <div class="speaker">
+      <figure><img src="assets/t-eva.jpg" alt="Eva Piňosová speaking" loading="lazy"></figure>
+      <p class="sname">Eva Piňosová</p>
+    </div>
+    <div class="dright">
+      <article class="rte">
+        <div class="h3c">
+          <h3 data-l="en">How can art preserve memories? And how can we document what is happening today for future generations?</h3><h3 data-l="de">Wie kann Kunst Erinnerungen bewahren? Und wie können wir das, was heute geschieht, für kommende Generationen festhalten?</h3><h3 data-l="uk">Як мистецтво може зберігати пам’ять? І як ми можемо документувати те, що відбувається сьогодні, для майбутніх поколінь?</h3>
+          <div class="paras" data-l="en">
+            <p>We began by looking at the work of Czech sculptor Marie Uchytilová. For more than twenty years, she worked on bronze sculptures commemorating the children of Lidice who were murdered during the Second World War. Her work powerfully demonstrates how art can become a form of remembrance, making history tangible on a deeply personal level.</p>
+            <p>We then turned to the question of why documenting the present matters. To explore this, we looked at photographs by Henryk Ross, who, as a Jewish prisoner in the Litzmannstadt Ghetto in Łódź, secretly documented the everyday lives and suffering of those imprisoned there. Today, his photographs are important testimonies to life in the ghetto and highlight the role images can play in shaping collective memory.</p>
+            <p>Eva Piňosová shared how remembrance and documentation can become part of one's own educational and artistic practice through two of her projects:</p>
+          </div><div class="paras" data-l="de"><p>Zu Beginn sprachen wir über die Arbeit der tschechischen Bildhauerin Marie Uchytilová. Mehr als zwanzig Jahre lang arbeitete sie an Bronzeskulpturen, die an die Kinder von Lidice erinnern, die während des Zweiten Weltkriegs ermordet wurden. Ihr Werk zeigt eindrücklich, wie Kunst zu einer Form des Erinnerns werden kann und Geschichte auf eine sehr persönliche Weise erfahrbar macht.</p><p>Anschließend ging es um die Frage, warum es wichtig ist, die Gegenwart zu dokumentieren. Dafür betrachteten wir Fotografien von Henryk Ross, der als jüdischer Gefangener im Ghetto Litzmannstadt in Łódź heimlich den Alltag und das Leid der dort eingesperrten Menschen festhielt. Seine Aufnahmen sind heute wichtige Zeugnisse des Lebens im Ghetto und machen deutlich, welche Bedeutung Bilder für das kollektive Gedächtnis haben können.</p><p>Wie sich Erinnerung und Dokumentation in ihrer eigenen bildnerischen und künstlerischen Praxis aufgreifen lassen, zeigte Eva Piňosová, an zwei eigenen Projekten:</p></div><div class="paras" data-l="uk"><p>Зустріч розпочалася з розгляду творчості чеської скульпторки Марії Учітилової. Понад двадцять років вона працювала над бронзовими скульптурами, присвяченими дітям із Лідіце, вбитим під час Другої світової війни. Її скульптури відкривають особистий вимір історії та демонструють, як мистецтво може ставати формою пам’яті.</p><p>Далі ми звернулися до питання важливості документування сучасності. Щоб дослідити це, ми розглянули фотографії Генрика Росса, який, перебуваючи в Лодзинському гетто як єврейський в’язень, таємно документував повсякденне життя та страждання ув’язнених. Його фотографії, свідчення життя в гетто, увиразнюють роль, яку зображення можуть відігравати у формуванні колективної пам’яті.</p><p>Єва Піньосова поділилася тим, як пам’ятання та документування можуть ставати частиною власної освітньої і мистецької практики, на прикладі власних проєктів.</p></div>
+        </div>
+        <div class="h3c">
+          <h3 data-l="en">What Does Liberation Mean (Here)?</h3><h3 data-l="de">Was heißt (hier) Befreiung?</h3><h3 data-l="uk">What Does Liberation Mean (Here)?</h3>
+          <div class="paras" data-l="en"><p>What Does Liberation Mean (Here)? in 2025, brought together young peoples exploring the biographies of Holocaust survivors from the region and their perspectives on the year 1945 and expressing their thoughts on this issue in the form of analogue zines.</p></div><div class="paras" data-l="de"><p>In “Was heißt (hier) Befreiung?”  entstanden Zines, die sich mit den Biografien und Perspektiven auf das Jahr 1945 von Holocaust-Überlebenden aus der Region auseinandersetzten.</p></div><div class="paras" data-l="uk"><p>«What Does Liberation Mean (Here)?» — проєкт 2025 року, що об’єднав молодих людей, які досліджували біографії тих, хто пережив Голокост у цьому регіоні, та їхні погляди на 1945 рік. Свої думки з цього приводу учасниці та учасники втілювали у форматі аналогових зінів.</p></div>
+        </div>
+        <div class="h3c">
+          <h3 data-l="en">Pack Your Things</h3><h3 data-l="de">Pack deine Sachen</h3><h3 data-l="uk">Pack Your Things</h3>
+          <div class="paras" data-l="en"><p>Pack Your Things began in 2022 as a photography project developed in collaboration with Xenia Gromak. It focused on the personal belongings of women from Ukraine — objects they had taken with them when fleeing the war. The collaboration grew into more than an exhibition: it also gave rise to an initiative that continues to bring people together.</p></div><div class="paras" data-l="de"><p>“Pack deine Sachen” begann 2022 in Zusammenarbeit mit Xenia Gromak. Dabei handelte es sich zunächst um ein Fotografieprojekt, das den Fokus auf die persönlichen Gegenstände von geflüchteten Frauen aus der Ukraine legte. Aus der gemeinsamen Arbeit entwickelte sich nicht nur eine Ausstellung, sondern auch eine Initiative, die viele Menschen seither miteinander verbindet.</p></div><div class="paras" data-l="uk"><p>«Pack Your Things» — фотопроєкт, розроблений у 2022 році у співпраці з Ксенією Громак. У центрі уваги — особисті речі жінок з України, предмети, які вони взяли із собою, рятуючись від війни. Ця співпраця переросла у щось більше, ніж виставковий проєкт: вона також дала початок ініціативі, яка й досі об’єднує людей.</p></div>
+        </div>
+        <div class="paras" data-l="en"><p>Together, we discussed questions such as:</p></div><div class="paras" data-l="de"><p>Fragen, die wir gemeinsam diskutierten, waren:</p></div><div class="paras" data-l="uk"><p>Упродовж зустрічі ми також обговорили такі питання:</p></div>
+        <div class="questions" data-l="en">
+          <p class="ql wide">What does it mean to work with other people's lived experiences?</p>
+          <p class="qr">What responsibilities come with this kind of work?</p>
+          <p class="ql">What possibilities does it open up, and where are its limits?</p>
+          <p class="qr">(How) Can we make remembering the unbearable bearable?</p>
+        </div><div class="questions" data-l="de"><p class="ql wide">Was bedeutet es, mit den persönlichen Erfahrungen anderer Menschen zu arbeiten?</p><p class="qr">Welche Verantwortung bringt eine solche Arbeit mit sich? Wo liegen ihre Möglichkeiten, wo ihre Grenzen?</p><p class="qr">(Wie) Können wir an Unerträgliches erträglich erinnern ?</p></div><div class="questions" data-l="uk"><p class="ql wide">Що означає працювати з особистим досвідом інших людей?</p><p class="qr">Яку відповідальність передбачає така робота?</p><p class="ql">Які можливості вона відкриває і де пролягають її межі?</p><p class="qr">(Як) ми можемо зробити пам’ятання про нестерпне стерпним?</p></div>
+      </article>
+      <p class="dtl"><b data-l="en">Date of the discussion</b><b data-l="de">Datum der Diskussion</b><b data-l="uk">Дата дискусії</b><span>07.09.2026</span></p>
+    </div>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page detail" data-page="discussion-diana" data-title="Diana Vonnak" data-parent="discussion-group">
+  <header class="head static">
+    <div><a class="logo back" href="#discussion-group" data-l="en">Back</a><a class="logo back" href="#discussion-group" data-l="de">Zurück</a><a class="logo back" href="#discussion-group" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <h1 class="lead" data-l="en">How does war change our understanding of what is worth preserving? What role do institutions play in this? Can <i>heritage</i> bring communities together?</h1><h1 class="lead" data-l="de">Wie verändert Krieg unser Verständnis davon, was es wert ist, bewahrt zu werden?  Welche Rolle spielen Institutionen dabei? Kann <i>Kulturerbe</i> Gemeinschaften zusammenbringen?</h1><h1 class="lead" data-l="uk">Як війна змінює наш погляд на те, що важливо зберегти? Яка в цьому роль інституцій? Чи може <i>спадщина</i> об’єднувати громади?</h1>
+  </header>
+  <div class="dbody">
+    <div class="speaker no-photo">
+      <p class="sname">Diana Vonnak</p>
+    </div>
+    <div class="dright">
+      <article class="rte">
+        <div class="paras" data-l="en">
+          <p>These are just some of the questions Diana Vonnak raised in her presentation for the Creative Remembrance discussion group. Together with Diana, the participants explored memory through the lens of heritage—both tangible and intangible; as an act of solidarity and a response to crisis; and as a meeting point between the past and the present. We are sharing key takeaways from the conversation, along with different ways of thinking about heritage.</p>
+        </div><div class="paras" data-l="de"><p>Dies sind nur einige der Fragen, die Diana Vonnák in ihrem Vortrag für die Diskussionsgruppe „Creative Remembrance“ aufgeworfen hat. Gemeinsam mit Diana setzten sich die Teilnehmer*innen mit Erinnerung aus der Perspektive des Kulturerbes auseinander – sowohl des materiellen als auch des immateriellen; als Akt der Solidarität und als Reaktion auf Krisen; sowie als Schnittstelle zwischen Vergangenheit und Gegenwart. Wir stellen hier die wichtigsten Erkenntnisse aus dem Gespräch vor, zusammen mit verschiedenen Denkansätzen zum Thema Kulturerbe.</p></div><div class="paras" data-l="uk"><p>Це лише частина питань, які Діана Воннак поставила в презентації для дискусійної групи Creative Remembrance. Разом із Діаною учасниці_ки розглядали пам’ять у контексті спадщини — матеріальної і нематеріальної, як акт солідарності та відповідь на кризу, як зустріч минулого та сьогодення. Ділимося ключовими тезами з цієї розмови та різними способами думати про спадщину.</p></div>
+        <div class="paras" data-l="en">
+          <p>The classical definition of heritage is closely linked to international organisations and what they document, validate, and protect. A more inclusive understanding of heritage is connected to social cohesion and refers to community-oriented political mechanisms. In the context of social and political crises, it can also play a role of a humanitarian response.</p>
+          <p>We should not pretend that the environment in which we work as artists, creative practitioners or researchers remains the same as it was in peacetime. We are part of not only an armed conflict but also a hybrid war.</p>
+          <p>Heritage emerges from care and the infrastructure built around the need to preserve. The preservation of objects and intangible values is shaped by personal emotional connections and the resonance we find in particular objects.</p>
+          <p>What once seemed just cultural infrastructure or a way of remembering the past has suddenly become a matter of survival. It is no longer simply about memories or national history, but about maintaining a connection with ourselves and finding ways to act.</p>
+          <p>War brings new challenges to working with heritage and memory: the pursuit of justice, documentation, accountability, and the dignity of loss. Archiving becomes particularly important, including oral history projects and the recording of family archives. Questions also arise around how we remember those who have lost their lives in the war.</p>
+          <p>Heritage often creates distance through strict legislation, particularly when it comes to officially recognised monuments. Being granted heritage status can limit the freedom of action: the law dictates what can be done with such objects and how.</p>
+          <p>War affects every familiar sphere of everyday life—schools, streets, public transport. Threats to our everyday environment also put the heritage of everyday life at risk. In terms of meaning, this dimension stands in contrast to official heritage, as it is deeply rooted in the fabric of everyday life. This divide first became visible in the Ukrainian context after 2015, with the beginning of decommunisation and the renaming of streets and cities.</p>
+          <p>Suddenly, things that once seemed insignificant—everyday objects, family photo archives and accounts of ordinary life—are acquiring new value. Everything connected to life before the war becomes particularly important, especially in places that have suffered extensive destruction.</p>
+          <p>An ongoing dialogue about heritage in the midst of a war that is unfolding in real time calls for us to revisit some broader questions.</p>
+        </div><div class="paras" data-l="de"><p>Die klassische Definition von Kulturerbe ist eng mit internationalen Organisationen und dem verbunden, was diese dokumentieren, validieren und schützen. Ein inklusiveres Verständnis von Kulturerbe steht im Zusammenhang mit sozialem Zusammenhalt und bezieht sich auf gemeinschaftsorientierte politische Mechanismen. Im Kontext sozialer und politischer Krisen nimmt es auch eine Rolle als humanitäre Maßnahme an.</p><p>Wir sollten nicht so tun, als bliebe das Umfeld, in dem wir als Künstler*innen, Kreative oder Forscher*innen arbeiten, dasselbe wie in Friedenszeiten. Wir sind nicht nur Teil eines bewaffneten Konflikts, sondern auch eines hybriden Krieges.</p><p>Kulturerbe entsteht aus Fürsorge und der Infrastruktur, die rund um das Bedürfnis nach Bewahrung aufgebaut wurde. Die Bewahrung von Gegenständen und immateriellen Werten wird durch persönliche emotionale Bindungen und die Resonanz geprägt, die wir in bestimmten Objekten finden.</p><p>Was einst nur als kulturelle Infrastruktur oder als eine Art des Erinnerns an die Vergangenheit erschien, ist plötzlich zu einer Frage des Überlebens geworden. Es geht nicht mehr nur um Erinnerungen oder nationale Geschichte, sondern darum, eine Verbindung zu uns selbst aufrechtzuerhalten und Wege zum Handeln zu finden.</p><p>Krieg stellt die Arbeit mit Kulturerbe und Erinnerung vor neue Herausforderungen: das Streben nach Gerechtigkeit, Dokumentation, Rechenschaftspflicht und die Würde des Verlusts. Die Archivierung gewinnt dabei besondere Bedeutung, einschließlich Oral-History-Projekten und der Aufzeichnung von Familienarchiven. Es stellen sich auch Fragen dazu, wie wir derer gedenken, die im Krieg ihr Leben verloren haben.</p><p>Kulturerbe schafft oft Distanz durch strenge Gesetzgebung, insbesondere wenn es um offiziell anerkannte Denkmäler geht. Die Einstufung als Kulturerbe kann die Handlungsfreiheit einschränken: Das Gesetz schreibt vor, was mit solchen Objekten geschehen darf und wie.</p><p>Krieg betrifft jeden vertrauten Bereich des Alltags – Schulen, Straßen, öffentliche Verkehrsmittel. Bedrohungen für unser alltägliches Umfeld gefährden auch das Kulturerbe des Alltags. In Bezug auf seine Bedeutung steht diese Dimension im Gegensatz zum offiziellen Kulturerbe, da sie tief im Gefüge des Alltags verwurzelt ist.</p><p>Diese Kluft wurde im ukrainischen Kontext erstmals nach 2015 sichtbar, mit dem Beginn der Entkommunisierung und der Umbenennung von Straßen und Städten.</p><p>Plötzlich gewinnen Dinge, die einst unbedeutend schienen – Alltagsgegenstände, Familienfotoarchive und Berichte über das gewöhnliche Leben – neuen Wert. Alles, was mit dem Leben vor dem Krieg zu tun hat, wird besonders wichtig, vor allem an Orten, die umfangreiche Zerstörungen erlitten haben.</p><p>Ein fortlaufender Dialog über das kulturelle Erbe inmitten eines Krieges, der sich in Echtzeit entfaltet, fordert uns dazu auf, einige weiterreichende Fragen neu zu überdenken:</p></div><div class="paras" data-l="uk"><p>Класичне визначення спадщини пов’язане з міжнародними організаціями і з тим, що вони фіксують, валідують і захищають. У більш інклюзивному розумінні спадщина пов’язана з соціальною згуртованістю, позначає орієнтовані на спільноту політичні механізми та може виконувати роль гуманітарного реагування під час суспільних та політичних криз.</p><p>Не варто вдавати, що середовище, в якому ви працюєте як митці та мисткині, творчі люди чи дослідни_ці, залишається таким самим, як у мирний час. Ми є частиною не лише збройного протистояння, а й гібридної війни.</p><p>Спадщина виникає з турботи та інфраструктури, побудованої навколо цієї потреби. На збереження речей та нематеріальних цінностей впливають особистий емоційний зв'язок та резонування з певними об'єктами.</p><p>Те, що раніше здавалося лише культурною інфраструктурою чи пам’яттю про минуле, раптом стало питанням виживання. Тепер це не просто спогади чи національна історія, а спосіб зберігати зв’язок із собою та діяти.</p><p>Під час війни з'являються нові виклики в роботі зі спадщиною і пам'яттю: отримання справедливості, документування, відповідальність, гідність втрати. Важливим стає архівування: усноісторичні проєкти, запис сімейних архівів. Постає питання про пам'ять про героїв, загиблих на війні.</p><p>Спадщина часто створює дистанцію через суворе законодавство, особливо якщо йдеться про канонічні пам’ятки. Визнання статусу обмежує свободу дій: закон диктує, що саме і як можна робити з такими об'єктами.</p><p>Війна зачіпає усі звичні сфери життя — школи, вулиці, громадський транспорт. Загроза повсякденному середовищу загрожує спадщині про щодення. Цей вимір сенсово знаходиться в опозиції до офіційної спадщини, бо він міцно вкорінений у побут. Цей розрив уперше став видимим в українському контексті після 2015 року з початком декомунізації і перейменуванням вулиць та міст.</p><p>Раптом речі, які раніше не здавалися значущими — побутові предмети, сімейні фотоархіви чи свідчення повсякдення, — набувають нової цінності. Усе, що пов’язане з довоєнним життям, особливо в місцях, які сильно постраждали, стає по-особливому важливим.</p><p>Діалог про спадщину під час війни, що триває в реальному часі, потребує перегляду ширших питань.</p></div>
+        <div class="questions" data-l="en">
+          <p class="ql wide">Why remember if remembering cannot stop military aggression?</p>
+          <p class="qr">Why do we choose to remember certain things in the first place?</p>
+          <p class="ql wide">How do we protect memory policies? Where is the line between securitization and censorship? To what extent are we willing to accept the instrumentalisation of heritage?</p>
+        </div><div class="questions" data-l="de"><p class="ql wide">Warum erinnern, wenn das Erinnern militärische Aggressionen nicht aufhalten kann?</p><p class="qr">Warum entscheiden wir uns überhaupt dafür, bestimmte Dinge in Erinnerung zu behalten?</p><p class="ql wide">Wie schützen wir die Erinnerungspolitik? Wo verläuft die Grenze zwischen Securitisierung und Zensur? Inwieweit sind wir bereit, die Instrumentalisierung des kulturellen Erbes zu akzeptieren?</p></div><div class="questions" data-l="uk"><p class="ql wide">Для чого нам пам’ятати, якщо це не зупиняє військову агресію?</p><p class="qr">Чому ми взагалі обираємо про щось пам’ятати?</p><p class="ql wide">Охорона політик пам’яті: де межа між безпекою та цензуруванням? До якої межі ми погоджуємося з інструменталізацією спадщини?</p></div>
+      </article>
+      <p class="dtl"><b data-l="en">Date of the discussion</b><b data-l="de">Datum der Diskussion</b><b data-l="uk">Дата дискусії</b><span>28.07.2026</span></p>
+    </div>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page detail" data-page="discussion-iryna" data-title="Iryna Eihelson" data-parent="discussion-group">
+  <header class="head static">
+    <div><a class="logo back" href="#discussion-group" data-l="en">Back</a><a class="logo back" href="#discussion-group" data-l="de">Zurück</a><a class="logo back" href="#discussion-group" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <h1 class="lead" data-l="en">Which historical events evoke strong emotions in us, and why? How to take care of yourself when engaging with trauma-related topics while working with <i>remembrance</i> cultures?</h1><h1 class="lead" data-l="de">Welche historischen Ereignisse wecken starke Emotionen in uns, und warum? Wie kann man auf sich selbst achten, wenn man sich im Rahmen der <i>Erinnerungskultur</i> mit traumabezogenen Themen auseinandersetzt?</h1><h1 class="lead" data-l="uk">Які історичні події викликають у нас сильні емоції та чому? Як турбуватися про себе, працюючи з травматичними темами в контексті <i>культури пам’яті</i>?</h1>
+  </header>
+  <div class="dbody">
+    <div class="speaker no-photo">
+      <p class="sname">Iryna Eihelson</p>
+    </div>
+    <div class="dright">
+      <article class="rte">
+        <div class="paras" data-l="en">
+          <p>During the second meeting of our hybrid discussion group, we had the pleasure of speaking with Dr. Iryna Eihelson—social psychologist, researcher, trainer, and dialogue facilitator. Together, we explored human memory as a complex set of processes that includes selecting, storing, forgetting, recognizing, and recalling experiences. We looked at different forms of memory, considering how they differ from historical knowledge in their aims and in relation to emotions and embodied experience.</p>
+          <p>Memory shapes how we perceive and understand the world, even though we can never remember everything. It also enables continuity of the individual subject and a community. We discussed that experiences that leave a strong impression are more likely to stay with us, while each new impression can connect with and transform the memories we already hold.</p>
+          <p>Dr. Iryna Eihelson also spoke about the relationship between memory and trauma on both individual and collective levels. The impact of trauma on collective identity can be seen in the shared narratives, emotions, mental models, norms, and values. We discussed how the path towards healing often involves uncovering the unspoken and creating space and opportunities for the past to be integrated into the present. Iryna emphasized that how trauma is passed down through generations, and for how long, depends in part on how a society engages with it and works toward healing it. We also talked about the idea of the carrier of trauma and discussed ways of preventing or easing it. Iryna shared approaches grounded in paying attention to one’s own needs, injuries, resources, capacities, and limitations, as well as in psychological self-protection and self-regulation.</p>
+          <p>The discussion was interactive, inviting participants to share their observations and reflections. The complexity of memory became particularly tangible as we spoke about our personal experiences, the memories carried within our families, and the events that continue to shape our everyday lives.</p>
+        </div><div class="paras" data-l="de"><p>Beim zweiten Treffen unserer hybriden Diskussionsrunde hatten wir das Vergnügen, mit Dr. Iryna Eihelson zu sprechen – Sozialpsychologin, Forscherin, Trainerin und Dialog-Moderatorin. Gemeinsam erkundeten wir das menschliche Gedächtnis als ein komplexes Geflecht von Prozessen, zu denen das Auswählen, Speichern, Vergessen, Erkennen und Abrufen von Erfahrungen gehört. Wir betrachteten verschiedene Formen des Gedächtnisses und gingen darauf ein, wie sie sich hinsichtlich ihrer Ziele sowie in Bezug auf Emotionen und verkörperte Erfahrungen vom historischen Wissen unterscheiden.</p><p>Das Gedächtnis prägt, wie wir die Welt wahrnehmen und verstehen, auch wenn wir uns niemals an alles erinnern können. Es ermöglicht zudem die Kontinuität des einzelnen Subjekts und einer Gemeinschaft. Wir diskutierten, wie Erfahrungen, die einen starken Eindruck hinterlassen, eher in unserem Gedächtnis haften bleiben, während jeder neue Eindruck eine Verbindung zu unseren bereits vorhandenen Erinnerungen herstellen und diese verändern kann.</p><p>Dr. Iryna Eihelson sprach auch über den Zusammenhang zwischen Erinnerung und Trauma sowohl auf individueller als auch auf kollektiver Ebene. Die Auswirkungen von Trauma auf die kollektive Identität zeigen sich in gemeinsamen Erzählungen, Emotionen, Denkmodellen, Normen und Werten. Wir diskutierten, wie der Weg zur Heilung oft darin besteht, das Unausgesprochene aufzudecken und Raum und Möglichkeiten zu schaffen, damit die Vergangenheit in die Gegenwart integriert werden kann. Iryna betonte, dass es zum Teil davon abhängt, wie eine Gesellschaft mit Traumata umgeht und auf deren Heilung hinarbeitet, wie und wie lange diese über Generationen weitergegeben werden. Wir sprachen auch über das Konzept des „Trauma-Trägers“ und diskutierten Möglichkeiten, Traumata zu verhindern oder zu lindern. Iryna stellte Ansätze vor, die darauf basieren, auf die eigenen Bedürfnisse, Verletzungen, Ressourcen, Fähigkeiten und Grenzen zu achten sowie auf psychologischen Selbstschutz und Selbstregulierung.</p><p>Unsere Diskussion war interaktiv und lud die Teilnehmenden dazu ein, ihre Beobachtungen und Überlegungen zu teilen. Die Komplexität der Erinnerung wurde besonders greifbar, als wir über unsere persönlichen Erfahrungen, die in unseren Familien weitergegebenen Erinnerungen und die Ereignisse sprachen, die unser tägliches Leben weiterhin prägen.</p></div><div class="paras" data-l="uk"><p>Під час другої зустрічі нашої гібридної дискусійної групи ми поспілкувалися з докторкою Іриною Ейгельсон — соціальною психологинею, дослідницею, тренеркою та фасилітаторкою діалогу. Разом ми дослідили пам’ять як складний комплекс процесів, що охоплює відбір, зберігання, забування, впізнавання та відтворення досвіду. Ми розглянули різні форми пам’яті та їхні відмінності від історичного знання, які, зокрема, полягають у їхніх цілях, зв’язку з емоціями та втіленому досвіді.</p><p>Пам’ять формує те, як ми сприймаємо й розуміємо світ, хоча ми ніколи не можемо запам’ятати все. Вона також забезпечує тяглість як окремої людини, так і спільноти. Ми говорили про те, що переживання, які залишають сильне враження, з більшою ймовірністю залишаються з нами, тоді як кожне нове враження, пов’язуючись із тими спогадами, які ми вже маємо, може їх змінювати.</p><p>Ірина Ейгельсон також розповіла про зв’язок між пам’яттю та травмою на індивідуальному й колективному рівнях. Вплив травми на колективну ідентичність можна простежити у спільних наративах, емоціях, ментальних моделях, нормах і цінностях. Ми обговорили, як шлях до зцілення часто передбачає оприявнення замовчуваного та створення простору й можливостей для інтеграції минулого в сьогодення. Ірина також наголосила, що те, як і наскільки довго травма передається з покоління в покоління, залежить від того, як суспільство взаємодіє з нею та працює над її зціленням.</p><p>Ми також говорили про способи запобігти надмірному травматичному впливу під час роботи з темами колективної травми та пам’яті. Ірина Ейгельсон поділилася підходами, що ґрунтуються на уважному ставленні до власних потреб, травматичного досвіду, ресурсів, можливостей і обмежень, а також на психологічному самозахисті та саморегуляції.</p><p>Дискусія була інтерактивною: учасники й учасниці ділилися своїми спостереженнями та роздумами. Комплексність пам’яті стала особливо відчутною, коли ми говорили про власні досвіди, спогади, родинну пам’ять та події, які й досі формують наше повсякденне життя.</p></div>
+      </article>
+      <p class="dtl"><b data-l="en">Date of the discussion</b><b data-l="de">Datum der Diskussion</b><b data-l="uk">Дата дискусії</b><span>26.08.2026</span></p>
+    </div>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page sec team" data-page="team">
+  <div data-hdr></div>
+  <div class="tvbox"><img src="assets/tv-team.webp" alt="Green JVC television showing notes on a window" loading="lazy"></div>
+
+  <div class="member" style="--x:32;--y:552">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: Anna Lenchovska"><img src="assets/t-anna.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>I am a psychologist, trainer, and the director of the NGO Kyiv Educational Centre @tolerspace.ua I enjoy working with youth in international projects.</p>
+      <p>My work focuses on psychosocial support and capacity building. Since 2022, I have been leading support groups for teachers and the research team at the War Childhood Museum. Also, I train professionals on adolescent psychology and trauma-sensitive approaches for institutions, including “Teach for Ukraine”, Znovu, the Arctic University, VUM, the Ukrainian Centre for Holocaust Studies, and the eTwinning network.</p>
+      <p>One of my favourite projects is “Building bridges, not walls,” a rehabilitation training course for teenagers affected by war, initiated in 2014 to support war-affected youth.</p>
+      <p>From 2005 to 2018, I served as a Regional Consultant in Ukraine for the USC Shoah Foundation, where I led educational projects training multipliers to integrate video testimonies of Holocaust survivors into Ukrainian school curricula.</p>
+      </div><div class="bt" data-l="de"><p>Ich bin Psychologin, Fortbildnerin und Leiterin der NGO ‘Kyiv Educational Centre Tolerspace’. Ich arbeite gerne mit Jugendlichen im Rahmen internationaler Projekte. Meine Arbeit konzentriert sich auf psychosoziale Unterstützung und den Aufbau bzw. die Stärkung von Kompetenzen. Seit 2022 leite ich Unterstützungsgruppen für Lehrkräfte sowie das Forschungsteam am ‘War Childhood Museum’. Darüber hinaus schule ich Fachkräfte in den Bereichen Jugendpsychologie und traumasensible Ansätze für Institutionen und Organisationen wie ‘Teach for Ukraine’, Znovu, die Arktische Universität, VUM, das Ukrainische Zentrum für Holocaust-Studien und das eTwinning-Netzwerk.</p><p>Eines meiner Lieblingsprojekte ist „Building Bridges, Not Walls“ (Brücken bauen statt Mauern errichten), ein Rehabilitations- und Trainingsprogramm für Jugendliche, die vom Krieg betroffen sind. Das 2014 ins Leben gerufene Projekt hat zum Ziel, kriegsbetroffene junge Menschen zu unterstützen.</p><p>Von 2005 bis 2018 war ich als regionale Beraterin der USC Shoah Foundation in der Ukraine tätig. In dieser Funktion leitete ich Bildungsprojekte, in denen Multiplikator*innen darin geschult wurden, Videozeugnisse von Holocaust-Überlebenden in die ukrainischen Lehrpläne zu integrieren.</p></div><div class="bt" data-l="uk"><p>Я психологиня, тренерка та директорка ГО «Київський освітній центр “Простір Толерантності“». Мені подобається працювати над міжнародними молодіжними проєктами.</p><p>Моя робота зосереджена на психологічній підтримці та посиленні спроможності. З 2022 року я проводжу групи підтримки для викладачів та дослідницької команди Музею воєнного дитинства. Я навчаю психології підліткового віку та травмачутливого підходу професіоналів і представників інституцій, зокрема, «Навчай для України», «Znovu», Університету Арктики, Відкритого Університету Майдану, Українського Центру Вивчення Історії Голокосту та мережі eTwinning.</p><p>Один із моїх улюблених проєктів — це «Будуємо мости, а не стіни», реабілітаційний тренінговий курс для підлітків, які постраждали від війни. Цей проєкт було започатковано у 2014 році, щоб допомогти молоді, яка зазнала впливу війни.</p><p>З 2005 по 2018 роки я працювала регіональною консультанткою з України у Фонді Шоа Університету Південної Каліфорнії, де проводила тренінги-мультиплаєри освітніх проєктів щодо інтеграції відеосвідчень людей, які пережили Голокост, у шкільну освітню програму.</p></div>
+    </div>
+    <p class="mname">Anna Lenchovska</p>
+  </div>
+
+  <div class="member z" style="--x:500;--y:742">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: Sofiia Bilohryva"><img src="assets/t-sofiia.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>I am a communication manager and youth coordinator. I hold a bachelor’s degree in Cultural Studies, with an academic interest in haptic visuality in cinema and photography. In the past three years, I’ve been working at the NGO TolerSpace on communications and coordination of youth projects, focusing on non-formal education on human rights and anti-discrimination.</p>
+      </div><div class="bt" data-l="de"><p>Ich bin Kommunikationsmanagerin und Koordinatorin in Jugendprojekten. Ich habe einen Bachelorabschluss in Kulturwissenschaften und beschäftige mich akademisch mit haptischer Visualität in Film und Fotografie. Seit drei Jahren arbeite ich bei der NGO TolerSpace im Bereich der Kommunikation und Projektkoordination. Dabei liegt mein Schwerpunkt auf non-formaler Bildung zu Menschenrechten und Antidiskriminierung.</p></div><div class="bt" data-l="uk"><p>Я комунікаційна менеджерка та молодіжна координаторка. Я маю ступінь бакалавра з культурології та цікавлюся гаптичною візуальністю в кінематографі та фотографії. Протягом останніх трьох років я працювала над комунікаціями та координацією молодіжних проєктів у ГО «TolerSpace», зосереджуючись на неформальній освіті з питань прав людини та боротьби з дискримінацією.</p></div>
+    </div>
+    <p class="mname">Sofiia Bilohryva</p>
+  </div>
+
+  <div class="member" style="--x:968;--y:552">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: Eva Piňosová"><img src="assets/t-eva.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>I am a social worker specializing in education and pedagogy in an <a href="https://www.instagram.com/explore/tags/international/">#international</a> context as well as in <a href="https://www.instagram.com/explore/tags/cultural/">cultural</a> work. I hold an M.A. in Culture, Aesthetics, and Media. Since 2021, I’ve worked in historical, political, and cultural education, most recently as project lead for “What does liberation mean (here)?” at the Alter Schlachthof memorial site in Düsseldorf. In 2022, I developed the project ‘Pack your things’ with Xenia Gromak, which focuses on the Ukrainian women who had fled to our region in the wake of Russia’s full-scale invasion.</p>
+      <p>In addition to my educational work on site, I accompany study trips to memorial sites in Poland and the Czech Republic, exploring with students how remembrance and memory culture are approached beyond Germany. In 2025, driven by this interest, I also traveled to Ukraine as part of the project “Remembrance in Dialogue”, where I met with Anna Lenchovska and Kateryna Osypchuk, and subsequently, we developed the project “Creative Remembrance” together.</p>
+      <p>I enjoy working with aesthetic and artistic approaches, focusing on processuality. In my creative work, I specialize in photography and collage. I am interested in continuities from the Nazi era and how we can address them from multiple perspectives today.</p>
+      </div><div class="bt" data-l="de"><p>Ich bin Sozialarbeiterin mit den Schwerpunkten Bildung und Erziehung im internationalen Kontext sowie Kulturarbeit. Ich habe einen Masterabschluss in Kultur, Ästhetik und Medien. Seit 2021 bin ich im Bereich der historischen, politischen und kulturellen Bildung tätig, zuletzt als Projektleiterin des Projekts „Was bedeutet (hier) Befreiung?“ am Erinnerungsort Alter Schlachthof in Düsseldorf.</p><p>Im Jahr 2022 entwickelte ich gemeinsam mit Xenia Gromak das Projekt ‘Pack deine Sachen’, das sich mit Frauen aus der Ukraine beschäftigt, die infolge des russischen Angriffskriegs nach Deutschland geflohen sind.</p><p>Neben der Bildungsarbeit vor Ort begleite ich Gedenkstättenfahrten  nach Polen und Tschechien und blicke mit Studierenden auf die Umgangsweise mit NS-Unrecht und Erinnerungskultur außerhalb Deutschlands. 2025 reiste ich aus dieser Motivation auch in die Ukraine, im Rahmen des Projekts ‘Remebrance in Dialogue’, und konzipierte anschließend gemeinsam mit Anna Lenchovska und Kateryna Osypchuk das Projekt ‘Creative Remembrance’.</p><p>Mir ist es lieb, mit ästhetischen und künstlerischen Ansätzen zu arbeiten, mein Fokus liegt auf Prozessorientierung. In meiner eigenen künstlerischen Praxis beschäftige ich mich schwerpunktmäßig mit Fotografie und Collage. Inhaltlich befasse ich mich mit den Kontinuitäten aus der NS-Zeit und der Frage, wie wir sie heute aus unterschiedlichen Perspektiven betrachten und anpacken können.</p></div><div class="bt" data-l="uk"><p>Я соціальна працівниця й спеціалізуюся на освіті й педагогіці в міжнародних контекстах, а також на роботі в сфері культури. Я маю магістерський ступінь за спеціальністю «Культура, естетика та медіа». З 2021 року я працюю у сфері історичної, політичної та культурної освіти — нещодавно як координаторка проєкту «What does liberation mean (here)?» у меморіальному центрі Alter Schlachthof у Дюсельдорфі. У 2022 році разом із Ксенією Громак я розробила проєкт «Pack your things», присвячений історіям українських жінок, які переїхали до нашого регіону на початку повномасштабного вторгнення Росії в Україну.</p><p>Окрім освітньої роботи, я супроводжую навчальні поїздки до меморіальних місць у Польщі та Чехії, досліджуючи разом зі студентами підходи до роботи з пам’яттю та культуру пам’яті за межами Німеччини. Зацікавлена цією темою, у 2025 році я поїхала до України в рамках проєкту «Remembrance in Dialogue», де познайомилася з Анною Ленчовською та Катериною Осипчук, з якими ми згодом розробили «Creative Remembrance».</p><p>Мені подобається працювати з естетичними та художніми підходами, зосереджуючись на процесуальності. У творчій діяльності я спеціалізуюся на фотографії та колажах. Мене цікавлять наслідки нацистської епохи та те, як ми можемо розглядати їх сьогодні з різних точок зору.</p></div>
+    </div>
+    <p class="mname">Eva Piňosová</p>
+  </div>
+
+  <div class="member z right" style="--x:1436;--y:742">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: Kateryna Osypchuk"><img src="assets/t-kateryna.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>I am an independent researcher and an education project manager. I hold an MA in <i>History in the Public Sphere</i> from Central European University, Tokyo University of Foreign Studies, and NOVA University Lisbon. Over the last 4 years, I have worked on academic education programs, including the Global Invisible University, as well as cultural and artistic projects. I currently manage academic education programs at the British Council Ukraine. As a researcher and educator, I focus on post-socialist memory politics, the politics of memorialization, and testimony-based approaches to memory education.</p>
+      </div><div class="bt" data-l="de"><p>Ich bin unabhängig wissenschaftlich und arbeite als Projektmanager*in im Bildungsbereich. Meinen Masterabschluss in „History in the Public Sphere“ habe ich an der Central European University, der Tokyo University of Foreign Studies und der NOVA University Lissabon erlangt. In den vergangenen vier Jahren habe ich an akademischen Bildungsprogrammen wie der Global Invisible University (GIU) sowie an kulturellen und künstlerischen Projekten mitgewirkt. Derzeit leite ich Bildungsprojekte im akademischen Bereich beim British Council.</p><p>In meiner Forschung und Bildungsarbeit beschäftige ich mich mit postsozialistischer Erinnerungspolitik, der Politik des Gedenkens sowie mit Ansätzen der Erinnerungsarbeit im Bildungsbereich, die auf Zeitzeug*innenberichten basieren.</p></div><div class="bt" data-l="uk"><p>Я незалежна дослідниця та менеджерка освітніх проєктів. Я маю магістерський ступінь із публічної історії від консорціуму університетів (Центральноєвропейський університет, Токійський університет міжнародних досліджень, Університет NOVA в Лісабоні). Упродовж останніх 4 років я працюю над культурними проєктами й програмами академічної освіти, зокрема координую Глобальний невидимий університет (GIU). Наразі я є менеджеркою проєктів академічної освіти у Британській Раді. У дослідницькій та викладацькій практиці я займаюся темами постсоціалістичних політик пам’яті, політик меморіалізації та підходами до освіти в галузі пам’яті, що ґрунтуються на використанні свідчень.</p></div>
+    </div>
+    <p class="mname">Kateryna Osypchuk</p>
+  </div>
+
+  <div class="member" style="--x:32;--y:1076">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: cornelius schaper"><img src="assets/t-cornelius.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>cornelius schaper works as a video/ performance artist and dramaturg. In 2024, he presented the solo piece “Polaroids and Stardust” in Mainz. That same year, he participated in a German-Ukrainian artist lab in Berlin, a cultural exchange, and a residency in Ukraine. In 2025, he received the Berlin Work and Research Stipend. In 2026, he is a fellow at the Künstlerhaus Lukas Ahrenshoop. His work focuses on social structures, public space, and the cultural practice of remembrance.</p>
+      </div><div class="bt" data-l="de"><p>cornelius schaper arbeitet als Video-/ Performancekünstler und Dramaturg. 2024  zeigte er das Solo „Polaroids und Sternenstaub“ in Mainz. Im selben Jahr war er Teil  eines deutsch-ukrainischen artist lab in Berlin, eines Kulturaustausches und einer  Residenz in der Ukraine. 2025 erhielt das Berliner Arbeits- und  Recherchestipendium. 2026 ist er Stipendiat im Künstlerhaus Lukas Ahrenshoop. Schwerpunkte seiner Arbeit sind soziale Strukturen, öffentlicher Raum und die  kulturelle Praxis des Erinnerns.</p></div><div class="bt" data-l="uk"><p>корнеліус шапер — драматург, працює з відео й перформативними мистецтвами. У 2024 презентував солопроєкт «Polaroids and Stardust» у Майнці. Того ж року корнеліус долучився до німецько-української мистецької лабораторії у Берліні, культурного обміну та резиденції в Україні. У 2025 він отримав Берлінську стипендію на творчу та наукову діяльність, а в 2026 став стипендіатом Künstlerhaus Lukas Ahrenshoop. Його творчість зосереджена на соціальних структурах, публічному просторі та культурній практиці пам’яті.</p></div>
+    </div>
+    <p class="mname">cornelius schaper</p>
+  </div>
+
+  <div class="member z" style="--x:968;--y:1266">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: Eugene Lisniak"><img src="assets/t-eugene.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>Born in Kryvyi Rih in 1994, Eugene Lisniak gained his academic foundation in monumental painting in Lviv and furthered his studies in contemporary art in Kyiv. Throughout his career, the artist has presented a series of landmark solo and group exhibitions. A new chapter in his artistic journey began with his move to Düsseldorf in 2025, where he currently lives and works. Most recently, in his project A Shared Realm, funded by the Cultural Office of Düsseldorf.</p>
+      </div><div class="bt" data-l="de"><p>Eugene Lisniak wurde 1994 in Krywyj Rih geboren. Seine akademische Ausbildung in Monumentalmalerei erhielt er in Lwiw. Anschließend vertiefte er seine Kenntnisse im Bereich der zeitgenössischen Kunst in Kyjiw. Im Laufe seiner künstlerischen Laufbahn präsentierte er zahlreiche bedeutende Einzel- und Gruppenausstellungen. Mit seinem Umzug nach Düsseldorf im Jahr 2025 begann ein neues Kapitel seines künstlerischen Werdegangs. Dort lebt und arbeitet er derzeit. Zuletzt in seinem durch das Kulturamt der Landeshauptstadt Düsseldorf geförderten Projekts ‘A shared Realm’.</p></div><div class="bt" data-l="uk"><p>Євген Лісняк народився у Кривому Розі в 1994 році. Академічну основу в монументальному живописі він здобув у Львові, а подальшу освіту з сучасного мистецтва — у Києві. Протягом своєї кар’єри Євген провів низку знакових персональних і групових виставок. Новий етап у його творчому шляху розпочався з переїзду до Дюссельдорфа у 2025 році, де він наразі живе й працює. Нещодавно він реалізував проєкт «A Shared Realm», фінансований правлінням культури міста Дюссельдорфа.</p></div>
+    </div>
+    <p class="mname">Eugene Lisniak</p>
+  </div>
+
+  <div class="member right" style="--x:1592;--y:1266">
+    <button class="photo" aria-expanded="false" aria-label="Show bio: Daria Molokoiedova"><img src="assets/t-daria.jpg" alt="" loading="lazy"></button>
+    <div class="bio" hidden>
+      <button class="close" aria-label="Close bio"></button>
+      <div class="bt" data-l="en">
+      <p>Born in 2001 in Kramatorsk, Donetsk Oblast. In 2023, she received a bachelor’s degree from the Kharkiv State Academy of Design and Arts, majoring in “Photography and Visual Practices.” In 2022, she studied at the Lviv National Academy of Arts in the Department of Contemporary Art Practices. Since 2023, she has lived and worked in Kyiv.</p>
+      <p>Multimedia artist. Featured in the second edition of the Ukrainian section of Secondary Archive, as well as in the archival projects “The Sky Is Open. Voices From Ukraine” and “Ukraine in Flames” (Small Gallery of the Art Arsenal). Nominee for the 2025 PinchukArtCentre prize. Founder of the interdisciplinary project about love, “It’s love, darling”. In 2026, she won the MUKhi competition for evolving Ukrainian artists with her installation work <i>My Life Is Ruins</i>.</p>
+      </div><div class="bt" data-l="de"><p>Geboren 2001 in Kramatorsk, Oblast Donezk. 2023 erwarb sie ihren Bachelorabschluss an der Staatlichen Akademie für Design und Kunst Charkiw mit dem Schwerpunkt „Fotografie und visuelle Praktiken“. 2022 studierte sie an der Nationalen Akademie der Künste Lwiw im Fachbereich für zeitgenössische künstlerische Praktiken. Seit 2023 lebt und arbeitet sie in Kyjiw.</p><p>Sie ist Multimedia-Künstlerin und in der zweiten Ausgabe der ukrainischen Sektion des Secondary Archive sowie in den Archivprojekten „The Sky Is Open. Voices From Ukraine“ und „Ukraine in Flames“  vertreten. 2025 war sie für den Preis des PinchukArtCentre nominiert. Sie ist Gründerin des interdisziplinären Projekts über die Liebe „It’s Love, Darling“. 2026 gewann sie mit ihrer Installationsarbeit My Life Is Ruins den Wettbewerb MUKhi für aufstrebende ukrainische Künstler*innen.</p></div><div class="bt" data-l="uk"><p>Народилася у 2001 році в Краматорську, Донецькій області. У 2023 році отримала ступінь бакалавра в Харківській державній академії дизайну та мистецтв за спеціальністю «Фотографія та візуальні практики». У 2022 році навчалася у Львівській національній академії мистецтв на кафедрі актуальних мистецьких практик. З 2023 року живе та працює в Києві.</p><p>Мультимедійна художниця. Брала участь у другому випуску української секції Secondary Archive, а також в архівних проєктах «The Sky Is Open. Voices From Ukraine» та «Ukraine in Flames» (Мала галерея «Арт-Арсенал»). Номінантка на премію PinchukArtCentre 2025 року. Засновниця міждисциплінарного проєкту про кохання «It’s love, darling». У  2026 році Дар’я перемогла у конкурсі Молодих Українських Художників і Художниць (МУХі) з проєктом «Моє життя — руїни».</p></div>
+    </div>
+    <p class="mname">Daria Molokoiedova</p>
+  </div>
+
+  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page project" data-page="daria-zhuravel" data-title="Daria Zhuravel" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name">Daria Zhuravel</h1>
+    <div class="paras" data-l="en">
+      <p>Daria Zhuravel is a Ukrainian filmmaker and artist working across documentary, fiction, and multidisciplinary practices. Born in Odesa, she lives and works in between Kyiv and Europe. She holds a BA in Performing Arts from the I. K. Karpenko-Karyi Kyiv National University of Theatre, Cinema and Television.</p>
+      <p>Her artistic practice combines documentary methodologies, performance, archival research, and fictional strategies to explore war, youth, memory, and the ways historical transformations shape individual and collective realities. Through moving image and sound, she experiments with the boundaries between the real and the imagined, exploring how different forms of representation shape our understanding of the contemporary world.</p>
+      <p>She took part in TBA21’s Nocturnal Walkthroughs at the Thyssen-Bornemisza Museum and was a fellow of Biennale College Blend with her project. Her films have screened at international festivals, her short film Walk was included in the Ukrainian New Wave anthology curated by the Dovzhenko Centre. She is also an alumna of Salzburg Summer Academy, Ji.hlava Academy, the VAC School of Visual Anthropology, and the VdR Development Lab, among others.</p>
+    </div><div class="paras" data-l="de"><p>Daria Zhuravel ist eine ukrainische Filmemacherin und Künstlerin in den Bereichen Dokumentarfilm, Spielfilm sowie in interdisziplinären Kunstformen. Sie wurde in Odessa geboren und lebt und arbeitet abwechselnd in Kyjiw und in Europa. Sie hat einen Bachelor-Abschluss in Darstellender Kunst von der I. K. Karpenko-Karyi Nationaluniversität für Theater, Film und Fernsehen in Kyjiw.</p><p>In ihrer künstlerischen Praxis verbindet sie dokumentarische Methoden, Performance, Archivforschung und fiktionale Strategien, um Themen wie Krieg, Jugend und Erinnerung zu untersuchen und zu ergründen, wie historische Transformationsprozesse die individuelle und kollektive Realität prägen. Mithilfe von bewegten Bildern und Ton experimentiert sie mit den Grenzen zwischen Realität und Fiktion und untersucht, wie verschiedene Darstellungsformen unser Verständnis der heutigen Welt beeinflussen.</p></div><div class="paras" data-l="uk"><p>Дар’я Журавель — українська кінорежисерка та мисткиня, яка працює з документальним та ігровим кіно та мультидисциплінарними практиками. Народилася в Одесі, нині живе й працює між Києвом та Європою. Здобула ступінь бакалавра сценічних мистецтв у Київському національному університеті театру, кіно та телебачення імені І. К. Карпенка-Карого. У своїй мистецькій практиці вона поєднує документальні методи, перформанс, роботу з архівами та художній вимисел. У центрі її уваги — теми війни, молоді й пам’яті, а також те, як історичні трансформації впливають на індивідуальну та колективну реальність.</p><p>За допомогою рухомого зображення та звуку вона експериментує з межами між реальним і уявним, досліджуючи, як різні форми репрезентації формують наше розуміння сучасного світу. Вона брала участь у програмі «Nocturnal Walkthroughs» від TBA21 у Музеї Тіссен-Борнеміса та була стипендіаткою Biennale College Blend зі своїм проєктом. Її фільми демонструвалися на міжнародних фестивалях, а короткометражний фільм «Walk» увійшов до антології «Українська нова хвиля», куратором якої виступив Центр імені Довженка. Вона також є випускницею Літньої академії в Зальцбурзі, Академії «Ji.hlava», Школи візуальної антропології VAC та Лабораторії розвитку VdR.</p></div>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row">
+      <h2 class="pj-title" data-l="en">A Few Minutes of Silence</h2><h2 class="pj-title" data-l="de">Ein paar Minuten Stille</h2><h2 class="pj-title" data-l="uk">Декілька хвилин мовчання</h2>
+      <div class="pj-meta"><p data-l="en">Ukraine, 2026</p><p data-l="de">Ukraine, 2026</p><p data-l="uk">Україна, 2026</p><p data-l="en">Short Film/Video Installation (Single, 2 or 3 channels)</p><p data-l="de">Kurzfilm/Videoinstallation (Ein-, Zwei- oder Drei-Kanal)</p><p data-l="uk">Короткометражний фільм / відеоінсталяція (одно-, дво- або триканальна)</p></div>
+    </div>
+    <button class="pj-btn" type="button" data-video="assets/trailer.mp4" data-poster="assets/trailer-poster.jpg" data-label="Trailer: A Few Minutes of Silence" data-l="en">Watch Trailer</button><button class="pj-btn" type="button" data-video="assets/trailer.mp4" data-poster="assets/trailer-poster.jpg" data-label="Trailer: A Few Minutes of Silence" data-l="de">Trailer ansehen</button><button class="pj-btn" type="button" data-video="assets/trailer.mp4" data-poster="assets/trailer-poster.jpg" data-label="Trailer: A Few Minutes of Silence" data-l="uk">Дивитися трейлер</button>
+    <div class="pj-gallery">
+      <figure class="pj-img" style="aspect-ratio:764/529"><img src="assets/dz-1.jpg" alt="Two people crossing a city square during the Minute of Silence" loading="lazy"></figure>
+      <figure class="pj-img pj-aside" style="aspect-ratio:296/205"><img src="assets/dz-2.jpg" alt="Film still from A Few Minutes of Silence" loading="lazy"></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>Since 2022, the Minute of Silence has become a daily ritual of remembrance in Ukraine. Every morning at 9 o’clock, across the country, everyday life is interrupted for sixty seconds. Cities become stages on which the ritual is performed, observed, or missed.</p>
+      <p>The Minute of Silence is one of its most immediate forms: a small, repeated act through which a society attempts to hold its dead within the present. I approach this ritual from within, but with a camera. I am both part of the society performing it and someone trying to look at it from a distance. What does it mean for us? For others? What happens when private grief is translated into a prescribed collective gesture? Does collective mourning actually help? Can it offer, even for one minute, the feeling that we are not alone, as if the nation itself could become a kind of big mother, holding those who remain in grief?</p>
+      <p>The work stretches the prescribed one minute into several minutes, bringing different instances of the ritual together and lingering on the moment when society attempts to come to a halt. A man on his way to work stops when the Minute of Silence is announced and becomes still. The film suspends itself around this simple action, allowing the question of why to remain open. This is also where the film turns towards its own medium. Film, like memory, is an act of construction, selection and preservation. By fragmenting and recomposing the ritual, the film asks whether collective memory is ever simply given to us, or whether it is something we continuously construct.</p>
+      <p>In response to the deliberate slowness, the final movement takes this question beyond the present.</p>
+    </div><div class="paras" data-l="de"><p>Seit 2022 ist die Schweigeminute in der Ukraine zu einem täglichen Ritual des Gedenkens geworden. Jeden Morgen um 9 Uhr wird im ganzen Land der Alltag für sechzig Sekunden unterbrochen. Städte werden zu Bühnen, auf denen das Ritual vollzogen, beobachtet oder verpasst wird.</p><p>Die Schweigeminute ist eine seiner unmittelbarsten Formen: eine kleine, wiederholte Handlung, mit der eine Gesellschaft versucht, ihre Toten in der Gegenwart zu halten. Ich nähere mich diesem Ritual von innen, aber mit einer Kamera. Ich bin zugleich Teil der Gesellschaft, die es vollzieht, und jemand, der versucht, es aus der Distanz zu betrachten. Was bedeutet es für uns? Für andere? Was geschieht, wenn private Trauer in eine vorgeschriebene kollektive Geste übersetzt wird? Hilft kollektives Trauern tatsächlich? Kann es, wenn auch nur für eine Minute, das Gefühl geben, nicht allein zu sein – als könnte die Nation selbst zu einer Art großer Mutter werden, die diejenigen hält, die in Trauer zurückbleiben?</p><p>Die Arbeit dehnt die vorgeschriebene eine Minute auf mehrere Minuten aus, bringt verschiedene Momente des Rituals zusammen und verweilt in dem Augenblick, in dem die Gesellschaft versucht, innezuhalten. Ein Mann auf dem Weg zur Arbeit bleibt stehen, als die Schweigeminute angekündigt wird, und erstarrt. Der Film schwebt um diese einfache Handlung und lässt die Frage nach dem Warum offen. Hier wendet sich der Film auch seinem eigenen Medium zu. Film ist, wie Erinnerung, ein Akt des Konstruierens, Auswählens und Bewahrens. Indem er das Ritual fragmentiert und neu zusammensetzt, fragt der Film, ob kollektive Erinnerung uns jemals einfach gegeben ist oder ob wir sie fortwährend konstruieren.</p><p>Als Antwort auf die bewusste Langsamkeit führt der letzte Teil diese Frage über die Gegenwart hinaus.</p></div><div class="paras" data-l="uk"><p>Від 2022 року хвилина мовчання стала в Україні щоденним ритуалом пам’яті. Щоранку о 9:00 по всій країні буденне життя переривається на шістдесят секунд. Міста стають сценами, на яких цей ритуал виконують, спостерігають або пропускають.</p><p>Хвилина мовчання — одна з його найбезпосередніших форм: невелика повторювана дія, через яку суспільство намагається втримати своїх загиблих у теперішньому. Я підходжу до цього ритуалу зсередини, але з камерою. Я водночас частина суспільства, яке його виконує, і людина, що намагається подивитися на нього збоку. Що він означає для нас? Для інших? Що відбувається, коли приватне горе перетворюється на приписаний колективний жест? Чи справді допомагає колективна скорбота? Чи може вона дати, хоча б на одну хвилину, відчуття, що ми не самі, ніби сама нація може стати такою собі великою матір’ю, яка тримає тих, хто лишився в горі?</p><p>Робота розтягує приписану одну хвилину на кілька, поєднуючи різні прояви ритуалу й затримуючись на моменті, коли суспільство намагається зупинитися. Чоловік дорогою на роботу зупиняється, коли оголошують хвилину мовчання, і завмирає. Фільм ніби зависає довкола цієї простої дії, залишаючи питання «чому» відкритим. Саме тут фільм звертається і до власного медіуму. Кіно, як і пам’ять, — це акт конструювання, відбору та збереження. Фрагментуючи й заново збираючи ритуал, фільм запитує, чи колективна пам’ять колись просто дається нам, чи це те, що ми безперервно конструюємо.</p><p>У відповідь на навмисну повільність фінальна частина виводить це питання за межі теперішнього.</p></div>
+    <p class="pj-quote" data-l="en">What if we no longer need monuments of stone or bronze to <i>remember?</i></p><p class="pj-quote" data-l="de">Was, wenn wir keine Denkmäler aus Stein oder Bronze mehr brauchen, um uns zu <i>erinnern?</i></p><p class="pj-quote" data-l="uk">Що, як нам більше не потрібні пам’ятники з каменю чи бронзи, щоб <i>пам’ятати?</i></p>
+    <figure class="pj-img" style="aspect-ratio:725/502"><img src="assets/dz-3.jpg" alt="A crow on a railing, film still" loading="lazy"></figure>
+    <div class="paras" data-l="en">
+      <p>I am interested in this as an open question about the future: how do we continue living with memory? What can become genuinely collective for us? And what can a ritual do, not only in the immediate aftermath of loss, but over generations? A small collective gesture through which a society negotiates grief, memory, presence and the possibility of living together. The work asks whether such gestures can become more than commemorative forms: whether they can become temporary spaces in which another way of being together can be imagined.</p>
+      <p>The work exists as a single-channel film and can also be presented as a two- or three-channel installation, separating and recombining the fragmented reality of the city, the collective urban scene, and the prolonged black-screen Minute of Silence together with the epilogue.</p>
+    </div><div class="paras" data-l="de"><p>Mich interessiert das als offene Frage an die Zukunft: Wie leben wir weiter mit der Erinnerung? Was kann für uns wirklich kollektiv werden? Und was kann ein Ritual bewirken – nicht nur unmittelbar nach dem Verlust, sondern über Generationen hinweg? Eine kleine kollektive Geste, durch die eine Gesellschaft Trauer, Erinnerung, Gegenwart und die Möglichkeit des Zusammenlebens aushandelt. Die Arbeit fragt, ob solche Gesten mehr sein können als Formen des Gedenkens: ob sie zu vorübergehenden Räumen werden können, in denen sich eine andere Art des Miteinanders vorstellen lässt.</p><p>Die Arbeit existiert als Ein-Kanal-Film und kann auch als Zwei- oder Drei-Kanal-Installation gezeigt werden, die die fragmentierte Realität der Stadt, die kollektive urbane Szene und die verlängerte Schweigeminute auf schwarzem Bildschirm samt Epilog voneinander trennt und neu zusammensetzt.</p></div><div class="paras" data-l="uk"><p>Мене цікавить це як відкрите питання про майбутнє: як нам жити далі з пам’яттю? Що може стати для нас справді спільним? І що може ритуал — не лише одразу після втрати, а впродовж поколінь? Невеликий колективний жест, через який суспільство домовляється про горе, пам’ять, присутність і можливість жити разом. Робота запитує, чи можуть такі жести стати чимось більшим, ніж формами вшанування: чи можуть вони стати тимчасовими просторами, у яких можна уявити інший спосіб бути разом.</p><p>Робота існує як одноканальний фільм, а також може бути представлена як дво- або триканальна інсталяція, що розділяє й по-новому поєднує фрагментовану реальність міста, колективну міську сцену та подовжену хвилину мовчання на чорному екрані разом з епілогом.</p></div>
+    <figure class="pj-img" style="aspect-ratio:764/529"><img src="assets/dz-4.jpg" alt="Close-up of a young woman, film still" loading="lazy"></figure>
+    <div class="credits">
+      <div>
+        <p class="cr-h">Credits</p>
+        <dl>
+          <div><dt>Director and editor</dt><dd>Daria Zhuravel</dd></div>
+          <div><dt>Producer</dt><dd>Anastasiia Zakhilko</dd></div>
+          <div><dt>DOP</dt><dd>Oleksandra Lianna</dd></div>
+          <div><dt>Sound Operator</dt><dd>Matvii Dobrianskyi</dd></div>
+          <div><dt>Casting</dt><dd>Anastasiia Palko</dd></div>
+          <div><dt>Editing consultant</dt><dd>Enea Zucchetti</dd></div>
+        </dl>
+      </div>
+      <div>
+        <p class="cr-h">Big thanks</p>
+        <p>Oleksandra Dyka, Yehor Kyselov, Mariyka Kucherenko, Kateryna Holotova, Andriy Yarema, Petro Pylypenko, Olga Sudarikova, Iolanta Bohdiun, Enea Zucchetti.</p>
+      </div>
+    </div>
+    <p class="pj-note">The voice-over text is taken from Sixty Seconds to Swallow, the sixth issue of <b>Solomiya Magazine</b>.</p>
+  </article>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page project" data-page="veronika-moroz" data-title="Veronika Moroz" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name">Veronika Moroz</h1>
+    <div class="paras" data-l="en">
+      <p>My name is Veronika, and I'm an emerging artist from Ukraine. I explore the intersection of memory, nature, traumatic growth, and heritage through drawings, collages, and multimedia practices.</p>
+    </div><div class="paras" data-l="de"><p>Mein Name ist Veronika und ich bin eine aufstrebende Künstlerin aus der Ukraine. In meinen Zeichnungen, Collagen und multimedialen Arbeiten setze ich mich mit der Schnittstelle zwischen Erinnerung, Natur, traumatischem Wachstum und kulturellem Erbe auseinander.</p></div><div class="paras" data-l="uk"><p>Мене звати Вероніка, я мисткиня з України. У своїй практиці я досліджую взаємозв’язки між пам’яттю, природою, травматичним зростанням та спадщиною, звертаючись до малюнка, колажу та мультимедійних форм.</p></div>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row end">
+      <h2 class="pj-title nowrap" data-l="en">Collages</h2><h2 class="pj-title nowrap" data-l="de">Collagen</h2><h2 class="pj-title nowrap" data-l="uk">Колажі</h2>
+      <div class="pj-meta"><p data-l="en">Ukraine, 2026</p><p data-l="de">Ukraine, 2026</p><p data-l="uk">Україна, 2026</p><p data-l="en">Collages Series</p><p data-l="de">Collagen-Serie</p><p data-l="uk">Серія колажів</p></div>
+    </div>
+    <a class="pj-btn" href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTI5ODY3NTU2Nzc2NDUx?story_media_id=3941120535914964182_4361866727&amp;cplk=MXFwamJmbG5lODNveA==" target="_blank" rel="noopener" data-l="en">Open in Instagram</a><a class="pj-btn" href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTI5ODY3NTU2Nzc2NDUx?story_media_id=3941120535914964182_4361866727&amp;cplk=MXFwamJmbG5lODNveA==" target="_blank" rel="noopener" data-l="de">Auf Instagram öffnen</a><a class="pj-btn" href="https://www.instagram.com/s/aGlnaGxpZ2h0OjE4MTI5ODY3NTU2Nzc2NDUx?story_media_id=3941120535914964182_4361866727&amp;cplk=MXFwamJmbG5lODNveA==" target="_blank" rel="noopener" data-l="uk">Відкрити в Instagram</a>
+    <div class="pj-gallery mid">
+      <figure class="pj-img" style="aspect-ratio:764/549"><img src="assets/vm-1.jpg" alt="Collage in red: abstract marks over a photograph of the destroyed Chornobyl Museum exhibition" loading="lazy"></figure>
+      <figure class="pj-img pj-aside" style="aspect-ratio:296/213"><img src="assets/vm-1bw.jpg" alt="Black and white version of the first collage" loading="lazy"></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>This series began as a personal response to the destruction of the Chornobyl Museum in Kyiv following a Russian attack. I contacted the museum directly to ask for photographs of the building and its exhibitions before and after the destruction. The museum welcomed my initiative and shared these images with me.</p>
+      <p>This work explores grief, anger, and the layered experience of loss following the destruction of the Chornobyl Museum in Kyiv. I began working with the anger I felt towards the destruction of a place that preserved the memory of the Chornobyl disaster. Although buildings can be rebuilt, the museum held unique exhibitions, around 40% of which were destroyed and lost forever along with much of the building itself.</p>
+      <p>On a transparent sheet, I expressed my anger through abstract marks made with different tools. I then layered a photograph taken after the attack, showing the remains of an exhibition, "The Lost Worlds". The title can still be visible among the ruins. The exhibition had documented the villages, towns, and lives lost as a result of the Chornobyl disaster. Seeing these words in the destroyed museum made me think about how a place dedicated to remembering one tragedy had itself become a site of destruction and loss. Through the layering of the image, I wanted to explore this accumulation of grief: mourning not only what had been destroyed, but also the loss of a place that existed to keep other losses from being forgotten.</p>
+    </div><div class="paras" data-l="de"><p>Diese Serie entstand als persönliche Reaktion auf die Zerstörung des Tschernobyl-Museums in Kyjiw infolge eines russischen Angriffs. Ich wandte mich direkt an das Museum, um Fotos des Gebäudes und seiner Ausstellungen vor und nach der Zerstörung anzufordern. Das Museum begrüßte meine Initiative und stellte mir diese Bilder zur Verfügung.</p><p>Diese Arbeit setzt sich mit Trauer, Wut und der vielschichtigen Erfahrung des Verlusts nach der Zerstörung des Tschernobyl-Museums in Kyjiw auseinander. Ich begann damit, mich mit der Wut auseinanderzusetzen, die ich angesichts der Zerstörung eines Ortes empfand, der die Erinnerung an die Katastrophe von Tschernobyl bewahrte. Zwar können Gebäude wieder aufgebaut werden, doch das Museum beherbergte einzigartige Ausstellungen, von denen etwa 40 % zerstört wurden und zusammen mit einem Großteil des Gebäudes selbst für immer verloren sind.</p><p>Auf einer transparenten Folie habe ich meine Wut durch abstrakte Markierungen zum Ausdruck gebracht, die ich mit verschiedenen Werkzeugen angefertigt habe. Darauf habe ich ein Foto überlagert, das nach dem Anschlag aufgenommen wurde und die Überreste der Ausstellung „The Lost Worlds“ zeigt. Der Titel ist inmitten der Trümmer noch zu erkennen. Die Ausstellung hatte die Dörfer, Städte und Menschenleben dokumentiert, die infolge der Katastrophe von Tschernobyl verloren gingen.</p><p>Als ich diese Worte in dem zerstörten Museum sah, musste ich darüber nachdenken, wie ein Ort, der dem Gedenken an eine Tragödie gewidmet war, selbst zu einem Ort der Zerstörung und des Verlusts geworden war. Durch die Überlagerung der Bilder wollte ich diese Anhäufung von Trauer erforschen: die Trauer nicht nur um das, was zerstört worden war, sondern auch um den Verlust eines Ortes, der dazu diente, andere Verluste nicht in Vergessenheit geraten zu lassen.</p></div><div class="paras" data-l="uk"><p>Ця серія виникла як особиста реакція на руйнування Чорнобильського музею в Києві внаслідок російської атаки. Я звернулась до музею з проханням поділитися фотографіями будівлі та її експозицій до й після атаки. Музей підтримав мою ініціативу й надав мені ці зображення.</p><p>Ця робота досліджує переживання горя, гніву та багатошаровості втрати, спричиненої руйнуванням Чорнобильського музею в Києві. Я почала працювати з гнівом, який відчувала через знищення місця, що зберігало пам’ять про Чорнобильську катастрофу. Будівлі завжди можна відбудувати, проте музей мав унікальні експозиції: близько 40 % із них було знищено й втрачено назавжди разом зі значною частиною самої будівлі.</p><p>На прозорому аркуші я виразила свій гнів за допомогою абстрактних знаків, нанесенних різними інструментами. Поверх них я наклала фотографію, зроблену після атаки, на якій видно залишки експозиції «Втрачені світи». Її назву досі можна роздивитися серед руїн. Експозиція розповідала про села, міста та людські життя, втрачені внаслідок Чорнобильської катастрофи. Побачивши ці слова в зруйнованому музеї, я замислилася над тим, як місце, покликане зберігати пам’ять про трагедію, саме стало місцем руйнування і втрати. Нашаровуючи зображення, я хотіла передати це накопичення горя: оплакування не лише знищеного, а й втрату місця, яке існувало для того, щоб інші втрати не були забуті.</p></div>
+    <figure class="pj-img" style="aspect-ratio:764/543"><img src="assets/vm-2.jpg" alt="Second collage in red: the museum's windows layered with abstract marks" loading="lazy"></figure>
+    <div class="paras" data-l="en">
+      <p>This work continues my exploration of anger and grief. I used a similar process to the first piece, beginning with abstract marks that express my anger and layering them with a collage of the museum's windows. I combined photographs of the building before the attack with images of its damaged windows, bringing together two versions of the same place: what it was and what it has become.</p>
+      <p>Windows have often symbolized openness, hope, and a view towards the future. In Ukraine, however, their meaning has changed. Windows are shattered by explosions and even by the shockwaves of attacks, becoming reminders of destruction and vulnerability. In this work, the usual perspective is reversed: instead of looking through a window towards the outside world and what lies ahead, we find ourselves outside, looking into a ruined building. The windows no longer frame a possible future but reveal the destruction that has already taken place.</p>
+    </div><div class="paras" data-l="de"><p>Mit dieser Arbeit setze ich meine Auseinandersetzung mit Wut und Trauer fort. Ich habe ein ähnliches Verfahren wie bei meinem ersten Werk angewandt: Zunächst habe ich abstrakte Striche geschaffen, die meine Wut zum Ausdruck bringen, und diese dann mit einer Collage aus den Fenstern des Museums überlagert. Dabei habe ich Fotos des Gebäudes vor dem Anschlag mit Bildern seiner beschädigten Fenster kombiniert und so zwei Versionen desselben Ortes zusammengeführt: das, was er einmal war, und das, was aus ihm geworden ist.</p><p>Fenster stehen oft als Symbol für Offenheit, Hoffnung und den Blick in die Zukunft. In der Ukraine hat sich ihre Bedeutung jedoch gewandelt. Fenster werden durch Explosionen und sogar durch die Schockwellen von Anschlägen zertrümmert und erinnern so an Zerstörung und Verletzlichkeit. In dieser Arbeit wird die gewohnte Perspektive umgekehrt: Anstatt durch ein Fenster auf die Außenwelt und das, was vor uns liegt, zu blicken, befinden wir uns draußen und schauen in ein zerstörtes Gebäude hinein.</p><p>Die Fenster rahmen keine mögliche Zukunft mehr ein, sondern offenbaren die Zerstörung, die bereits stattgefunden hat.</p></div><div class="paras" data-l="uk"><p>Ця робота продовжує моє дослідження гніву та горя. Я використала підхід, подібний до того, який залучила в першій роботі: спочатку створила абстрактні сліди, що передають мій гнів, а потім доповнила їх колажем із зображень музейних вікон. Я поєднала фотографії будівлі до атаки зі світлинами пошкоджених вікон, зіставивши два стани одного й того самого місця: яким воно було і яким стало.</p><p>Вікна часто символізують відкритість, надію та погляд у майбутнє. Однак в Україні їхнє значення змінилося. Вибухи й навіть спричинені атаками ударні хвилі вибивають шибки, перетворюючи вікна на нагадування про руйнування та вразливість. У цій роботі звична перспектива перевернута: замість того, аби дивитися крізь вікно назовні, у світ і назустріч майбутньому, ми опиняємося зовні й дивимося всередину зруйнованої будівлі. Вікна більше не обрамлюють можливе майбутнє, а відкривають погляд у руйнування, яке вже сталося.</p></div>
+    <div class="pj-gallery mid">
+      <figure class="pj-img" style="aspect-ratio:764/549"><img src="assets/vm-3.jpg" alt="Collage of the museum's intact and damaged windows on warped paper" loading="lazy"></figure>
+      <figure class="pj-img pj-aside" style="aspect-ratio:296/213"><img src="assets/vm-3bw.jpg" alt="Detail of the window collage" loading="lazy"></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>I also wanted the building to feel somehow altered, as if it had undergone a mutation. The paper became warped and cracked due to the use of glue and other materials, allowing the work's physical surface to echo the damage depicted in the photographs. By bringing together the intact and the destroyed, I explored how a familiar place can become unrecognizable and how destruction changes not only the physical environment but also our perception of it.</p>
+    </div><div class="paras" data-l="de"><p>Außerdem wollte ich, dass das Gebäude verändert wirkt, als hätte es eine Mutation durchlaufen. Durch den Einsatz von Klebstoff und anderen Materialien verformte sich das Papier und bekam Risse, sodass die physische Oberfläche des Werks die auf den Fotografien dargestellten Schäden widerspiegelt. Indem ich das Unversehrte und das Zerstörte miteinander verband, untersuchte ich, wie ein vertrauter Ort unerkennbar werden kann und wie Zerstörung nicht nur die physische Umgebung verändert, sondern auch die Art und Weise, wie wir sie wahrnehmen.</p></div><div class="paras" data-l="uk"><p>Мені хотілося, аби будівля поставала ніби зміненою, такою, що зазнала певної мутації. Під дією клею та інших матеріалів папір деформувався й потріскався, завдяки чому сама поверхня роботи відтворює пошкодження з фотографій. Поєднуючи зображення неушкодженого та зруйнованого, я досліджувала, як знайоме місце може стати невпізнаваним і як руйнування змінює не лише фізичний простір, а й наше його сприйняття.</p></div>
+    <div class="pj-stack">
+      <figure class="pj-img" style="aspect-ratio:764/556"><img src="assets/vm-4.jpg" alt="Mixed-media work with layered textures" loading="lazy"></figure>
+      <figure class="pj-img" style="aspect-ratio:764/535"><img src="assets/vm-5.jpg" alt="Collage with red window outlines over a photograph of a damaged interior" loading="lazy"></figure>
+      <figure class="pj-img" style="aspect-ratio:764/597"><img src="assets/vm-6.jpg" alt="Collage with a blue window shape over a brick facade" loading="lazy"></figure>
+    </div>
+  </article>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page project" data-page="alina-taran" data-title="Alina Taran" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name">Alina Taran</h1>
+    <div class="paras" data-l="en">
+      <p>Alina Taran (b. 2001, Kremenchuk, Ukraine) is a Ukrainian photographer working at the intersection of conceptual and documentary photography. Her practice explores memory, identity, family history, and the everyday experiences of Ukrainian civilians during the full-scale war.</p>
+      <p>Began practicing photography in 2019 while studying Cultural Animation, with a specialization in directing and photography, at Maria Curie-Skłodowska University in Lublin, Poland. In 2025–2026, she studied at MYPH (Mykolaiv Young Photography School). She became a finalist in the Daily Life category of Slovak Press Photo 2026.</p>
+    </div><div class="paras" data-l="de"><p>Alina Taran (geb. 2001 in Kremenchuk, Ukraine) ist eine ukrainische Fotografin, die an der Schnittstelle zwischen konzeptueller und dokumentarischer Fotografie arbeitet. In ihrer Arbeit beschäftigt sie sich mit Erinnerung, Identität, Familiengeschichte(n) und den alltäglichen Erfahrungen der ukrainischen Zivilbevölkerung während des Krieges.</p><p>Sie begann 2019 mit der Fotografie, während sie an der Maria-Curie-Skłodowska-Universität in Lublin, Polen, Kulturmanagement mit den Schwerpunkten Regie und Fotografie studierte. Sie schaffte es unter die Finalist*innen in der Kategorie „Daily Life” (Alltag) des Wettbewerbs „Slovak Press Photo 2026“.</p></div><div class="paras" data-l="uk"><p>Аліна Таран (нар. 2001 р., Кременчук, Україна) — українська фотографка, яка працює на перетині концептуальної та документальної фотографії. У своїй практиці Аліна досліджує пам’ять, ідентичність, сімейну історію та повсякденний досвід українських цивільних під час повномасштабної війни.</p><p>Почала займатися фотографією у 2019 році під час навчання за спеціальністю «Cultural Animation» зі спеціалізацією з режисури та фотографії в Університеті імені Марії Кюрі-Склодовської в Любліні, Польща. У 2025–2026 роках вона навчалася в MYPH (Миколаївській школі молодих фотографів). Стала фіналісткою конкурсу «Slovak Press Photo 2026» у номінації «Повсякденне життя».</p></div>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row">
+      <h2 class="pj-title wide" data-l="en">To Those Who Came Before Me</h2><h2 class="pj-title wide" data-l="de">An die, die vor mir kamen</h2><h2 class="pj-title wide" data-l="uk">Тим, хто був до мене</h2>
+      <div class="pj-meta"><p data-l="en">Ukraine, 2026</p><p data-l="de">Ukraine, 2026</p><p data-l="uk">Україна, 2026</p><p data-l="en">Photobook</p><p data-l="de">Fotobuch</p><p data-l="uk">Фотокнига</p></div>
+    </div>
+    <a class="pj-btn" href="https://heyzine.com/flip-book/8939b0eef7.html" target="_blank" rel="noopener" data-l="en">Open an E-Book</a><a class="pj-btn" href="https://heyzine.com/flip-book/8939b0eef7.html" target="_blank" rel="noopener" data-l="de">E-Book öffnen</a><a class="pj-btn" href="https://heyzine.com/flip-book/8939b0eef7.html" target="_blank" rel="noopener" data-l="uk">Відкрити e-book</a>
+    <div class="pj-gallery mid">
+      <figure class="pj-img" style="aspect-ratio:764/529"><img src="assets/at-1.jpg" alt="Pink cover of the photobook To Those Who Came Before Me" loading="lazy"></figure>
+      <figure class="pj-img pj-aside small" style="aspect-ratio:191/260"><img src="assets/at-1s.jpg" alt="Childhood drawing of a snowman and a girl" loading="lazy"></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>This project explores the connections between the author’s life and the lives of her family members. Through photographs, childhood drawings, and other fragments of personal archives, it traces similarities across generations that seem to repeat themselves, sometimes without our awareness.</p>
+      <p>These visual parallels raise questions about the identities of family members, their lives before the author knew them, and the ways their experiences have shaped her own identity.</p>
+      <p>The family is approached as a puzzle, with each person contributing a piece to a broader understanding of the self. By examining shared experiences, traits, and memories, the project explores what makes a family and how returning to personal archives can help us find our way back to ourselves.</p>
+      <p>The project is an ongoing inquiry into love, identity, grief, acceptance, and the ways we come to understand ourselves through others.</p>
+    </div><div class="paras" data-l="de"><p>Dieses Projekt untersucht die Zusammenhänge zwischen dem Leben der Autorin und dem Leben ihrer Familienangehörigen. Anhand von Fotografien, Kinderzeichnungen und anderen Fragmenten aus persönlichen Archiven zeichnet es Ähnlichkeiten über Generationen hinweg nach, die sich scheinbar wiederholen – manchmal, ohne dass wir uns dessen bewusst sind.</p><p>Diese visuellen Parallelen werfen Fragen zur Identität der Familienangehörigen auf, zu ihrem Leben, bevor die Autorin sie kennenlernte, und dazu, wie ihre Erfahrungen die eigene Identität der Autorin geprägt haben.</p><p>Die Familie wird als Puzzle betrachtet, bei dem jede Person ein Teil zum umfassenderen Verständnis des Selbst beiträgt. Durch die Auseinandersetzung mit gemeinsamen Erfahrungen, Eigenschaften und Erinnerungen untersucht das Projekt, was eine Familie ausmacht und wie die Auseinandersetzung mit persönlichen Archiven uns helfen kann, den Weg zurück zu uns selbst zu finden.</p><p>Das Projekt ist eine fortlaufende Auseinandersetzung mit Liebe, Identität, Trauer, Akzeptanz und den Wegen, auf denen wir uns selbst durch andere verstehen lernen.</p></div><div class="paras" data-l="uk"><p>Цей проєкт досліджує зв’язки між життям авторки та життями членів її родини. За допомогою фотографій, дитячих малюнків та інших фрагментів особистих архівів він простежує подібності між поколіннями, які повторюються, іноді навіть без нашого усвідомлення.</p><p>Ці візуальні паралелі порушують питання щодо ідентичностей рідних, їхнього життя до того, як авторка їх пізнала, а також про те, як їхній досвід сформував її власну ідентичність.</p><p>Сім’я розглядається як головоломка, де кожна людина вносить частинку до ширшого розуміння себе. Аналізуючи спільні переживання, риси та спогади, авторка розглядає, що саме формує сім’ю та як повернення до особистих архівів може допомогти нам знайти шлях назад до самих себе.</p><p>Цей проект є безперервним пошуком відповідей на питання про любов, ідентичність, скорботу, прийняття та те, як ми починаємо розуміти себе через інших.</p></div>
+    <div class="pj-stack">
+      <figure class="pj-img" style="aspect-ratio:764/529"><img src="assets/at-2.jpg" alt="Spread with family passport photographs" loading="lazy"></figure>
+      <figure class="pj-img" style="aspect-ratio:764/537"><img src="assets/at-3.jpg" alt="Spread with a collage of tickets, postcards and stamps" loading="lazy"></figure>
+      <figure class="pj-img" style="aspect-ratio:764/539"><img src="assets/at-4.jpg" alt="Spread with a split portrait combining two family members" loading="lazy"></figure>
+    </div>
+  </article>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+<section class="page detail impressum" data-page="impressum" data-title="Impressum" lang="de">
+  <header class="head static">
+    <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <h1 class="lead">Impressum</h1>
+  </header>
+  <div class="imp-body">
+      <p>Münsterstraße 156<br>D-40476 Düsseldorf<br>Telefon: +49 211 4351 0<br>E-Mail: <a href="mailto:joachim.schroeder@hs-duesseldorf.de">joachim.schroeder@hs-duesseldorf.de</a></p>
+      <p>Die Hochschule Düsseldorf ist eine Körperschaft des Öffentlichen Rechtes.<br>Sie wird durch die Präsidentin, Prof. Dr. Edeltraud Vomberg, gesetzlich vertreten.</p>
+      <h3 class="imp-h">Zuständige Aufsichtsbehörde</h3>
+      <p>Ministerium für Wissenschaft und Forschung des Landes Nordrhein-Westfalen<br>Völklinger Straße 49<br>D 40221 Düsseldorf<br>Telefon: +49 211 896 04<br>Telefax: +49 211 896 4555</p>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß §27a Umsatzsteuergesetz:<br>DE-119432315</p>
+      <h3 class="imp-h">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+      <p>Dr. Joachim Schröder<br>Präsidiumsbeauftragter für den Erinnerungsort Alter Schlachthof<br>Hochschule Düsseldorf</p>
+      <h3 class="imp-h">Haftungsausschluss (Disclaimer)</h3>
+      <p>Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist jedoch erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden von entsprechenden Rechtsverletzungen werden wir diese Inhalte umgehend entfernen.</p>
+      <h3 class="imp-h">Haftung für Links</h3>
+      <p>Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der Verlinkung nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist jedoch ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links umgehend entfernen.</p>
+      <h3 class="imp-h">Urheberrecht</h3>
+      <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
+
+      </div>
+      <div class="pov" id="pov" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
+      <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" hidden>
+        <div class="vbox"><button class="vclose" type="button" aria-label="Close video"></button><video controls playsinline preload="none"></video></div>
+      </div>
+      <div class="osd" id="osd" aria-live="polite"></div>
+    </div>
+    <canvas class="fx noise" id="noise" width="384" height="216"></canvas>
+    <div class="fx mask"></div>
+    <div class="fx scan"></div>
+    <div class="fx roll"></div>
+    <div class="fx flick"></div>
+    <div class="fx vig"></div>
+    <div class="fx glass"></div>
+    <div class="fx edge"></div>
+  </div>
+</main>
+<button class="switch" id="sw" aria-pressed="true" aria-label="CRT effect on/off (key C)" title="CRT effect on/off (C)">⏻</button>
+
+<template id="hdr">
+  <header class="head">
+    <div><a class="logo" href="#home">Creative Remembrance</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <p class="lead" data-l="en">We explore and engage artistically with <i>remembrance culture</i> in times of war, displacement and transformation.</p><p class="lead" data-l="de">Wir diskutieren und arbeiten künstlerisch zur <i>Erinnerungskultur</i> in Zeiten von Krieg, Vertreibung und Transformation.</p><p class="lead" data-l="uk">Ми досліджуємо <i>культуру пам’яті</i> в часи воєн і вимушеного переміщення та працюємо з нею через мистецтво.</p>
+  </header>
+  <div class="row"><div class="bar">
+    <div class="menu">
+      <nav class="nav" aria-label="Main"><a href="#home" data-l="en">Home</a><a href="#home" data-l="de">Start</a><a href="#home" data-l="uk">Головна</a><a href="#participants" data-l="en">Participants</a><a href="#participants" data-l="de">Teilnehmende</a><a href="#participants" data-l="uk">Учасники</a><a href="#discussion-group" data-l="en">Discussion group</a><a href="#discussion-group" data-l="de">Diskussionsgruppe</a><a href="#discussion-group" data-l="uk">Дискусійна група</a><a href="#barcamp" data-l="en">Barcamp</a><a href="#barcamp" data-l="de">Barcamp</a><a href="#barcamp" data-l="uk">Баркемп</a><a href="#team" data-l="en">Team</a><a href="#team" data-l="de">Team</a><a href="#team" data-l="uk">Команда</a></nav>
+      <a class="insta" href="https://www.instagram.com/creativeremembrance/" target="_blank" rel="noopener">Instagram</a>
+    </div>
+    <p class="tl"><b data-l="en">Timeline</b><b data-l="de">Zeitraum</b><b data-l="uk">Таймлайн</b><span data-l="en">June – December 2026</span><span data-l="de">Juni – Dezember 2026</span><span data-l="uk">Червень – грудень 2026</span></p>
+  </div></div>
+</template>
+
+<template id="phd">
+  <div class="phead">
+    <a class="back" href="#participants" data-l="en">Back</a><a class="back" href="#participants" data-l="de">Zurück</a><a class="back" href="#participants" data-l="uk">Назад</a>
+    <div class="langbar"><nav aria-label="Language"><a href="#en" class="on" data-s="En">In English</a><a href="#de" data-s="De">Auf Deutsch</a><a href="#ua" data-s="Ua">Українською</a></nav></div>
+  </div>
+</template>
+
+<script>
+{
+  const crt = document.getElementById('crt'), stage = document.getElementById('stage'), tube = document.getElementById('tube');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // channels: section pages and the detail pages that live under them
+  const CH = {
+    'impressum': { n: 0, name: { en: 'Impressum', de: 'Impressum', uk: 'Impressum' } },
+    'home': { n: 1, name: { en: 'Home', de: 'Start', uk: 'Головна' } },
+    'participants': { n: 2, name: { en: 'Participants', de: 'Teilnehmende', uk: 'Учасники' } },
+    'discussion-group': { n: 3, name: { en: 'Discussion group', de: 'Diskussionsgruppe', uk: 'Дискусійна група' } },
+    'barcamp': { n: 4, name: { en: 'Barcamp', de: 'Barcamp', uk: 'Баркемп' } },
+    'team': { n: 5, name: { en: 'Team', de: 'Team', uk: 'Команда' } }
+  };
+  const lang = () => document.documentElement.dataset.lang || 'en';
+  const PEOPLE = [
+    ['Alina Taran', 'alina-taran', true, true], ['Daria Zhuravel', 'daria-zhuravel', true, true], ['Dmytro Filatov', 'dmytro-filatov', true],
+    ['Jer Vuzh', 'jer-vuzh', true], ['Kateryna Tamakhina', 'kateryna-tamakhina', true], ['Luisa Shevchenko', 'luisa-shevchenko', true],
+    ['Maria Yemelianova', 'maria-yemelianova', true], ['nika vertsanova', 'nika-vertsanova', true], ['Nizar Ebrahim', 'nizar-ebrahim', true],
+    ['Oleksandra Samoilenko', 'oleksandra-samoilenko', true], ['Olena Kompletova', 'olena-kompletova', true], ['Sofia Chokan', 'sofia-chokan', true],
+    ['Sofia Tverdostup', 'sofia-tverdostup', true], ['Veronika Moroz', 'veronika-moroz', true, true], ['Viktoria Malik', 'viktoria-malik', true]
+  ];
+
+  // shared headers
+  const hdr = document.getElementById('hdr'), phd = document.getElementById('phd');
+  for (const slot of document.querySelectorAll('[data-hdr]')) {
+    const id = slot.closest('.page').dataset.page;
+    slot.replaceWith(hdr.content.cloneNode(true));
+    const page = document.querySelector(`.page[data-page="${id}"]`);
+    page.querySelectorAll('.nav a').forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + id));
+  }
+  for (const p of document.querySelectorAll('.project')) p.prepend(phd.content.cloneNode(true));
+
+  // participants list + photo overlay
+  const plist = document.getElementById('plist'), pov = document.getElementById('pov');
+  const povImg = pov.querySelector('img'), povCap = pov.querySelector('figcaption');
+  for (const [name, slug, photo, page] of PEOPLE) {
+    const a = document.createElement('a');
+    a.textContent = name;
+    if (page) a.href = '#' + slug;
+    if (photo) {
+      a.dataset.photo = 'assets/p-' + slug + '.jpg';
+      a.addEventListener('mouseenter', () => {
+        povImg.src = a.dataset.photo; povCap.textContent = name;
+        a.classList.add('hot'); pov.classList.add('show');
+      });
+      a.addEventListener('mouseleave', () => { a.classList.remove('hot'); pov.classList.remove('show'); });
+      if (!page) a.addEventListener('click', e => {
+        if (!matchMedia('(hover: none)').matches) return;
+        e.preventDefault();
+        povImg.src = a.dataset.photo; povCap.textContent = name; pov.classList.add('show');
+      });
+      new Image().src = a.dataset.photo;
+    }
+    plist.append(a);
+  }
+  pov.addEventListener('click', () => pov.classList.remove('show'));
+
+  // team bios
+  for (const m of document.querySelectorAll('.member')) {
+    const photo = m.querySelector('.photo'), bio = m.querySelector('.bio'), close = m.querySelector('.close');
+    const set = open => {
+      m.classList.toggle('open', open); bio.hidden = !open; photo.setAttribute('aria-expanded', String(open));
+      (open ? close : photo).focus({ preventScroll: true });
+    };
+    photo.addEventListener('click', () => {
+      document.querySelectorAll('.member.open').forEach(o => o !== m && o.querySelector('.close').click());
+      set(true);
+    });
+    close.addEventListener('click', () => set(false));
+  }
+  addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.member.open .close').forEach(c => c.click()); });
+
+  // languages: En / De / Ua, remembered in this browser
+  const LANGS = { '#en': 'en', '#de': 'de', '#ua': 'uk' };
+  let current = null;
+  const setLang = (l, quiet) => {
+    const root = document.documentElement;
+    root.dataset.lang = l; root.lang = l;
+    for (const a of document.querySelectorAll('.lang a, .langbar a')) a.classList.toggle('on', LANGS[a.getAttribute('href')] === l);
+    try { localStorage.setItem('cr-lang', l); } catch (e) {}
+    if (!quiet && current) { const r = resolve(current); showOsd(r.ch.n, r.label); document.title = (current === 'home' ? '' : r.label + ' — ') + 'Creative Remembrance'; }
+  };
+  stage.addEventListener('click', e => {
+    const a = e.target.closest('.lang a, .langbar a');
+    if (!a) return;
+    e.preventDefault();
+    setLang(LANGS[a.getAttribute('href')] || 'en');
+  });
+  let saved = 'en'; try { saved = localStorage.getItem('cr-lang') || 'en'; } catch (e) {}
+  if (!['en', 'de', 'uk'].includes(saved)) saved = 'en';
+
+  // sizing: 1u = 1/1920 of the screen width
+  const fit = () => tube.style.setProperty('--k', stage.clientWidth / 1920);
+  new ResizeObserver(fit).observe(stage); fit();
+
+  // grain
+  const cv = document.getElementById('noise'), cx = cv.getContext('2d');
+  const img = cx.createImageData(cv.width, cv.height);
+  const grain = () => {
+    const d = img.data;
+    for (let i = 0; i < d.length; i += 4) { const g = Math.random() * 255 | 0; d[i] = d[i+1] = d[i+2] = g; d[i+3] = 255; }
+    cx.putImageData(img, 0, 0);
+  };
+  grain();
+  if (!reduce) setInterval(grain, 70);
+
+  // routing = changing channels
+  const osd = document.getElementById('osd');
+  let osdT, internal = false;
+  const showOsd = (n, label) => {
+    osd.textContent = 'CH ' + String(n).padStart(2, '0');
+    const s = document.createElement('small'); s.textContent = label.toUpperCase(); osd.append(s);
+    osd.classList.add('show'); clearTimeout(osdT);
+    osdT = setTimeout(() => osd.classList.remove('show'), 2200);
+  };
+  const resolve = id => {
+    const page = document.querySelector(`.page[data-page="${CSS.escape(id)}"]`);
+    if (!page) return null;
+    const parent = page.dataset.parent || id;
+    return { id, page, ch: CH[parent], get label() { return page.dataset.title || CH[parent].name[lang()]; } };
+  };
+  const show = (r, animate) => {
+    document.querySelectorAll('.page.on').forEach(p => p.classList.remove('on'));
+    r.page.classList.add('on');
+    stage.scrollTop = 0;
+    
+    
+    pov.classList.remove('show');
+    document.title = (r.id === 'home' ? '' : r.label + ' — ') + 'Creative Remembrance';
+    current = r.id;
+  };
+  const tune = (quiet) => {
+    const id = (location.hash || '#home').slice(1);
+    const r = resolve(id);
+    if (!r || id === current) return;
+    if (quiet || reduce || document.body.classList.contains('flat')) { show(r); return showOsd(r.ch.n, r.label); }
+    cv.classList.add('storm'); crt.classList.add('jolt');
+    setTimeout(() => { show(r); cv.classList.remove('storm'); crt.classList.remove('jolt'); showOsd(r.ch.n, r.label); }, 420);
+  };
+  addEventListener('hashchange', () => { internal = true; tune(); });
+  // "Back" returns where you came from when that was inside the site
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('.back');
+    if (b && internal) { e.preventDefault(); history.back(); }
+  });
+  setLang(saved, true);
+  show(resolve((location.hash || '#home').slice(1)) || resolve('home'));
+  setTimeout(() => { const r = resolve(current); showOsd(r.ch.n, r.label); }, reduce ? 0 : 1500);
+
+  // trailer window
+  const vm = document.getElementById('vmodal'), vid = vm.querySelector('video'), vclose = vm.querySelector('.vclose');
+  let vFrom = null;
+  const closeVideo = () => { vid.pause(); vm.hidden = true; vFrom && vFrom.focus({ preventScroll: true }); };
+  stage.addEventListener('click', e => {
+    const b = e.target.closest('[data-video]');
+    if (!b) return;
+    vFrom = b;
+    if (vid.getAttribute('src') !== b.dataset.video) { vid.src = b.dataset.video; vid.poster = b.dataset.poster || ''; }
+    vm.setAttribute('aria-label', b.dataset.label || 'Video');
+    vm.hidden = false; vclose.focus();
+    const p = vid.play(); if (p) p.catch(() => {});
+  });
+  vclose.addEventListener('click', closeVideo);
+  vm.addEventListener('click', e => { if (e.target === vm) closeVideo(); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && !vm.hidden) closeVideo(); });
+  addEventListener('hashchange', () => { if (!vm.hidden) closeVideo(); });
+
+  // power switch
+  const sw = document.getElementById('sw');
+  const toggle = () => { const off = document.body.classList.toggle('flat'); sw.setAttribute('aria-pressed', String(!off)); };
+  sw.addEventListener('click', toggle);
+  addEventListener('keydown', e => { if ((e.key === 'c' || e.key === 'C') && !e.metaKey && !e.ctrlKey && !e.target.closest('input,textarea')) toggle(); });
+}
+</script>
+</body>
+</html>
