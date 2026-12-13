@@ -195,6 +195,10 @@ a.dhd:hover .q{color:var(--rose)}
 .project[data-nostick] .pj-left{position:static}
 .pj-quote{font-size:max(30px,calc(46 * var(--u)));line-height:1.1;letter-spacing:-.02em;text-indent:calc(150 * var(--u))}
 .pj-quote i{font-style:italic}
+.pj-name.sm{font-size:max(36px,calc(56 * var(--u)))}
+.pj-statement{display:flex;flex-direction:column;align-items:flex-end;gap:calc(16 * var(--u))}
+.pj-statement .pj-quote{align-self:stretch}
+.pj-caption{width:max(300px,calc(419 * var(--u)));text-align:right;font-style:italic;font-size:max(15px,calc(16 * var(--u)));line-height:1.35;margin:0}
 .pj-stack{display:flex;flex-direction:column;gap:calc(12 * var(--u))}
 .credits{display:flex;gap:calc(16 * var(--u));font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
 .credits>div{flex:1;display:flex;flex-direction:column;gap:calc(12 * var(--u))}
@@ -241,8 +245,8 @@ a.dhd:hover .q{color:var(--rose)}
 /* video window (trailer) */
 .vmodal{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:clamp(16px,4vw,72px);background:rgba(8,8,7,.82);animation:vin .3s ease both}
 .vmodal[hidden]{display:none}
-.vbox{position:relative;width:min(100%,calc((100vh - 140px) * 1560 / 1080),1200px)}
-.vbox video{display:block;width:100%;aspect-ratio:1560/1080;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vbox{position:relative;--ar:1560/1080;width:min(100%,calc((100vh - 140px) * var(--ar)),1200px)}
+.vbox video{display:block;width:100%;aspect-ratio:var(--ar);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .vbox.tall{width:min(100%,calc((100vh - 140px) * 9 / 16),560px)}
 .vbox.tall video{aspect-ratio:9/16}
 .vclose{position:absolute;right:0;top:-48px;width:40px;height:40px;background:#d4d3c2 url(assets/close.svg) center/16px no-repeat}
@@ -400,6 +404,9 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   .langbar a:hover{color:var(--rose)}
   .pbody{flex-direction:column;margin-top:48px;gap:0}
   .pj-left{order:2;position:static;margin-top:72px;gap:24px}
+  .pj-name.sm{font-size:clamp(32px,8.6vw,38px)}
+  .pj-caption{width:auto;max-width:88%;font-size:15px}
+  .pj-statement{gap:12px}
   .pj-portrait{display:block;margin-top:24px;width:100%;aspect-ratio:369/473}
   .pj-left .paras{width:auto}
   .pj-name{white-space:normal;font-size:clamp(34px,9vw,42px)}
@@ -1080,6 +1087,44 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
 </section>
 
+<section class="page project" data-page="nika-vertsanova" data-title="nika vertsanova" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name sm">nika vertsanova</h1>
+    <div class="paras" data-l="en">
+      <p>i’m nika, an artist from pryazovia, a region on the azov sea coast in ukraine, living in hamburg. i study communication design at haw and explore different art mediums with currently focus on installation, experimental practices and analog photography processes, often researching on thema of sensibility and memory through it.</p>
+    </div><div class="paras" data-l="de"><p>ich bin nika, künstlerin aus priazowja, einer region an der küste des asowschen meeres in der ukraine, lebe in hamburg. ich studiere kommunikationsdesign an der haw und erforsche verschiedene künstlerische praktiken, mit einem schwerpunkt auf installation, experimentellem arbeiten und analogen fotografischen prozessen. dabei beschäftige ich mich häufig mit den themen sensibilität und erinnerung.</p></div><div class="paras" data-l="uk"><p>я ніка, мисткиня з приазов’я. живу в гамбурзі й вивчаю комунікаційний дизайн в haw, паралельно досліджуючи різні мистецькі практики з фокусом на інсталяції, експериментальній роботі й аналогових процесах у фотографії. часто звертаюсь до тем чутливості і спогадів.</p></div>
+    <figure class="pj-portrait"><img src="assets/p-nika-vertsanova.jpg" alt="nika vertsanova" loading="lazy" width="912" height="1170"></figure>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row end">
+      <h2 class="pj-title" data-l="en">memory —&nbsp;waste</h2><h2 class="pj-title" data-l="de">erinnerung — müll</h2><h2 class="pj-title" data-l="uk">пам’ять — сміття</h2>
+      <div class="pj-meta"><p data-l="en">Germany, 2026</p><p data-l="de">Deutschland, 2026</p><p data-l="uk">Німеччина, 2026</p><p data-l="en">cyanotype on mirrors</p><p data-l="de">cyanotypie auf spiegeln</p><p data-l="uk">ціанотипія на дзеркалах</p></div>
+    </div>
+    <button class="pj-btn" type="button" data-video="assets/memory-waste.mp4" data-poster="assets/memory-waste-poster.jpg" data-aspect="16/9" data-label="Short film: memory — waste" data-l="en">Open Short Film</button><button class="pj-btn" type="button" data-video="assets/memory-waste.mp4" data-poster="assets/memory-waste-poster.jpg" data-aspect="16/9" data-label="Short film: memory — waste" data-l="de">Kurzfilm ansehen</button><button class="pj-btn" type="button" data-video="assets/memory-waste.mp4" data-poster="assets/memory-waste-poster.jpg" data-aspect="16/9" data-label="Short film: memory — waste" data-l="uk">Дивитися короткий фільм</button>
+    <div class="pj-gallery">
+      <figure class="pj-img" style="aspect-ratio:764/573"><img src="assets/nv-1.jpg" alt="Shards of a broken mirror with cyanotype prints on a work table" loading="lazy"></figure>
+      <figure class="pj-img pj-aside" style="aspect-ratio:296/327;top:calc(123 * var(--u))"><img src="assets/nv-2.jpg" alt="Cyanotype prints on square mirrors laid out on the floor" loading="lazy"></figure>
+    </div>
+    <div class="pj-statement">
+      <p class="pj-quote" data-l="en">so as not to get hurt by the shards, a broken mirror is thrown into the trash.</p><p class="pj-quote" data-l="de">damit man sich nicht an den scherben verletzt, wird ein zerbrochener spiegel weggeworfen.</p><p class="pj-quote" data-l="uk">щоб не ранитись уламками, розбите дзеркало викидають на смітник.</p>
+      <p class="pj-caption" data-l="en">cyanotype on mirrors 20*20 cm, Ø 60 cm, 60*80 cm, 50*120 cm, objects for a performative installation on trash bins</p><p class="pj-caption" data-l="de">cyanotypiedruck auf spiegeln, 20*20 cm, Ø 60 cm, 60*80 cm, 50*120 cm, objekte für eine performative installation auf müllcontainern</p><p class="pj-caption" data-l="uk">ціанотипія на дзеркалах 20*20 см, Ø 60 см, 60*80 см, 50*120 см, об’єкти для перформативної інсталяції на смітниках</p>
+    </div>
+    <div class="paras" data-l="en">
+      <p>the basis of the installation is mirrors, on whose surfaces fragments are printed — torn-up photographs. my friend and i found them left behind in a gift bag next to a trash bin in lviv. they had previously been part of a personal archive, as evidenced by their motifs — touches, intertwined hands, the same people whose faces can be recognised in different photographs, a child in front of a fountain in stryiskyi park, and a family trip to smolensk. yet among the personal moments in the photographs, the soviet past and its ideology are clearly visible — soldiers in uniform, a parade, most likely held on the first of may, on pidvalna street in lviv, monuments dedicated to the first and second world wars in the city of smolensk, and its tourist attractions, which the family had probably visited in order to see their son or grandson during his military service. this ideological dimension of the past may have been the impulse to physically tear the photographs apart — an attempt to get rid of discomfort and pain, to deny and forget. an emptiness appears in the archive. yet memories do not disappear completely — the trash bin becomes an alternative place for storing them. it documents the soviet past and its displacement, as the rips remind us.</p>
+    </div><div class="paras" data-l="de"><p>die grundlage der installation bilden spiegel, auf deren oberflächen fragmente – zerrissene fotografien – abgedruckt sind. ich und ein freund von mir haben diese fotografien in einer zurückgelassenen geschenktüte neben einem müllcontainer in Lwiw gefunden. einst waren sie teil eines persönlichen archivs. davon zeugen die motive: berührungen, ineinander verschränkte hände, immer wieder dieselben menschen, deren gesichter sich auf verschiedenen fotografien wiedererkennen lassen, ein kind vor dem brunnen im Stryjskyj-Park und eine familienreise nach Smolensk. doch neben den persönlichen aufnahmen tritt auch die sowjetische vergangenheit mit ihrer ideologie deutlich hervor: soldaten in uniform, eine parade – vermutlich zum ersten mai – in der Pidwalna-straße in Lwiw, denkmäler zum ersten und zweiten weltkrieg in der stadt Smolensk sowie deren touristische sehenswürdigkeiten. dorthin reiste die familie vermutlich, um einen sohn oder enkel während seines militärdienstes zu besuchen. gerade diese ideologische dimension der vergangenheit könnte der auslöser dafür gewesen sein, die fotografien physisch zu zerreißen – ein versuch, das unbehagen und den schmerz loszuwerden, sie zu verleugnen und zu vergessen. im archiv entsteht eine leerstelle. doch die erinnerungen verschwinden nicht vollständig: der müllcontainer wird zu einem alternativen ort ihrer aufbewahrung. er bewahrt die sowjetische vergangenheit und zugleich ihren verdrängungsversuch – daran erinnern die risse.</p></div><div class="paras" data-l="uk"><p>основою для інсталяції є дзеркала, на поверхні яких надруковані фрагменти — пошматовані фотографії. їх я та мій друг знайшли лишеними в подарунковому пакеті біля сміттєвого баку у львові. раніше вони були частиною особистого архіву, про що свідчать мотиви — дотики, переплетіння рук, ті самі люди, обличчя яких вдається впізнати на різних фото, дитина на фоні фонтану в Стрийському парку й сімейна подорож до Смоленська. та серед особистого на світлинах ясно видніється радянське минуле з його ідеологією — військові у формі, парад швидше за все до першого травня на вулиці Підвальна у Львові, пам’ятки, присвячені першій та другій світовим війнам у місті Смоленськ, і його туристичні атракції, куди родина вірогідно їхала з метою навідати сина чи внука під час його служби в армії. саме цей ідеологічний вимір минулого міг бути поштовхом фізично пошматувати світлини — спробою позбутись дискомфорту й болю, заперечити й забути. у архіві з’являється пустка. та спогади повністю не зникають — смітник стає альтернативним місцем їх зберігання. він фіксує радянське минуле і його витіснення, про що нагадують розриви.</p></div>
+    <figure class="pj-img" style="aspect-ratio:764/522"><img src="assets/nv-3.jpg" alt="Trash bins under a metal shelter on a street in Lviv" loading="lazy"></figure>
+    <div class="paras" data-l="en">
+      <p>in these photographs, the personal intertwines with the collective, just as ideology intertwines with everyday life. this is what i explore visually — on the mirrors, ordinary clothing contrasts with military uniforms, while the printed fragments of people's bodies stretch towards becoming one large body that extends along the street, carrying flags and slogans in its hands.</p>
+      <p>among these photographs, which are not my own, i notice a personal punctum. hands clasped together. i immediately remember my grandfather, specifically his hands, which in family photographs were always folded in this position. his body now speaks to me about the past in this way.</p>
+      <p>later, i want to place the mirrors in the place where the photographs were found — on trash bins. discarded fragments of photographs overlap with the reflections of passers-by, their bodies — they are inscribed into a past we are trying to get rid of.</p>
+      <p>for me, this work emerged through a tandem. i am grateful to oleh, with whom we found these photographs, for his thoughts and for filling this work with meaning. through his words, he brought into focus for me a more sensitive way of looking at oneself and one's own past. the number of angles within me is decreasing — my shards are no longer sharp.</p>
+    </div><div class="paras" data-l="de"><p>auf diesen fotografien verschränken sich das persönliche und das kollektive, ebenso wie ideologie und alltag. dies untersuche ich auf visueller ebene: auf den spiegeln kontrastiert gewöhnliche kleidung mit militäruniformen. die abgedruckten körperfragmente scheinen sich zu einem einzigen großen körper zusammenzufügen, der sich durch die straße erstreckt und dabei fahnen und parolen in den händen trägt.</p><p>inmitten dieser mir fremden fotografien entdecke ich einen persönlichen punctum. hände, ineinander verschränkt. sofort erinnere ich mich an meinen großvater, genauer gesagt an seine hände, die er auf familienfotos stets in genau dieser haltung zusammenlegte. sein körper spricht nun auf diese weise zu mir über die vergangenheit.</p><p>später möchte ich die spiegel an den ort zurückbringen, an dem die fotografien gefunden wurden – auf die müllcontainer. die weggeworfenen fragmente der fotografien überlagern sich mit den spiegelbildern der vorbeigehenden, mit ihren körpern. sie werden in eine vergangenheit eingeschrieben, von der wir versuchen, uns loszuwerden.</p><p>diese arbeit ist für mich im tandem entstanden. ich danke oleg, mit dem ich die fotografien gefunden habe, für seine gedanken und dafür, dass er diese arbeit mit bedeutungen gefüllt hat. durch seine worte hat er meinen blick auf sich selbst und die eigene vergangenheit sensibler werden lassen. die anzahl der winkel in meinem inneren wird kleiner – meine scherben sind nicht mehr scharf.</p></div><div class="paras" data-l="uk"><p>у цих світлинах особисте переплітається з колективним, як ідеологія з побутом. це я досліджую візуально — на дзеркалах звичайний одяг контрастує з воєнною уніформою, а надруковані частини тіл людей тягнуться стати одним великим, що простягнеться вулицею, несучи в руках прапори й гасла.</p><p>серед цих чужих мені світлин я помічаю особистий пунктум. руки складені в замок. я одразу згадую свого дідуся, а саме його руки, які на сімейних фото завше складались у цю позу. його тіло тепер так промовляє до мене про минуле.</p><p>згодом дзеркала я хочу помістити в місце, де світлини були знайдені — на смітники. викинуті фрагменти світлин накладаються на відображення перехожих, їхні тіла — вони вписані в минуле, якого ми намагаємось позбутись.</p><p>ця робота виникла для мене в тандемі. я дякую за думки та наповнення цієї роботи сенсами олегові, з яким ми знайшли ці світлини. словами він підсвітив для мене чутливіший погляд на себе й своє минуле. кількість кутів всередині мене меншає — мої уламки більше не гострі.</p></div>
+  </article>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
 <section class="page detail impressum" data-page="impressum" data-title="Impressum" lang="de">
   <header class="head static">
     <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
@@ -1162,7 +1207,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   const PEOPLE = [
     ['Alina Taran', 'alina-taran', true, true], ['Daria Zhuravel', 'daria-zhuravel', true, true], ['Dmytro Filatov', 'dmytro-filatov', true],
     ['Jer Vuzh', 'jer-vuzh', true], ['Kateryna Tamakhina', 'kateryna-tamakhina', true], ['Luisa Shevchenko', 'luisa-shevchenko', true, true],
-    ['Maria Yemelianova', 'maria-yemelianova', true, true], ['nika vertsanova', 'nika-vertsanova', true], ['Nizar Ebrahim', 'nizar-ebrahim', true],
+    ['Maria Yemelianova', 'maria-yemelianova', true, true], ['nika vertsanova', 'nika-vertsanova', true, true], ['Nizar Ebrahim', 'nizar-ebrahim', true],
     ['Oleksandra Samoilenko', 'oleksandra-samoilenko', true], ['Olena Kompletova', 'olena-kompletova', true], ['Sofia Chokan', 'sofia-chokan', true, true],
     ['Sofia Tverdostup', 'sofia-tverdostup', true], ['Veronika Moroz', 'veronika-moroz', true, true], ['Viktoria Malik', 'viktoria-malik', true, true]
   ];
@@ -1316,6 +1361,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     }
     vdoc.hidden = true; vbox.classList.remove('is-doc');
     vbox.classList.toggle('tall', b.dataset.tall !== undefined);
+    if (b.dataset.aspect) vbox.style.setProperty('--ar', b.dataset.aspect); else vbox.style.removeProperty('--ar');
     if (vid.getAttribute('src') !== b.dataset.video) { vid.src = b.dataset.video; vid.poster = b.dataset.poster || ''; }
     vm.setAttribute('aria-label', b.dataset.label || 'Video');
     vm.hidden = false; vclose.focus();
