@@ -187,6 +187,12 @@ a.dhd:hover .q{color:var(--rose)}
 .pj-aside{position:absolute;left:calc(-312 * var(--u));top:calc(162 * var(--u));width:calc(296 * var(--u))}
 .pj-gallery.mid .pj-aside{top:50%;transform:translateY(-50%)}
 .pj-aside.small{left:calc(-207 * var(--u));width:calc(191 * var(--u))}
+.pj-aside.vid{left:calc(-216 * var(--u));top:calc(113 * var(--u));width:calc(200 * var(--u));cursor:pointer}
+/* a row of posters that runs out into the left column (Viktoriia Malik) */
+.pj-posters{display:flex;align-items:center;gap:calc(10 * var(--u));margin-left:calc(-536 * var(--u));width:calc(1300 * var(--u))}
+.pj-posters figure{margin:0;flex:0 0 calc(var(--w) * var(--u))}
+.pj-posters img{display:block;width:100%;height:auto}
+.project[data-nostick] .pj-left{position:static}
 .pj-quote{font-size:max(30px,calc(46 * var(--u)));line-height:1.1;letter-spacing:-.02em;text-indent:calc(150 * var(--u))}
 .pj-quote i{font-style:italic}
 .pj-stack{display:flex;flex-direction:column;gap:calc(12 * var(--u))}
@@ -237,6 +243,8 @@ a.dhd:hover .q{color:var(--rose)}
 .vmodal[hidden]{display:none}
 .vbox{position:relative;width:min(100%,calc((100vh - 140px) * 1560 / 1080),1200px)}
 .vbox video{display:block;width:100%;aspect-ratio:1560/1080;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.vbox.tall{width:min(100%,calc((100vh - 140px) * 9 / 16),560px)}
+.vbox.tall video{aspect-ratio:9/16}
 .vclose{position:absolute;right:0;top:-48px;width:40px;height:40px;background:#d4d3c2 url(assets/close.svg) center/16px no-repeat}
 .vclose:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
 /* the same window as a reader (essays) */
@@ -304,6 +312,9 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   .pj-gallery{display:flex;flex-direction:column;gap:12px}
   .pj-aside,.pj-aside.small,.pj-gallery.mid .pj-aside{position:static;transform:none;width:48%;align-self:flex-end}
   .pj-aside.small{width:30%}
+  .pj-aside.vid{width:36%}
+  .pj-posters{margin-left:0;width:100%;gap:6px}
+  .pj-posters figure{flex:var(--w) 1 0}
 }
 
 /* ================= phone & small tablet: one column, after the Figma mobile frames (393 wide, 12px margins) ================= */
@@ -407,6 +418,10 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   .pj-gallery{display:flex;flex-direction:column;gap:12px}
   .pj-aside,.pj-aside.small,.pj-gallery.mid .pj-aside{position:static;transform:none;width:60%;align-self:center}
   .pj-aside.small{width:42%}
+  .pj-aside.vid{width:56%}
+  .pj-posters{margin:0 -14px;width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 14px;gap:8px;scrollbar-width:none}
+  .pj-posters::-webkit-scrollbar{display:none}
+  .pj-posters figure{flex:0 0 auto;width:calc(var(--w) * .8px);scroll-snap-align:center}
   .pj-quote{font-size:clamp(25px,6.8vw,30px);text-indent:22%}
   .credits{flex-direction:column;gap:28px}
   .credits dl div{flex-wrap:wrap;gap:0 10px}
@@ -1023,6 +1038,48 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
 </section>
 
+<section class="page project" data-nostick data-page="viktoria-malik" data-title="Viktoriia Malik" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name">Viktoriia Malik</h1>
+    <div class="paras" data-l="en">
+      <p>My name is Viktoriia Malik, and I am originally from Kreminna, Luhansk region, Ukraine. I currently live and work in Lviv.</p>
+      <p>I received my Bachelor's degree in Monumental Art and Sacred Painting from the Kharkiv State Academy of Design and Arts and my Master's degree in Monumental Painting from the Lviv National Academy of Arts.</p>
+      <p>My artistic practice includes graphic art, painting, and illustration, and I remain open to working across different media. My work explores the inner world of the individual, memory, emotions, and personal experiences, as well as how events shape our perception of ourselves and the world around us.</p>
+    </div><div class="paras" data-l="de"><p>Mein Name ist Viktoriia Malik und ich stamme aus Kreminna in der Region Luhansk, Ukraine. Derzeit lebe und arbeite ich in Lwiw.</p><p>Meinen Bachelorabschluss in Monumentalkunst und sakraler Malerei erwarb ich an der Staatlichen Akademie für Design und Kunst Charkiw, meinen Masterabschluss in Monumentalmalerei an der Nationalen Akademie der Künste Lwiw.</p><p>In meiner künstlerischen Praxis beschäftige ich mich mit Grafik, Malerei und Illustration und bin offen für die Arbeit mit unterschiedlichen Medien. Meine Arbeiten erforschen die innere Welt des Menschen, Erinnerungen, Emotionen und persönliche Erfahrungen sowie die Frage, wie Ereignisse unsere Wahrnehmung von uns selbst und der Welt um uns herum prägen.</p></div><div class="paras" data-l="uk"><p>Мене звати Вікторія Малік, я родом із Кремінної, Луганська область. Наразі живу та працюю у Львові. Отримала ступінь бакалавра в Харківській державній академії дизайну і мистецтв за освітньою програмою «Монументальне мистецтво та сакральний живопис» і ступінь магістра у Львівській національній академії мистецтв за освітньою програмою «Монументальний живопис».</p><p>У своїй творчій практиці працюю з графікою, живописом та ілюстрацією, не обмежуючи себе певними медіа. Досліджую внутрішній світ людини, пам’ять, емоції та особисті переживання, а також те, як події впливають на сприйняття себе й навколишнього світу.</p></div>
+    <figure class="pj-portrait"><img src="assets/p-viktoria-malik.jpg" alt="Viktoriia Malik" loading="lazy" width="912" height="1170"></figure>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row end">
+      <h2 class="pj-title nowrap" data-l="en">Tears</h2><h2 class="pj-title nowrap" data-l="de">Tränen</h2><h2 class="pj-title nowrap" data-l="uk">Сльози</h2>
+      <div class="pj-meta"><p data-l="en">Ukraine, Germany, 2026</p><p data-l="de">Ukraine, Deutschland, 2026</p><p data-l="uk">Україна, Німеччина, 2026</p><p data-l="en">Series of Interactive Posters</p><p data-l="de">Serie interaktiver Plakate</p><p data-l="uk">Серія інтерактивних постерів</p></div>
+    </div>
+    <a class="pj-btn" href="https://www.instagram.com/p/DgxEa3zIDTA/" target="_blank" rel="noopener" data-l="en">Open in Instagram</a><a class="pj-btn" href="https://www.instagram.com/p/DgxEa3zIDTA/" target="_blank" rel="noopener" data-l="de">Auf Instagram öffnen</a><a class="pj-btn" href="https://www.instagram.com/p/DgxEa3zIDTA/" target="_blank" rel="noopener" data-l="uk">Відкрити в Instagram</a>
+    <div class="pj-gallery">
+      <figure class="pj-img" style="aspect-ratio:764/549"><img src="assets/vk-1.jpg" alt="Tears posters pasted on a dark wooden wall: “I don’t understand. Why? Why are you crying?”" loading="lazy"></figure>
+      <figure class="pj-img pj-aside vid" style="aspect-ratio:200/324" data-video="assets/vk-video.mp4" data-poster="assets/vk-video.jpg" data-label="Video: Tears" data-tall role="button" tabindex="0" aria-label="Play the video with sound"><video class="loop" data-src="assets/vk-loop.mp4" poster="assets/vk-loop.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>I created a micro-project that became a very deep and personal act of self-expression for me.</p>
+      <p>I decided to dedicate it to tears and create a series of posters that exist in the urban space as street art objects. For this project, I asked my friends about their experiences of crying, listened to their stories, and, of course, tried to listen to myself more closely.</p>
+    </div><div class="paras" data-l="de"><p>Dieses Projekt wurde für mich zu einem tiefgreifenden und sehr persönlichen Akt des Selbstausdrucks.</p><p>Ich beschloss, es den Tränen zu widmen und eine Serie von Plakaten zu gestalten, die als Street-Art-Objekte im öffentlichen Raum existieren. Dafür fragte ich meine Freundinnen und Freunde nach ihren Erfahrungen mit dem Weinen, hörte ihren Geschichten zu und versuchte, auch mir selbst aufmerksamer zuzuhören.</p></div><div class="paras" data-l="uk"><p>Цей проект став для мене дуже глибоким і особистим актом самовираження.</p><p>Я вирішила присвятити його сльозам і створити серію постерів, які існують у міському просторі як стріт-арт об’єкти. Для цього я розпитувала друзів про їхній досвід плачу, слухала інших і, звісно, намагалася краще почути себе.</p></div>
+    <div class="pj-posters">
+      <figure style="--w:241"><img src="assets/vk-p1.jpg" alt="Poster: blue hands around a small pink figure" loading="lazy" width="482" height="680"></figure>
+      <figure style="--w:283"><img src="assets/vk-p2.jpg" alt="Poster: blue tree-people in falling drops" loading="lazy" width="566" height="800"></figure>
+      <figure style="--w:212"><img src="assets/vk-p3.jpg" alt="Poster: “I don’t understand. Why?” — a pink hand reaching to a yellow star above falling drops" loading="lazy" width="424" height="600"></figure>
+      <figure style="--w:283"><img src="assets/vk-p4.jpg" alt="Poster: painted bare feet over handwritten song lyrics" loading="lazy" width="566" height="800"></figure>
+      <figure style="--w:241"><img src="assets/vk-p5.jpg" alt="Poster: green leaves and branches, “Losin’ you when it comes to”" loading="lazy" width="482" height="680"></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>I wanted to explore tears not only as a reaction to pain or sadness, but as an impulse that can come from all kinds of emotions — fear, tenderness, exhaustion, joy, memories. Through personal stories, images, and interaction with the posters, I wanted to create a moment of pause: a chance for people to reflect on their own tears, what makes them cry, and simply spend a little more time in contact with themselves.</p>
+      <p>This was my first experience working with posters as street art, and it was really meaningful to see a personal story move into public space.</p>
+    </div><div class="paras" data-l="de"><p>Ich wollte Tränen nicht nur als Reaktion auf Schmerz oder Traurigkeit erforschen, sondern als einen Impuls, der aus den unterschiedlichsten Emotionen entstehen kann – aus Angst, Zärtlichkeit, Erschöpfung, Freude oder Erinnerungen. Durch persönliche Geschichten, Bilder und die Interaktion mit den Plakaten wollte ich einen Moment des Innehaltens schaffen: eine Gelegenheit, über die eigenen Tränen nachzudenken, darüber, was uns zum Weinen bringt, und einfach etwas mehr Zeit im Kontakt mit sich selbst zu verbringen.</p><p>Dies war meine erste Erfahrung mit Plakaten als Street Art, und es war sehr bedeutsam für mich zu erleben, wie persönliche Geschichten in den öffentlichen Raum gelangten.</p></div><div class="paras" data-l="uk"><p>Мені хотілося дослідити сльози не лише як реакцію на біль чи смуток, а як імпульс, що виникає з найрізноманітніших емоцій. Через особисті історії, спогади, образи та взаємодію з постерами я хотіла створити простір, у якому кожен міг би зупинитися, замислитися над власними сльозами й, можливо, відчути трохи більше зв’язку із собою.</p><p>Це був мій перший досвід роботи з постерами як зі стріт-артом, і для мене було дуже важливо побачити, як особиста історія виходить у публічний простір.</p></div>
+    <figure class="pj-img" style="aspect-ratio:764/573"><img src="assets/vk-2.jpg" alt="A row of Tears posters on a street wall covered with stickers and graffiti" loading="lazy"></figure>
+  </article>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
 <section class="page detail impressum" data-page="impressum" data-title="Impressum" lang="de">
   <header class="head static">
     <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
@@ -1107,7 +1164,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     ['Jer Vuzh', 'jer-vuzh', true], ['Kateryna Tamakhina', 'kateryna-tamakhina', true], ['Luisa Shevchenko', 'luisa-shevchenko', true, true],
     ['Maria Yemelianova', 'maria-yemelianova', true, true], ['nika vertsanova', 'nika-vertsanova', true], ['Nizar Ebrahim', 'nizar-ebrahim', true],
     ['Oleksandra Samoilenko', 'oleksandra-samoilenko', true], ['Olena Kompletova', 'olena-kompletova', true], ['Sofia Chokan', 'sofia-chokan', true, true],
-    ['Sofia Tverdostup', 'sofia-tverdostup', true], ['Veronika Moroz', 'veronika-moroz', true, true], ['Viktoria Malik', 'viktoria-malik', true]
+    ['Sofia Tverdostup', 'sofia-tverdostup', true], ['Veronika Moroz', 'veronika-moroz', true, true], ['Viktoria Malik', 'viktoria-malik', true, true]
   ];
 
   // shared headers
@@ -1258,12 +1315,14 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       return;
     }
     vdoc.hidden = true; vbox.classList.remove('is-doc');
+    vbox.classList.toggle('tall', b.dataset.tall !== undefined);
     if (vid.getAttribute('src') !== b.dataset.video) { vid.src = b.dataset.video; vid.poster = b.dataset.poster || ''; }
     vm.setAttribute('aria-label', b.dataset.label || 'Video');
     vm.hidden = false; vclose.focus();
     const p = vid.play(); if (p) p.catch(() => {});
   });
   vclose.addEventListener('click', closeVideo);
+  stage.addEventListener('keydown', e => { const t = e.target.closest('[role=button][data-video]'); if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); t.click(); } });
   vm.addEventListener('click', e => { if (e.target === vm) closeVideo(); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && !vm.hidden) closeVideo(); });
   addEventListener('hashchange', () => { if (!vm.hidden) closeVideo(); });
