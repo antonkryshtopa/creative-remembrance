@@ -239,6 +239,25 @@ a.dhd:hover .q{color:var(--rose)}
 .vbox video{display:block;width:100%;aspect-ratio:1560/1080;background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5)}
 .vclose{position:absolute;right:0;top:-48px;width:40px;height:40px;background:#d4d3c2 url(assets/close.svg) center/16px no-repeat}
 .vclose:focus-visible{outline:2px solid var(--rose);outline-offset:3px}
+/* the same window as a reader (essays) */
+.vmodal{grid-template-rows:minmax(0,1fr)}
+.vbox.is-doc{width:min(100%,880px);height:100%;min-height:0}
+.vbox.is-doc video{display:none}
+.is-doc .vclose{top:14px;right:22px;z-index:2}
+.vdoc{height:100%;overflow-y:auto;overscroll-behavior:contain;background:#f1eeea;color:#141414;box-shadow:0 20px 60px rgba(0,0,0,.5);
+  padding:clamp(56px,6vw,80px) clamp(20px,6vw,88px) clamp(40px,5vw,72px);font-size:max(17px,calc(18 * var(--u)));line-height:1.45}
+.vdoc[hidden]{display:none}
+.vdoc:focus{outline:none}
+.vdoc h2{font-style:italic;font-size:max(32px,calc(48 * var(--u)));line-height:1;letter-spacing:-.02em;margin:0 0 .25em}
+.vdoc .by{margin:0 0 2em;font-style:italic}
+.vdoc p{margin:0 0 1em}
+.vdoc figure{margin:.3em 0 1.2em}
+.vdoc figure img{display:block;width:100%;height:auto}
+.vdoc figure.l{float:left;width:44%;margin:.35em 1.6em 1em 0}
+.vdoc figure.wide{clear:both;margin:1.6em 0}
+.vdoc .dl{clear:both;margin-top:2em;font-style:italic}
+.vdoc .dl a{border-bottom:1px solid currentColor}
+@media (max-width:599px){.vdoc figure.l{float:none;width:100%;margin:.3em 0 1.2em}.is-doc .vclose{top:10px;right:10px}}
 @keyframes vin{from{opacity:0}}
 button.pj-btn{font-family:inherit;cursor:pointer}
 
@@ -949,6 +968,61 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
 </section>
 
+<section class="page project" data-page="luisa-shevchenko" data-title="Luisa Shevchenko" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name">Luisa Shevchenko</h1>
+    <div class="paras" data-l="en">
+      <p>I’m an emerging artist born in Mariupol, Ukraine, currently living and working in Leipzig, Germany. I work with oil on canvas and mixed media. My practice is built around memory as a fragile and subjective material that remains after the disappearance of physical objects. I’m interested in questions like: why do we save certain things when we can’t save a place? How does an ordinary object become a memory carrier? What makes one thing more important than another?</p>
+    </div><div class="paras" data-l="de"><p>Ich bin eine aufstrebende Künstlerin, geboren in Mariupol, Ukraine, und lebe und arbeite derzeit in Leipzig, Deutschland. Ich arbeite mit Öl auf Leinwand und Mischtechniken. Im Mittelpunkt meiner künstlerischen Praxis steht die Erinnerung als zerbrechliches und subjektives Material, das nach dem Verschwinden physischer Objekte zurückbleibt. Mich interessieren Fragen wie: Warum bewahren wir bestimmte Dinge auf, wenn wir einen Ort nicht retten können? Wie wird ein gewöhnlicher Gegenstand zum Träger von Erinnerungen? Was macht eine Sache wichtiger als eine andere?</p></div><div class="paras" data-l="uk"><p>Я мисткиня родом із Маріуполя, нині живу та працюю в Лейпцигу, Німеччина. Працюю з олійним живописом та в техніці змішаних медіумів. У центрі моєї практики — пам’ять як крихка й суб’єктивна матерія, що лишається після зникнення фізичних об’єктів. Мене цікавить, чому ми зберігаємо одні речі, коли не можемо зберегти місце? Як звичайний предмет стає носієм пам’яті? Що робить одну річ важливішою за іншу?</p></div>
+    <figure class="pj-portrait"><img src="assets/p-luisa-shevchenko.jpg" alt="Luisa Shevchenko" loading="lazy" width="912" height="1170"></figure>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row end">
+      <h2 class="pj-title nowrap">(re)memory</h2>
+      <div class="pj-meta"><p data-l="en">Germany, 2026</p><p data-l="de">Deutschland, 2026</p><p data-l="uk">Німеччина, 2026</p><p data-l="en">Video &amp; Essay</p><p data-l="de">Video & Essay</p><p data-l="uk">Відео та есей</p></div>
+    </div>
+    <div class="pj-btns">
+      <a class="pj-btn" href="https://www.youtube.com/watch?v=8itGE31m_zA" target="_blank" rel="noopener" data-l="en">Open on YouTube</a><a class="pj-btn" href="https://www.youtube.com/watch?v=8itGE31m_zA" target="_blank" rel="noopener" data-l="de">Auf YouTube öffnen</a><a class="pj-btn" href="https://www.youtube.com/watch?v=8itGE31m_zA" target="_blank" rel="noopener" data-l="uk">Відкрити на YouTube</a>
+      <button class="pj-btn" type="button" data-doc="essay-luisa-shevchenko" data-label="Essay: (re)memory" data-l="en">Read Essay</button><button class="pj-btn" type="button" data-doc="essay-luisa-shevchenko" data-label="Essay: (re)memory" data-l="de">Essay lesen</button><button class="pj-btn" type="button" data-doc="essay-luisa-shevchenko" data-label="Essay: (re)memory" data-l="uk">Читати есей</button>
+    </div>
+    <figure class="pj-img" style="aspect-ratio:764/534"><img src="assets/ls-1.jpg" alt="Video still: a woman rests her head on her hand behind a small clay sculpture; subtitle: “For me, it’s something symbolic, as if I’ve taken a piece of my youth with me”" loading="lazy"></figure>
+    <div class="paras" data-l="en">
+      <p>I planned this project as a video museum of memories, in which personal items serve as a starting point for conversations about memory, home, and loss. I live out of Ukraine and interact mainly with people who have also experienced forced migration. This became the starting point for my reflections on home, memory, and loss.</p>
+      <p>During the barcamp, my idea evolved. Following a consultation with my mentor Dasha, inspired by her work and the advice of other participants, I decided to focus on memories of loved ones who are far away or no longer present, as well as places that are impossible to return to. Objects become intermediaries through which participants share their personal experiences, relationships, and feelings.</p>
+    </div><div class="paras" data-l="de"><p>Ursprünglich hatte ich das Projekt als ein Videomuseum der Erinnerungen konzipiert, in dem persönliche Gegenstände zum Ausgangspunkt für Gespräche über Erinnerung, Heimat und Verlust werden. Ich lebe außerhalb der Ukraine und habe hauptsächlich Kontakt zu Menschen, die ebenfalls Flucht und erzwungene Migration erlebt haben. Dies wurde zum Ausgangspunkt meiner Überlegungen zu Heimat, Erinnerung und Verlust.</p><p>Während des Barcamps entwickelte sich meine Idee weiter. Durch ein Beratungsgespräch mit meiner Mentorin Daria, die Inspiration durch ihre Arbeiten und die Ratschläge anderer Teilnehmender beschloss ich, mich auf Erinnerungen an nahestehende Menschen zu konzentrieren, die weit entfernt leben oder nicht mehr da sind, sowie an Orte, an die eine Rückkehr nicht möglich ist. Die Gegenstände werden zu Vermittlern, durch die die Teilnehmenden von ihren persönlichen Erfahrungen, Beziehungen und Gefühlen erzählen.</p></div><div class="paras" data-l="uk"><p>Я задумувала цей проєкт як відеомузей спогадів, у якому особисті предмети стають відправною точкою для розмов про пам’ять, дім і втрату. Я живу за межами України та спілкуюся переважно з людьми, які також пережили вимушену міграцію. Це стало відправною точкою для роздумів про дім, пам’ять і втрату.</p><p>Під час баркемпу моя ідея трохи змінилася. Завдяки консультації з менторкою Дашею, її роботам і порадам інших учасників я вирішила зосередитися на спогадах про близьких людей, які перебувають далеко або яких уже немає поруч, а також про місця, до яких неможливо повернутися. Предмети стають посередниками, через які учасники розповідають про власний досвід, стосунки та відчуття.</p></div>
+    <div class="pj-stack">
+      <figure class="pj-img" style="aspect-ratio:764/534"><img src="assets/ls-2.jpg" alt="Video still: hands around the clay sculpture; subtitle: “This is a sculpture made by my very close friend,”" loading="lazy"></figure>
+      <figure class="pj-img" style="aspect-ratio:764/534"><img src="assets/ls-3.jpg" alt="Video still: hands holding a small pink object; subtitle: “of that period that I associate with home.”" loading="lazy"></figure>
+    </div>
+    <div class="paras" data-l="en">
+      <p>While editing the video, I was looking for topics, I looked for themes that recur in different participants’ stories, intersect, and complement one another. This led to a structure consisting of five chapters: objects, place, feelings, memories and nostalgia, and home. To connect these themes, I added my own reflections, drawing in part on Aleida Assmann’s book Spaces of Memory.</p>
+      <p>I decided to film the objects rather than the participants’ faces because I wanted to focus on the objects themselves and their role in personal stories. I am interested not only in the pain of loss, but also in why revisiting the past, looking through old photographs, and keeping objects connected to people and places can bring us comfort and pleasure. The video leaves certain questions open, and I deliberately refrain from offering definitive answers.</p>
+    </div><div class="paras" data-l="de"><p>Als ich das Video zusammenschnitt, suchte ich nach Themen, die in den Erzählungen verschiedener Teilnehmender wiederkehren, sich überschneiden und einander ergänzen. So entstand eine Struktur aus fünf Kapiteln: Gegenstände, Orte, Gefühle, Erinnerungen und Nostalgie sowie Heimat. Um diese Themen miteinander zu verbinden, fügte ich eigene Überlegungen hinzu, die teilweise auf Aleida Assmanns Buch Erinnerungsräume basieren.</p><p>Ich entschied mich dafür, die Gegenstände statt der Gesichter der Teilnehmenden zu filmen, weil ich die Dinge selbst und ihre Rolle in persönlichen Geschichten in den Mittelpunkt stellen wollte. Mich interessiert nicht nur der Schmerz des Verlusts, sondern auch die Frage, warum es uns Freude bereiten kann, in die Vergangenheit zurückzukehren, alte Fotografien anzusehen und Gegenstände aufzubewahren, die mit Menschen und Orten verbunden sind. Das Video lässt bestimmte Fragen offen, auf die ich bewusst keine endgültigen Antworten geben möchte.</p></div><div class="paras" data-l="uk"><p>Монтуючи відео, я шукала теми, які повторюються в розповідях різних учасників, перетинаються та доповнюють одна одну. Так сформувалася структура з п’яти глав: про предмети, місце, відчуття, спогади та ностальгію, а також дім. Щоб поєднати їх, я додала власні роздуми, частково спираючись на книжку Аляйди Ассман «Простори спогадів».</p><p>Я вирішила знімати предмети замість облич учасників, оскільки хотіла зосередитися саме на речах та їхній ролі в особистих історіях. Мене цікавить не лише біль втрати, а й те, чому нам буває приємно повертатися до минулого, переглядати старі фотографії та зберігати речі, пов’язані з людьми й місцями. У відео залишаються відкриті запитання, на які я свідомо не намагаюся дати остаточних відповідей.</p></div>
+    <figure class="pj-img" style="aspect-ratio:764/534"><img src="assets/ls-4.jpg" alt="Video still: hands holding a small silver object; subtitle: “from a close friend of mine, someone I have so many warm memories with”" loading="lazy"></figure>
+  </article>
+  <template id="essay-luisa-shevchenko">
+    <h2>(re)memory</h2>
+    <p class="by">Essay by Luisa Shevchenko</p>
+    <p>During the BarCamp, although I already had some ideas and notes to work with, I still didn’t have a clear picture of what the final video would look like. On the last day of the BarCamp, I recorded my first interview and after that, I began to understand the interview process better and became more aware of the difficulties I might encounter. The following day, on 1 October, when I was already supposed to be heading home, I decided to stay for another half day to meet other people I knew and record additional interviews. It was an intense and valuable experience. I felt stressed and anxious, but at the same time, it was rewarding to realise that I was working on a project that had already sparked my interest.</p>
+    <figure class="l"><img src="assets/ls-e1.jpg" alt="A small headless clay figure reclining on a wooden table" loading="lazy"></figure>
+    <p>After each interview, I photographed the object the participant had talked about. At that point, I did not yet know how I would use these photographs. They were primarily a reference material that allowed me to examine each object from different angles.</p>
+    <p>When I began working on the project announcement, I decided to use these photographs to create an image for an Instagram post. I arranged the objects into a single composition against a white background and numbered them to create the impression of a catalogue of museum objects or items featured in a magazine. Later, I also used the photographs of the objects for the video cover.</p>
+    <figure class="l"><img src="assets/ls-e2.jpg" alt="A hand holding a round engraved silver locket" loading="lazy"></figure>
+    <p>After completing the first three interviews, I continued filming in Leipzig, where I’m based, and then began editing all the material. I had to listen to all the conversations several times to identify themes that recurred, overlapped, or complemented one another. Altogether, I had recorded more than two hours of footage, so I began cutting the material into shorter segments and gradually shaping it into a shared narrative.</p>
+    <p>By the time I recorded the final interview, I was already very familiar with the previous material. This meant that I could almost immediately recognise where certain fragments of the new conversation might fit. I found it interesting to notice how the participants seemed to complement one another, responding to questions that had emerged during earlier interviews. I had not planned this in advance, so I particularly value the fact that this structure developed naturally.</p>
+    <p>Once I had completed the main edit, I recorded and added a segment featuring my own reflections. Before doing so, I had read a book that helped me, to some extent, bring the video’s themes together. At the same time, I am not entirely satisfied with the literature I chose. Due to limited time, I was unable to find a source that would help me understand and explore all the themes addressed in the video. I therefore decided to leave the video as it is now, with its questions remaining open.</p>
+    <p>Working on the subtitles was another challenging stage. Since the video is in Ukrainian, I first had to transcribe everything the participants said, preserving their pauses and individual ways of speaking. I then translated the text into English in sections, trying to convey the meaning as accurately as possible. I am still not sure whether I have fully preserved the meaning the participants intended to express.</p>
+    <p>Finally, after trying to create the subtitles manually, I used YouTube Studio’s automatic speech recognition feature. I spent an entire evening correcting misrecognised words, punctuation, and some of the timings. After that, I added the English subtitles and edited them to match my own translation, which conveyed the meaning of the conversations more accurately than the automatic translation.</p>
+    <figure class="wide"><img src="assets/ls-e3.jpg" alt="Screenshot of YouTube Studio: editing English subtitles next to the transcript" loading="lazy"></figure>
+    <p>I also plan to add subtitles in other languages so that I can share the work with relatives, friends, and acquaintances who are not sufficiently proficient in English or German. It is important to me that as many people as possible can hear the participants’ stories and learn what their objects mean to them.</p>
+    <p>In addition to the video, I plan to continue working with the photographs of the objects in a series of cyanotypes. My idea is to first create graphic drawings of the objects and then use these images to produce cyanotypes. This will extend the video project into another medium.</p>
+    <p class="dl"><a href="assets/luisa-shevchenko-essay.pdf" target="_blank" rel="noopener">Download PDF</a></p>
+  </template>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
 <section class="page detail impressum" data-page="impressum" data-title="Impressum" lang="de">
   <header class="head static">
     <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
@@ -976,7 +1050,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       </div>
       <div class="pov" id="pov" aria-hidden="true"><figure><img alt=""><figcaption></figcaption></figure></div>
       <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" hidden>
-        <div class="vbox"><button class="vclose" type="button" aria-label="Close video"></button><video controls playsinline preload="none"></video></div>
+        <div class="vbox"><button class="vclose" type="button" aria-label="Close"></button><video controls playsinline preload="none"></video><article class="vdoc" tabindex="-1" hidden></article></div>
       </div>
       <div class="osd" id="osd" aria-live="polite"></div>
     </div>
@@ -1030,7 +1104,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   const lang = () => document.documentElement.dataset.lang || 'en';
   const PEOPLE = [
     ['Alina Taran', 'alina-taran', true, true], ['Daria Zhuravel', 'daria-zhuravel', true, true], ['Dmytro Filatov', 'dmytro-filatov', true],
-    ['Jer Vuzh', 'jer-vuzh', true], ['Kateryna Tamakhina', 'kateryna-tamakhina', true], ['Luisa Shevchenko', 'luisa-shevchenko', true],
+    ['Jer Vuzh', 'jer-vuzh', true], ['Kateryna Tamakhina', 'kateryna-tamakhina', true], ['Luisa Shevchenko', 'luisa-shevchenko', true, true],
     ['Maria Yemelianova', 'maria-yemelianova', true, true], ['nika vertsanova', 'nika-vertsanova', true], ['Nizar Ebrahim', 'nizar-ebrahim', true],
     ['Oleksandra Samoilenko', 'oleksandra-samoilenko', true], ['Olena Kompletova', 'olena-kompletova', true], ['Sofia Chokan', 'sofia-chokan', true, true],
     ['Sofia Tverdostup', 'sofia-tverdostup', true], ['Veronika Moroz', 'veronika-moroz', true, true], ['Viktoria Malik', 'viktoria-malik', true]
@@ -1171,9 +1245,19 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   let vFrom = null;
   const closeVideo = () => { vid.pause(); vm.hidden = true; vFrom && vFrom.focus({ preventScroll: true }); };
   stage.addEventListener('click', e => {
-    const b = e.target.closest('[data-video]');
+    const b = e.target.closest('[data-video],[data-doc]');
     if (!b) return;
     vFrom = b;
+    const vbox = vm.querySelector('.vbox'), vdoc = vm.querySelector('.vdoc');
+    if (b.dataset.doc) {
+      vid.pause();
+      vdoc.replaceChildren(document.getElementById(b.dataset.doc).content.cloneNode(true));
+      vdoc.hidden = false; vbox.classList.add('is-doc');
+      vm.setAttribute('aria-label', b.dataset.label || 'Text');
+      vm.hidden = false; vdoc.scrollTop = 0; vdoc.focus({ preventScroll: true });
+      return;
+    }
+    vdoc.hidden = true; vbox.classList.remove('is-doc');
     if (vid.getAttribute('src') !== b.dataset.video) { vid.src = b.dataset.video; vid.poster = b.dataset.poster || ''; }
     vm.setAttribute('aria-label', b.dataset.label || 'Video');
     vm.hidden = false; vclose.focus();
