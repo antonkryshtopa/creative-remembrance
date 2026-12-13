@@ -175,7 +175,15 @@ a.dhd:hover .q{color:var(--rose)}
 .pj-btn:hover{background:var(--rose)}
 .pj-gallery{position:relative}
 .pj-img{margin:0;overflow:hidden;width:100%}
-.pj-img img{width:100%;height:100%;object-fit:cover}
+.pj-img img,.pj-img video{display:block;width:100%;height:100%;object-fit:cover}
+/* several buttons in a row (Sofiia Chokan) */
+.pj-btns{display:flex;flex-wrap:wrap;gap:calc(10 * var(--u));margin-top:calc(-32 * var(--u))}
+.pj-btns .pj-btn{margin-top:0}
+/* numbered chapter heading */
+.pj-chapter{display:flex;flex-direction:column;gap:calc(40 * var(--u))}
+.pj-ch{display:flex;align-items:baseline;margin:0;font-size:max(24px,calc(32 * var(--u)));line-height:1.1;letter-spacing:-.02em;font-weight:400}
+.pj-ch b{font-weight:400}
+.pj-ch span{flex:0 0 calc(88 * var(--u));font-style:italic;font-size:max(16px,calc(16 * var(--u)))}
 .pj-aside{position:absolute;left:calc(-312 * var(--u));top:calc(162 * var(--u));width:calc(296 * var(--u))}
 .pj-gallery.mid .pj-aside{top:50%;transform:translateY(-50%)}
 .pj-aside.small{left:calc(-207 * var(--u));width:calc(191 * var(--u))}
@@ -373,6 +381,10 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   .pj-meta p:first-child{white-space:nowrap}
   .pj-meta p:last-child{text-align:left}
   .pj-btn{align-self:stretch;text-align:center;margin-top:-20px;padding:12px 20px;font-size:19px}
+  .pj-btns{flex-direction:column;gap:8px;margin-top:-20px}
+  .pj-chapter{gap:24px}
+  .pj-ch{font-size:clamp(24px,6.6vw,28px)}
+  .pj-ch span{flex-basis:44px;font-size:15px}
   .pj-gallery{display:flex;flex-direction:column;gap:12px}
   .pj-aside,.pj-aside.small,.pj-gallery.mid .pj-aside{position:static;transform:none;width:60%;align-self:center}
   .pj-aside.small{width:42%}
@@ -869,6 +881,74 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
 </section>
 
+<section class="page project" data-page="sofia-chokan" data-title="Sofiia Chokan" data-parent="participants">
+  <div class="pbody">
+  <aside class="pj-left">
+    <h1 class="pj-name">Sofiia Chokan</h1>
+    <div class="paras" data-l="en">
+      <p>I'm Sofiia Chokan, a Ukrainian multidisciplinary artist and art director currently living and working in Germany. My creative practice combines photography, video, visual art, and various forms of artistic expression. I enjoy experimenting with different materials and techniques, finding a unique way to bring each idea to life.</p>
+    </div><div class="paras" data-l="de"><p>Ich bin Sofiia Chokan, eine ukrainische multidisziplinäre Künstlerin und Art-Direktorin. Derzeit lebe und arbeite ich in Deutschland. In meiner kreativen Arbeit verbinde ich Fotografie, Video, bildende Kunst und verschiedene künstlerische Ausdrucksformen. Ich experimentiere gerne mit unterschiedlichen Materialien und Techniken und suche für jede Idee nach einer eigenen Form der Umsetzung.</p></div><div class="paras" data-l="uk"><p>Я Софія Чокан, українська мультидисциплінарна мисткиня та артдиректорка. Зараз живу й працюю в Німеччині. У своїй творчості я поєдную фотографію, відео, візуальне мистецтво та різні форми художнього вираження. Мені подобається експериментувати з матеріалами й техніками, знаходячи для кожної ідеї власний спосіб втілення.</p></div>
+    <figure class="pj-portrait"><img src="assets/p-sofia-chokan.jpg" alt="Sofiia Chokan" loading="lazy" width="912" height="1170"></figure>
+  </aside>
+  <article class="pj-body">
+    <div class="pj-title-row end">
+      <h2 class="pj-title two">Memory Room</h2>
+      <div class="pj-meta"><p data-l="en">Germany, 2026</p><p data-l="de">Deutschland, 2026</p><p data-l="uk">Німеччина, 2026</p><p data-l="en">Series of Art Installations</p><p data-l="de">Serie von Kunstinstallationen</p><p data-l="uk">Серія мистецьких інсталяцій</p></div>
+    </div>
+    <div class="pj-btns">
+      <button class="pj-btn" type="button" data-video="assets/wind.mp4" data-poster="assets/wind-poster.jpg" data-label="Video: Wind" data-l="en">Open Video (Wind)</button><button class="pj-btn" type="button" data-video="assets/wind.mp4" data-poster="assets/wind-poster.jpg" data-label="Video: Wind" data-l="de">Video ansehen (Wind)</button><button class="pj-btn" type="button" data-video="assets/wind.mp4" data-poster="assets/wind-poster.jpg" data-label="Video: Wind" data-l="uk">Дивитися відео (Wind)</button>
+      <button class="pj-btn" type="button" data-video="assets/the_unspoken.mp4" data-poster="assets/the_unspoken-poster.jpg" data-label="Video: The Unspoken" data-l="en">Open Video (The Unspoken)</button><button class="pj-btn" type="button" data-video="assets/the_unspoken.mp4" data-poster="assets/the_unspoken-poster.jpg" data-label="Video: The Unspoken" data-l="de">Video ansehen (The Unspoken)</button><button class="pj-btn" type="button" data-video="assets/the_unspoken.mp4" data-poster="assets/the_unspoken-poster.jpg" data-label="Video: The Unspoken" data-l="uk">Дивитися відео (The Unspoken)</button>
+    </div>
+    <figure class="pj-img" style="aspect-ratio:763/573"><img src="assets/sc-1.jpg" alt="White relief on canvas: hair made of threads" loading="lazy"></figure>
+    <div class="paras" data-l="en">
+      <p>Memory Room was my personal artistic exploration of memory and what remained with me from the life I've lived. I rented an empty white room to explore my own memory through artistic experiments over several weeks. Little by little, the room filled with my artworks and reflections, eventually becoming an exhibition.</p>
+      <p>I wanted to understand why some memories stay with me for years while others disappear. Why do certain moments still bring up strong emotions, even when their images have become blurred? I decided to look at my memories as a whole and explore what I want to preserve from everything I've experienced and carry with me into the future.</p>
+      <p>My exploration consisted of three main parts.</p>
+    </div><div class="paras" data-l="de"><p>Memory Room war meine persönliche künstlerische Auseinandersetzung mit Erinnerung und dem, was von meinem gelebten Leben in mir geblieben ist. Ich habe einen leeren, weißen Raum gemietet, um mich über mehrere Wochen hinweg durch künstlerische Experimente mit meiner eigenen Erinnerung auseinanderzusetzen. Nach und nach füllte sich der Raum mit meinen Arbeiten und Gedanken und verwandelte sich schließlich in eine Ausstellung.</p><p>Ich wollte verstehen, warum manche Erinnerungen über viele Jahre bei mir bleiben, während andere verschwinden. Warum lösen bestimmte Momente noch immer starke Gefühle aus, obwohl ihre Bilder bereits verschwommen sind? Ich entschied mich, meine Erinnerungen als Ganzes zu betrachten und herauszufinden, was ich von all dem Erlebten bewahren und mit in die Zukunft nehmen möchte.</p><p>Meine künstlerische Auseinandersetzung bestand aus drei Bereichen.</p></div><div class="paras" data-l="uk"><p>Memory Room — моє особисте мистецьке дослідження пам’яті й того, що залишилося зі мною від прожитого життя. Я орендувала порожню білу кімнату, щоб протягом кількох тижнів досліджувати власну пам’ять через мистецькі експерименти. Поступово кімната наповнилася моїми роботами й роздумами та перетворилася на виставку.</p><p>Я хотіла зрозуміти, чому одні спогади залишаються зі мною на довгі роки, а інші зникають. Чому деякі моменти продовжують викликати сильні почуття, навіть коли їхні образи вже стали розмитими? Я вирішила подивитися на свої спогади як на одне ціле й дослідити, що з усього прожитого хочу зберегти та взяти із собою далі.</p><p>Моє дослідження складалося з трьох напрямів.</p></div>
+    <div class="pj-chapter">
+      <h3 class="pj-ch"><span>1</span><b data-l="en">Everything I Remember</b><b data-l="de">Alles, woran ich mich erinnere</b><b data-l="uk">Усе, що я пам’ятаю</b></h3>
+      <div class="pj-stack">
+        <figure class="pj-img" style="aspect-ratio:764/529"><video class="loop" data-src="assets/sc-v02.mp4" poster="assets/sc-v02.jpg" muted loop playsinline preload="none" aria-label="Two white textile pillows, one embossed with the number 29"></video></figure>
+        <figure class="pj-img" style="aspect-ratio:764/573"><img src="assets/sc-2.jpg" alt="Feet in white plaster shoes with white flowers" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="paras" data-l="en">
+      <p>I collected as many memories from my life as I could—individual moments, stories, and feelings. I wanted to see their overall scale, approximate chronology, and the connections between them. I gave these memories a physical form to show their length, weight, and volume. In this way, something that usually exists only in my mind became tangible.</p>
+      <p>The process of remembering became a way for me to reflect on my life. I noticed new connections, revisited past moments, and discovered things I hadn't noticed before. Two more personal works emerged from these memories.</p>
+      <p><b>Pocket Memory</b> is a small book containing my most precious memories. It's something I want to preserve and carry with me into the future.</p>
+      <p><b>I Remember Myself Alive</b> is a video work about moments when I felt especially alive. It reminds me how I want to live from now on — to feel more, be present in the moment, and stay connected to that feeling of being alive.</p>
+    </div><div class="paras" data-l="de"><p>Ich sammelte so viele Erinnerungen aus meinem Leben wie möglich — einzelne Momente, Geschichten und Gefühle. Ich wollte ihren gesamten Umfang, ihre ungefähre Chronologie und die Verbindungen zwischen ihnen erkennen. Ich gab diesen Erinnerungen eine physische Form, um ihre Länge, ihr Gewicht und ihr Volumen sichtbar zu machen. So wurde etwas, das normalerweise nur in meinem Kopf existiert, greifbar.</p><p>Der Prozess des Erinnerns wurde für mich zu einer Möglichkeit, über mein Leben nachzudenken. Ich entdeckte neue Zusammenhänge, kehrte zu vergangenen Momenten zurück und erkannte Dinge, die mir zuvor nicht aufgefallen waren. Aus diesen Erinnerungen entstanden zwei weitere persönliche Arbeiten.</p><p><b>Pocket Memory</b> ist ein kleines Buch mit meinen wertvollsten Erinnerungen. Es ist etwas, das ich bewahren und mit in die Zukunft nehmen möchte.</p><p><b>I Remember Myself Alive</b> ist eine Videoarbeit über Momente, in denen ich mich besonders lebendig gefühlt habe. Sie erinnert mich daran, wie ich von nun an leben möchte – mehr fühlen, bewusster im Moment sein und mit diesem Gefühl des Lebendigseins verbunden bleiben.</p></div><div class="paras" data-l="uk"><p>Я зібрала якомога більше спогадів зі свого життя — окремі моменти, історії та відчуття. Мені хотілося побачити їхній загальний обсяг, приблизну хронологію та зв’язки між ними. Я надала зібраним спогадам фізичну форму, щоб показати їхню довжину, вагу й об’єм. Так те, що зазвичай існує лише в моїй голові, стало матеріальним.</p><p>Сам процес згадування став для мене способом рефлексії над прожитим. Я помічала нові зв’язки, поверталася до давніх моментів і відкривала щось нове для себе. Із цих спогадів народилися ще дві особисті роботи.</p><p><b>«Кишенькова пам’ять»</b> — маленька книжечка, у якій зібрані найцінніші для мене спогади. Це те, що я хочу зберегти й узяти із собою в майбутнє.</p><p><b>«Я пам’ятаю себе живою»</b> — відеоробота про моменти, коли я особливо сильно відчувала життя. Вона нагадує мені про те, як я хочу жити далі — більше відчувати, бути присутньою в моменті й залишатися живою.</p></div>
+    <div class="pj-chapter">
+      <h3 class="pj-ch"><span>2</span><b data-l="en">What Remains Most Important</b><b data-l="de">Das Wichtigste, was geblieben ist</b><b data-l="uk">Найважливіше, що залишилося</b></h3>
+      <div class="pj-stack">
+        <figure class="pj-img" style="aspect-ratio:764/572"><video class="loop" data-src="assets/sc-v1.mp4" poster="assets/sc-v1.jpg" muted loop playsinline preload="none" aria-label="The artist painting a large blurred landscape on the wall"></video></figure>
+        <figure class="pj-img" style="aspect-ratio:764/574"><video class="loop" data-src="assets/sc-v8.mp4" poster="assets/sc-v8.jpg" muted loop playsinline preload="none" aria-label="A leaf on a green background"></video></figure>
+      </div>
+    </div>
+    <div class="paras" data-l="en">
+      <p>I interviewed myself to understand which places, people, moments, and feelings had left the deepest traces in my memory. I asked myself: What would I like to experience again? Which images had remained the most precious to me?</p>
+      <p>I noticed that sometimes it wasn't one particular memory, but an image made up of many different moments. Two works emerged from this interview.</p>
+      <p>The first is a large, blurred landscape of mountains, sky, light, and real flowers. It's an imaginary place that brings together my most precious memories of nature. The painting doesn't show how these places actually looked, but how they remain in my memory.</p>
+      <p>The second work explores moments and states of being that are especially meaningful to me. While reflecting on them, I noticed that the image of wind appeared in many of my memories. On a white canvas, I created an image of hair using threads that move in a gentle airflow. This work expresses a feeling that connects different moments of my life.</p>
+    </div><div class="paras" data-l="de"><p>Ich führte ein Interview mit mir selbst, um herauszufinden, welche Orte, Menschen, Momente und Gefühle die tiefsten Spuren in meiner Erinnerung hinterlassen hatten. Ich fragte mich: Was würde ich gerne noch einmal erleben? Welche Bilder waren für mich besonders wertvoll geblieben?</p><p>Ich bemerkte, dass es manchmal nicht eine einzelne Erinnerung war, sondern ein Bild, das sich aus vielen verschiedenen Momenten zusammensetzte. Aus diesem Interview entstanden zwei Arbeiten.</p><p>Die erste ist eine große, verschwommene Landschaft aus Bergen, Himmel, Licht und echten Blumen. Es ist ein imaginärer Ort, der meine wertvollsten Erinnerungen an die Natur miteinander verbindet. Das Gemälde zeigt nicht, wie diese Orte tatsächlich ausgesehen haben, sondern wie sie in meiner Erinnerung geblieben sind.</p><p>Die zweite Arbeit beschäftigt sich mit Momenten und inneren Zuständen, die für mich besonders bedeutungsvoll sind. Während ich darüber nachdachte, bemerkte ich, dass das Bild des Windes in vielen meiner Erinnerungen wiederkehrte. Auf einer weißen Leinwand habe ich mit Fäden die Form von Haaren gestaltet, die sich durch einen sanften Luftstrom bewegen. Diese Arbeit drückt ein Gefühl aus, das verschiedene Momente meines Lebens miteinander verbindet.</p></div><div class="paras" data-l="uk"><p>Я провела інтерв’ю із собою, щоб зрозуміти, які місця, люди, моменти та відчуття залишили найглибший слід у моїй пам’яті. Я запитувала себе: що я хотіла б пережити знову? Які образи залишилися для мене найціннішими?</p><p>Я помітила, що іноді це не один конкретний спогад, а образ, складений із багатьох різних моментів. На основі цього інтерв’ю виникли дві роботи.</p><p>Перша — великий розмитий пейзаж із гір, неба, світла й справжніх квітів. Це уявне місце, яке об’єднує мої найцінніші спогади про природу. Картина передає не те, як ці місця виглядали насправді, а те, як вони залишилися в моїй пам’яті.</p><p>Друга — робота про важливі для мене моменти й стани. Розмірковуючи над ними, я помітила, що в багатьох спогадах повторювався образ вітру. На білому полотні я створила образ волосся з ниток, які рухаються під потоком повітря. Ця робота передає відчуття, що об’єднує різні моменти мого життя.</p></div>
+    <div class="pj-chapter">
+      <h3 class="pj-ch"><span>3</span><b data-l="en">Monument to Forgotten Memories</b><b data-l="de">Denkmal für vergessene Erinnerungen</b><b data-l="uk">Пам’ятник забутим спогадам</b></h3>
+      <div class="pj-stack">
+        <figure class="pj-img" style="aspect-ratio:764/573"><video class="loop" data-src="assets/sc-v04.mp4" poster="assets/sc-v04.jpg" muted loop playsinline preload="none" aria-label="A bare tree branch with feathers moving in the wind"></video></figure>
+        <figure class="pj-img" style="aspect-ratio:764/574"><img src="assets/sc-3.jpg" alt="Black and white portrait with flowers in the hair" loading="lazy"></figure>
+      </div>
+    </div>
+    <div class="paras" data-l="en">
+      <p>Sometimes I dream of reliving moments I've already forgotten.</p>
+      <p>I don't know how much has disappeared from my memory. Maybe they were the happiest days, ordinary mornings, unexpected encounters, or someone's words. Monument to Forgotten Memories is a tree with feathers that move gently in the wind.</p>
+      <p>Each feather represents a memory I can no longer recall. It's a monument to everything that was once part of my life but is no longer accessible to my memory. Through the image of the tree, I want to express the feeling that somewhere deep inside me, these forgotten memories are still alive. The work is accompanied by a piano improvisation dedicated to forgotten moments.</p>
+    </div><div class="paras" data-l="de"><p>Manchmal träume ich davon, Momente noch einmal zu erleben, die ich bereits vergessen habe.</p><p>Ich weiß nicht, wie viel aus meiner Erinnerung verschwunden ist. Vielleicht waren es die glücklichsten Tage, gewöhnliche Morgen, zufällige Begegnungen oder die Worte eines Menschen. Das Denkmal für vergessene Erinnerungen ist ein Baum mit Federn, die sich sanft im Wind bewegen.</p><p>Jede Feder steht für eine Erinnerung, an die ich mich nicht mehr erinnern kann. Es ist ein Denkmal für all das, was einmal Teil meines Lebens war, aber für meine Erinnerung nicht mehr zugänglich ist. Durch das Bild des Baumes möchte ich das Gefühl vermitteln, dass diese vergessenen Erinnerungen irgendwo tief in mir weiterleben. Die Arbeit wird von einer Klavierimprovisation begleitet, die den vergessenen Momenten gewidmet ist.</p></div><div class="paras" data-l="uk"><p>Іноді я мрію знову прожити моменти, які вже забула.</p><p>Я не знаю, скільки всього зникло з моєї пам’яті. Можливо, це були найщасливіші дні, звичайні ранки, випадкові зустрічі чи чиїсь слова. «Пам’ятник забутим спогадам» — це дерево з пір’ям, яке легенько рухається від вітру.</p><p>Кожна пір’їна символізує спогад, якого я вже не можу відтворити. Це пам’ятник усьому тому, що колись було частиною мого життя, але більше недоступне моїй пам’яті. Через образ дерева я хочу передати відчуття, що десь глибоко всередині мене ці забуті спогади продовжують жити. Роботу доповнює музична імпровізація на фортепіано, присвячена забутим моментам.</p></div>
+    <p class="pj-quote" data-l="en">Memory Room became my attempt to see my past as a whole, give form to what remains in my memory, and make space for what has already been forgotten.</p><p class="pj-quote" data-l="de">Memory Room wurde zu meinem Versuch, meine Vergangenheit als Ganzes zu betrachten, dem, was in meiner Erinnerung geblieben ist, eine Form zu geben und Raum für das zu schaffen, was bereits vergessen wurde.</p><p class="pj-quote" data-l="uk">Memory Room став моєю спробою побачити своє минуле як одне ціле, надати форму тому, що залишилося в пам’яті, і знайти місце для того, що вже забуто.</p>
+  </article>
+  </div>
+  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+</section>
+
 <section class="page detail impressum" data-page="impressum" data-title="Impressum" lang="de">
   <header class="head static">
     <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
@@ -952,7 +1032,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     ['Alina Taran', 'alina-taran', true, true], ['Daria Zhuravel', 'daria-zhuravel', true, true], ['Dmytro Filatov', 'dmytro-filatov', true],
     ['Jer Vuzh', 'jer-vuzh', true], ['Kateryna Tamakhina', 'kateryna-tamakhina', true], ['Luisa Shevchenko', 'luisa-shevchenko', true],
     ['Maria Yemelianova', 'maria-yemelianova', true, true], ['nika vertsanova', 'nika-vertsanova', true], ['Nizar Ebrahim', 'nizar-ebrahim', true],
-    ['Oleksandra Samoilenko', 'oleksandra-samoilenko', true], ['Olena Kompletova', 'olena-kompletova', true], ['Sofia Chokan', 'sofia-chokan', true],
+    ['Oleksandra Samoilenko', 'oleksandra-samoilenko', true], ['Olena Kompletova', 'olena-kompletova', true], ['Sofia Chokan', 'sofia-chokan', true, true],
     ['Sofia Tverdostup', 'sofia-tverdostup', true], ['Veronika Moroz', 'veronika-moroz', true, true], ['Viktoria Malik', 'viktoria-malik', true]
   ];
 
@@ -1056,6 +1136,12 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     document.querySelectorAll('.page.on').forEach(p => p.classList.remove('on'));
     r.page.classList.add('on');
     stage.scrollTop = 0;
+    // looping clips load only when their page is opened; paused elsewhere
+    document.querySelectorAll('video.loop').forEach(v => { if (!r.page.contains(v)) v.pause(); });
+    r.page.querySelectorAll('video.loop').forEach(v => {
+      if (!v.src) { v.src = v.dataset.src; v.load(); }
+      if (!reduce) v.play().catch(() => {});
+    });
     
     
     pov.classList.remove('show');
