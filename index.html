@@ -154,6 +154,9 @@ a.dhd:hover .q{color:var(--rose)}
 .pbody{display:flex;gap:calc(16 * var(--u));margin-top:calc(104 * var(--u));align-items:flex-start}
 .pj-left{flex:1;position:sticky;top:calc(140 * var(--u));display:flex;flex-direction:column;gap:calc(40 * var(--u))}
 .pj-left .paras{width:max(340px,calc(452 * var(--u)))}
+/* portrait under the bio: phone layout only (Figma mobile frames) */
+.pj-portrait{display:none;margin:0}
+.pj-portrait img{width:100%;height:100%;object-fit:cover}
 .pj-name,.pj-title{font-style:italic;font-size:max(40px,calc(64 * var(--u)));line-height:1;letter-spacing:-.02em}
 .pj-name{white-space:nowrap}
 .pj-body{flex:1;width:calc(764 * var(--u));max-width:calc(920 * var(--u));display:flex;flex-direction:column;gap:calc(72 * var(--u))}
@@ -308,8 +311,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
 
   /* participants */
   .plist{position:static;margin-top:36px;gap:8px 18px;font-size:clamp(28px,7.6vw,34px)}
-  .pov{pointer-events:auto;cursor:pointer}
-  .pov:not(.show){pointer-events:none}
+  .pov{display:none}
   .pov figure{width:min(72vw,380px);height:auto;aspect-ratio:608/780}
   .pov figcaption{left:44%;top:86%;font-size:clamp(26px,7vw,34px)}
 
@@ -359,6 +361,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   .langbar a:hover{color:var(--rose)}
   .pbody{flex-direction:column;margin-top:48px;gap:0}
   .pj-left{order:2;position:static;margin-top:72px;gap:24px}
+  .pj-portrait{display:block;margin-top:24px;width:100%;aspect-ratio:369/473}
   .pj-left .paras{width:auto}
   .pj-name{white-space:normal;font-size:clamp(34px,9vw,42px)}
   .pj-body{flex:auto;width:100%;max-width:none;padding:0;gap:44px}
@@ -705,6 +708,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       <p>Her artistic practice combines documentary methodologies, performance, archival research, and fictional strategies to explore war, youth, memory, and the ways historical transformations shape individual and collective realities. Through moving image and sound, she experiments with the boundaries between the real and the imagined, exploring how different forms of representation shape our understanding of the contemporary world.</p>
       <p>She took part in TBA21’s Nocturnal Walkthroughs at the Thyssen-Bornemisza Museum and was a fellow of Biennale College Blend with her project. Her films have screened at international festivals, her short film Walk was included in the Ukrainian New Wave anthology curated by the Dovzhenko Centre. She is also an alumna of Salzburg Summer Academy, Ji.hlava Academy, the VAC School of Visual Anthropology, and the VdR Development Lab, among others.</p>
     </div><div class="paras" data-l="de"><p>Daria Zhuravel ist eine ukrainische Filmemacherin und Künstlerin in den Bereichen Dokumentarfilm, Spielfilm sowie in interdisziplinären Kunstformen. Sie wurde in Odessa geboren und lebt und arbeitet abwechselnd in Kyjiw und in Europa. Sie hat einen Bachelor-Abschluss in Darstellender Kunst von der I. K. Karpenko-Karyi Nationaluniversität für Theater, Film und Fernsehen in Kyjiw.</p><p>In ihrer künstlerischen Praxis verbindet sie dokumentarische Methoden, Performance, Archivforschung und fiktionale Strategien, um Themen wie Krieg, Jugend und Erinnerung zu untersuchen und zu ergründen, wie historische Transformationsprozesse die individuelle und kollektive Realität prägen. Mithilfe von bewegten Bildern und Ton experimentiert sie mit den Grenzen zwischen Realität und Fiktion und untersucht, wie verschiedene Darstellungsformen unser Verständnis der heutigen Welt beeinflussen.</p></div><div class="paras" data-l="uk"><p>Дар’я Журавель — українська кінорежисерка та мисткиня, яка працює з документальним та ігровим кіно та мультидисциплінарними практиками. Народилася в Одесі, нині живе й працює між Києвом та Європою. Здобула ступінь бакалавра сценічних мистецтв у Київському національному університеті театру, кіно та телебачення імені І. К. Карпенка-Карого. У своїй мистецькій практиці вона поєднує документальні методи, перформанс, роботу з архівами та художній вимисел. У центрі її уваги — теми війни, молоді й пам’яті, а також те, як історичні трансформації впливають на індивідуальну та колективну реальність.</p><p>За допомогою рухомого зображення та звуку вона експериментує з межами між реальним і уявним, досліджуючи, як різні форми репрезентації формують наше розуміння сучасного світу. Вона брала участь у програмі «Nocturnal Walkthroughs» від TBA21 у Музеї Тіссен-Борнеміса та була стипендіаткою Biennale College Blend зі своїм проєктом. Її фільми демонструвалися на міжнародних фестивалях, а короткометражний фільм «Walk» увійшов до антології «Українська нова хвиля», куратором якої виступив Центр імені Довженка. Вона також є випускницею Літньої академії в Зальцбурзі, Академії «Ji.hlava», Школи візуальної антропології VAC та Лабораторії розвитку VdR.</p></div>
+    <figure class="pj-portrait"><img src="assets/p-daria-zhuravel.jpg" alt="Daria Zhuravel" loading="lazy" width="912" height="1170"></figure>
   </aside>
   <article class="pj-body">
     <div class="pj-title-row">
@@ -759,6 +763,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <div class="paras" data-l="en">
       <p>My name is Veronika, and I'm an emerging artist from Ukraine. I explore the intersection of memory, nature, traumatic growth, and heritage through drawings, collages, and multimedia practices.</p>
     </div><div class="paras" data-l="de"><p>Mein Name ist Veronika und ich bin eine aufstrebende Künstlerin aus der Ukraine. In meinen Zeichnungen, Collagen und multimedialen Arbeiten setze ich mich mit der Schnittstelle zwischen Erinnerung, Natur, traumatischem Wachstum und kulturellem Erbe auseinander.</p></div><div class="paras" data-l="uk"><p>Мене звати Вероніка, я мисткиня з України. У своїй практиці я досліджую взаємозв’язки між пам’яттю, природою, травматичним зростанням та спадщиною, звертаючись до малюнка, колажу та мультимедійних форм.</p></div>
+    <figure class="pj-portrait"><img src="assets/p-veronika-moroz.jpg" alt="Veronika Moroz" loading="lazy" width="912" height="1170"></figure>
   </aside>
   <article class="pj-body">
     <div class="pj-title-row end">
@@ -805,6 +810,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       <p>Alina Taran (b. 2001, Kremenchuk, Ukraine) is a Ukrainian photographer working at the intersection of conceptual and documentary photography. Her practice explores memory, identity, family history, and the everyday experiences of Ukrainian civilians during the full-scale war.</p>
       <p>Began practicing photography in 2019 while studying Cultural Animation, with a specialization in directing and photography, at Maria Curie-Skłodowska University in Lublin, Poland. In 2025–2026, she studied at MYPH (Mykolaiv Young Photography School). She became a finalist in the Daily Life category of Slovak Press Photo 2026.</p>
     </div><div class="paras" data-l="de"><p>Alina Taran (geb. 2001 in Kremenchuk, Ukraine) ist eine ukrainische Fotografin, die an der Schnittstelle zwischen konzeptueller und dokumentarischer Fotografie arbeitet. In ihrer Arbeit beschäftigt sie sich mit Erinnerung, Identität, Familiengeschichte(n) und den alltäglichen Erfahrungen der ukrainischen Zivilbevölkerung während des Krieges.</p><p>Sie begann 2019 mit der Fotografie, während sie an der Maria-Curie-Skłodowska-Universität in Lublin, Polen, Kulturmanagement mit den Schwerpunkten Regie und Fotografie studierte. Sie schaffte es unter die Finalist*innen in der Kategorie „Daily Life” (Alltag) des Wettbewerbs „Slovak Press Photo 2026“.</p></div><div class="paras" data-l="uk"><p>Аліна Таран (нар. 2001 р., Кременчук, Україна) — українська фотографка, яка працює на перетині концептуальної та документальної фотографії. У своїй практиці Аліна досліджує пам’ять, ідентичність, сімейну історію та повсякденний досвід українських цивільних під час повномасштабної війни.</p><p>Почала займатися фотографією у 2019 році під час навчання за спеціальністю «Cultural Animation» зі спеціалізацією з режисури та фотографії в Університеті імені Марії Кюрі-Склодовської в Любліні, Польща. У 2025–2026 роках вона навчалася в MYPH (Миколаївській школі молодих фотографів). Стала фіналісткою конкурсу «Slovak Press Photo 2026» у номінації «Повсякденне життя».</p></div>
+    <figure class="pj-portrait"><img src="assets/p-alina-taran.jpg" alt="Alina Taran" loading="lazy" width="912" height="1170"></figure>
   </aside>
   <article class="pj-body">
     <div class="pj-title-row">
@@ -932,6 +938,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   // participants list + photo overlay
   const plist = document.getElementById('plist'), pov = document.getElementById('pov');
   const povImg = pov.querySelector('img'), povCap = pov.querySelector('figcaption');
+  const fineHover = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)');
   for (const [name, slug, photo, page] of PEOPLE) {
     const a = document.createElement('a');
     a.textContent = name;
@@ -939,16 +946,12 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     if (photo) {
       a.dataset.photo = 'assets/p-' + slug + '.jpg';
       a.addEventListener('mouseenter', () => {
+        if (!fineHover.matches) return;
         povImg.src = a.dataset.photo; povCap.textContent = name;
         a.classList.add('hot'); pov.classList.add('show');
       });
       a.addEventListener('mouseleave', () => { a.classList.remove('hot'); pov.classList.remove('show'); });
-      if (!page) a.addEventListener('click', e => {
-        if (!matchMedia('(hover: none)').matches) return;
-        e.preventDefault();
-        povImg.src = a.dataset.photo; povCap.textContent = name; pov.classList.add('show');
-      });
-      new Image().src = a.dataset.photo;
+      if (fineHover.matches) new Image().src = a.dataset.photo;
     }
     plist.append(a);
   }
