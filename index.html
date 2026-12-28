@@ -224,6 +224,26 @@ a.dhd:hover .q{color:var(--rose)}
 .imp-body a{text-decoration:underline}
 .detail.impressum .imp.flow{margin-top:calc(104 * var(--u))}
 
+/* special thanks (Figma 227:220): names zigzag left and right; em sizes keep the pattern when the type hits its minimum */
+.imp-l{display:flex;gap:16px}
+.thanks.on{display:flex;flex-direction:column;min-height:100%}
+.tk-body{margin:calc(88 * var(--u)) 0 0 calc(968 * var(--u));width:max(400px,calc(608 * var(--u)));display:flex;flex-direction:column;gap:max(24px,calc(32 * var(--u)));
+  font-size:max(16px,calc(16 * var(--u)));line-height:1.35}
+.tk-body ul{list-style:none;margin:0;padding:0;font-style:italic;font-size:max(20px,calc(24 * var(--u)));line-height:1}
+.tk-org{display:flex;flex-direction:column;gap:.333em}
+.tk-org li{max-width:12.95em}
+.tk-names{display:flex;flex-direction:column;width:17.92em}
+.tk-names li{margin-bottom:-.167em}
+.tk-names li:nth-child(even){align-self:flex-end;text-align:right}
+.tk-names li:nth-child(2){margin-right:1.25em}
+.tk-names li:nth-child(3){margin-left:1.25em}
+.tk-names li:nth-child(6){margin-right:.83em}
+.tk-names li:nth-child(7){margin-left:.83em}
+.tk-names[data-l=uk] li{margin-bottom:.06em} /* longer names: no overlap between rows */
+.tk-names li:last-child{margin-bottom:0!important}
+.tk-end{max-width:15.7em}
+.thanks .imp.flow{margin-top:auto;padding-top:calc(104 * var(--u))}
+
 /* barcamp */
 .barcamp>*:not(.head){margin-top:calc(var(--gap) * var(--u))}
 .bc-lead{font-size:max(28px,calc(40 * var(--u)));line-height:1.15}
@@ -461,6 +481,11 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   .credits dl div{flex-wrap:wrap;gap:0 10px}
 
   .imp-body{margin:32px 0 0;width:auto}
+  .tk-body{margin:48px 0 0;width:auto;gap:28px}
+  .tk-org{line-height:1.05;gap:.25em}
+  .tk-names{width:auto;max-width:420px}
+  .tk-names li:nth-child(6){margin-right:min(1.7em,calc((100vw - 356px)))}
+  .detail.thanks .imp.flow{margin-top:auto;padding-top:96px}
 
   /* barcamp */
   .barcamp>*:not(.head){margin-top:calc(var(--gap) * .5px)}
@@ -499,14 +524,14 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p data-l="en">In 2026, we brought together 16 young artists and cultural practitioners from Ukraine and Germany to explore topics such as the interpretation of history, civic responsibility, and the role of art, digital archives and (social) media in shaping cultures of remembrance in a time marked by wars and crises.</p><p data-l="de">Mit 16 jungen Künstler*innen und Kulturarbeiter*innen aus der Ukraine und Deutschland befassten wir uns im Jahr 2026 mit Themen wie Geschichtsdeutung, zivilgesellschaftlicher Verantwortung sowie der Rolle von Kunst, digitalen Archiven und (sozialen) Medien in der Erinnerungskultur in einer Zeit, die von Kriegen und Krisen geprägt wird.</p><p data-l="uk">У 2026 році ми зібрали 16 мист_кинь та культурних діяч_ок з України та Німеччини, щоб разом дослідити, як ми інтерпретуємо історію, осмислюємо громадянську відповідальність і яку роль відіграють мистецтво, цифрові архіви та (соціальні) медіа у формуванні культури пам’яті в часи воєн та криз.</p>
     <p data-l="en">Our process included online lectures and discussion sessions, as well as an in-person gathering at a BarCamp in Düsseldorf. Supported by two mentors, all members of the discussion group created their own works. This website presents our collective showcase. The project of ‘Erinnerungsort Alter Schlachthof’, ‘Toler.Space’ and ‘Insha Osvita’ was funded by the Foundation Remembrance, Responsibility and Future (EVZ).</p><p data-l="de">Teil unseres Prozesses waren digitale Vorträge und Diskussionsrunden sowie ein Zusammenkommen beim BarCamp in Düsseldorf. Alle Mitglieder der Diskussionsgruppe haben, betreut von zwei Mentor*innen, ihre eigenen Arbeiten erstellt.  Diese Webseite ist unsere Werkschau.  Das Projekt vom ‘Erinnerungsort Alter Schlachthof’, von ‘Toler.Space’ und ‘Insha Osvita’ wurde von Juni 2026 bis Dezember 2026 von der Stiftung Erinnerung, Verantwortung und Zukunft (EVZ) gefördert.</p><p data-l="uk">Цей проєкт охопив серію онлайн-дискусій та офлайн-зустріч учасниць і учасників у Дюссельдорфі. За підтримки менторів усі учасниці та учасники Creative Remembrance створили свої мистецькі мікропроєкти; цей сайт формує нашу спільну виставку. Проєкт реалізовано «Erinnerungsort Alter Schlachthof», спільно з Київським Освітнім Центром «Простір Толерантності» та ГО «Інша Освіта» за фінансової підтримки Фонду «Пам’ять, відповідальність і майбутнє» (Stiftung Erinnerung, Verantwortung und Zukunft / EVZ Foundation). Проєкт тривав із червня до грудня 2026 року.</p>
   </div>
-  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page sec participants" data-page="participants">
   <div data-hdr></div>
   <div class="tvbox"><img src="assets/tv-participants.webp" alt="Green JVC television showing a laptop in the workshop room" loading="lazy"></div>
   <nav class="plist" id="plist" aria-label="Participants"></nav>
-  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page detail barcamp" data-page="barcamp">
@@ -567,7 +592,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div><div class="paras" data-l="de"><p>Am letzten Tag des Barcamps stellten die Teilnehmer*innen ihre Mikroprojekte vor, erhielten Feedback von Mentor*innen und untereinander und reflektierten darüber, wie unsere individuellen Eindrücke und Erfahrungen durch die Erinnerung miteinander verwoben sind.</p></div><div class="paras" data-l="uk"><p>В останній день баркемпу учасниці й учасники презентували свої мікропроєкти, отримали відгуки від менторів та одне одного, а також поговорили про те, як наші особисті враження й досвіди переплітаються крізь пам’ять і завдяки їй.</p></div>
   </div>
 
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page sec discussion" data-page="discussion-group">
@@ -585,7 +610,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <span class="who">Iryna Eihelson</span>
     <span class="q" data-l="en">Which historical events evoke strong emotions in us, and why? How to take care of yourself when engaging with trauma-related topics while working with remembrance cultures?</span><span class="q" data-l="de">Welche historischen Ereignisse wecken starke Emotionen in uns, und warum? Wie kann man auf sich selbst achten, wenn man sich im Rahmen der Erinnerungskultur mit traumabezogenen Themen auseinandersetzt?</span><span class="q" data-l="uk">Які історичні події викликають у нас сильні емоції та чому? Як турбуватися про себе, працюючи з травматичними темами в контексті культури пам’яті?</span>
   </a>
-  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page detail" data-page="discussion-eva" data-title="Eva Piňosová" data-parent="discussion-group">
@@ -627,7 +652,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       <p class="dtl"><b data-l="en">Date of the discussion</b><b data-l="de">Datum der Diskussion</b><b data-l="uk">Дата дискусії</b><span>07.09.2026</span></p>
     </div>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page detail" data-page="discussion-diana" data-title="Diana Vonnak" data-parent="discussion-group">
@@ -664,7 +689,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       <p class="dtl"><b data-l="en">Date of the discussion</b><b data-l="de">Datum der Diskussion</b><b data-l="uk">Дата дискусії</b><span>28.07.2026</span></p>
     </div>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page detail" data-page="discussion-iryna" data-title="Iryna Eihelson" data-parent="discussion-group">
@@ -688,7 +713,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       <p class="dtl"><b data-l="en">Date of the discussion</b><b data-l="de">Datum der Diskussion</b><b data-l="uk">Дата дискусії</b><span>26.08.2026</span></p>
     </div>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page sec team" data-page="team">
@@ -778,7 +803,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p class="mname">Daria Molokoiedova</p>
   </div>
 
-  <div class="imp"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="daria-zhuravel" data-title="Daria Zhuravel" data-parent="participants">
@@ -835,7 +860,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p class="pj-note">The voice-over text is taken from Sixty Seconds to Swallow, the sixth issue of <b>Solomiya Magazine</b>.</p>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="veronika-moroz" data-title="Veronika Moroz" data-parent="participants">
@@ -881,7 +906,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="alina-taran" data-title="Alina Taran" data-parent="participants">
@@ -917,7 +942,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="maria-yemelianova" data-title="Mariia Yemelianova" data-parent="participants">
@@ -946,7 +971,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="sofia-chokan" data-title="Sofiia Chokan" data-parent="participants">
@@ -1014,7 +1039,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p class="pj-quote" data-l="en">Memory Room became my attempt to see my past as a whole, give form to what remains in my memory, and make space for what has already been forgotten.</p><p class="pj-quote" data-l="de">Memory Room wurde zu meinem Versuch, meine Vergangenheit als Ganzes zu betrachten, dem, was in meiner Erinnerung geblieben ist, eine Form zu geben und Raum für das zu schaffen, was bereits vergessen wurde.</p><p class="pj-quote" data-l="uk">Memory Room став моєю спробою побачити своє минуле як одне ціле, надати форму тому, що залишилося в пам’яті, і знайти місце для того, що вже забуто.</p>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="luisa-shevchenko" data-title="Luisa Shevchenko" data-parent="participants">
@@ -1070,7 +1095,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p class="dl"><a href="assets/luisa-shevchenko-essay.pdf" target="_blank" rel="noopener">Download PDF</a></p>
   </template>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-nostick data-page="viktoria-malik" data-title="Viktoriia Malik" data-parent="participants">
@@ -1112,7 +1137,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <figure class="pj-img" style="aspect-ratio:764/573"><img src="assets/vk-2.jpg" alt="A row of Tears posters on a street wall covered with stickers and graffiti" loading="lazy"></figure>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="nika-vertsanova" data-title="nika vertsanova" data-parent="participants">
@@ -1150,7 +1175,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div><div class="paras" data-l="de"><p>auf diesen fotografien verschränken sich das persönliche und das kollektive, ebenso wie ideologie und alltag. dies untersuche ich auf visueller ebene: auf den spiegeln kontrastiert gewöhnliche kleidung mit militäruniformen. die abgedruckten körperfragmente scheinen sich zu einem einzigen großen körper zusammenzufügen, der sich durch die straße erstreckt und dabei fahnen und parolen in den händen trägt.</p><p>inmitten dieser mir fremden fotografien entdecke ich einen persönlichen punctum. hände, ineinander verschränkt. sofort erinnere ich mich an meinen großvater, genauer gesagt an seine hände, die er auf familienfotos stets in genau dieser haltung zusammenlegte. sein körper spricht nun auf diese weise zu mir über die vergangenheit.</p><p>später möchte ich die spiegel an den ort zurückbringen, an dem die fotografien gefunden wurden – auf die müllcontainer. die weggeworfenen fragmente der fotografien überlagern sich mit den spiegelbildern der vorbeigehenden, mit ihren körpern. sie werden in eine vergangenheit eingeschrieben, von der wir versuchen, uns loszuwerden.</p><p>diese arbeit ist für mich im tandem entstanden. ich danke oleg, mit dem ich die fotografien gefunden habe, für seine gedanken und dafür, dass er diese arbeit mit bedeutungen gefüllt hat. durch seine worte hat er meinen blick auf sich selbst und die eigene vergangenheit sensibler werden lassen. die anzahl der winkel in meinem inneren wird kleiner – meine scherben sind nicht mehr scharf.</p></div><div class="paras" data-l="uk"><p>у цих світлинах особисте переплітається з колективним, як ідеологія з побутом. це я досліджую візуально — на дзеркалах звичайний одяг контрастує з воєнною уніформою, а надруковані частини тіл людей тягнуться стати одним великим, що простягнеться вулицею, несучи в руках прапори й гасла.</p><p>серед цих чужих мені світлин я помічаю особистий пунктум. руки складені в замок. я одразу згадую свого дідуся, а саме його руки, які на сімейних фото завше складались у цю позу. його тіло тепер так промовляє до мене про минуле.</p><p>згодом дзеркала я хочу помістити в місце, де світлини були знайдені — на смітники. викинуті фрагменти світлин накладаються на відображення перехожих, їхні тіла — вони вписані в минуле, якого ми намагаємось позбутись.</p><p>ця робота виникла для мене в тандемі. я дякую за думки та наповнення цієї роботи сенсами олегові, з яким ми знайшли ці світлини. словами він підсвітив для мене чутливіший погляд на себе й своє минуле. кількість кутів всередині мене меншає — мої уламки більше не гострі.</p></div>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="dmytro-filatov" data-title="Dmytro Filatov" data-parent="participants">
@@ -1174,7 +1199,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div><div class="paras" data-l="de"><p>„Deep Cuts“ ist ein experimentelles, konzeptionelles Mini-Album aus den Genres Lo-Fi-Noise und Musique concrète, das Dmytro aus rohen Feldaufnahmen, Archivaufnahmen, Interviews und Sprechgesang komponiert hat. Das Album dreht sich um das Thema subtiler Nostalgie, die durch abstrakte musikalische Elemente erzeugt wird. Es verwendet Archivaufnahmen aus Dmytros Heimatregion und hüllt diese anschließend in Verzerrungen und chaotische Klanglandschaften ein.</p></div><div class="paras" data-l="uk"><p>«Deep Cuts» — це експериментальний концептуальний мініальбом, що поєднує лоу-фай нойз і musique concrète, створений Дмитром на основі польових і архівних аудіозаписів, інтерв’ю та художнього читання. Альбом працює з темою ледь вловимої ностальгії, яку передають абстрактні музичні елементи, та залучає архівні записи з рідного краю Дмитра, які згодом розчиняються у дисторшні та хаотичних звукових ландшафтах.</p></div>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="olena-kompletova" data-title="Olena Kompletova" data-parent="participants">
@@ -1277,7 +1302,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p>How angry are you, from one to ten?</p>
   </template>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="nizar-ebrahim" data-title="Nizar Ebrahim" data-parent="participants">
@@ -1328,7 +1353,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <p class="dl deck-dl"><a href="assets/nizar-ebrahim-what-a-beautiful-memory.pdf" target="_blank" rel="noopener">Download PDF</a></p>
   </template>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-page="oleksandra-samoilenko" data-title="Oleksandra Samoilenko" data-parent="participants">
@@ -1366,7 +1391,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     </div>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page project" data-nostick data-page="nadiezhda-shalenna" data-title="Nadiezhda Shalenna" data-parent="participants">
@@ -1423,7 +1448,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
     <figure class="pj-img" style="aspect-ratio:764/540"><img src="assets/ns-7.jpg" alt="The unfolded work installed on a stand in a stairwell" loading="lazy"></figure>
   </article>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 <section class="page detail impressum" data-page="impressum" data-title="Impressum" lang="de">
@@ -1446,7 +1471,21 @@ button.pj-btn{font-family:inherit;cursor:pointer}
       <h3 class="imp-h">Urheberrecht</h3>
       <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte umgehend entfernen.</p>
   </div>
-  <div class="imp flow"><span>© 2026</span><a href="#impressum">Impressum</a></div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
+</section>
+
+<section class="page detail thanks" data-page="special-thanks">
+  <header class="head static">
+    <div><a class="logo back" href="#home" data-l="en">Back</a><a class="logo back" href="#home" data-l="de">Zurück</a><a class="logo back" href="#home" data-l="uk">Назад</a><nav class="lang" aria-label="Language"><a href="#en" class="on">En</a><a href="#de">De</a><a href="#ua">Ua</a></nav></div>
+    <h1 class="lead" data-l="en">Many people have contributed to this project with their <i>hearts and minds</i>. We are immensely grateful for the time, effort, and trust shown to us by everyone involved in this project.</h1><h1 class="lead" data-l="de">An diesem Projekt haben viele <i>Köpfe und Hände</i> mitgewirkt. Wir sind sehr dankbar für die Zeit, Mühe und das Vertrauen, die uns von allen entgegengebracht wurden, die sich an diesem Vorhaben beteiligt haben.</h1><h1 class="lead" data-l="uk">Цей проєкт відбувся завдяки <i>участі й турботі</i> багатьох людей. Ми щиро вдячні за час, зусилля й довіру, якими ви ділилися з нами впродовж проєкту.</h1>
+  </header>
+  <div class="tk-body">
+    <p data-l="en">Our special thanks go to</p><p data-l="de">Ganz besonderer Dank gilt:</p><p data-l="uk">Особливо дякуємо</p>
+    <ul class="tk-org" data-l="en"><li>EVZ foundation</li><li>Our lecturers: Dr. Diana Vonnák and Dr. Iryna Eihelson</li></ul><ul class="tk-org" data-l="de"><li>Stiftung EVZ</li><li>Unseren Referentinnen<br>Dr. Diana Vonnák und<br>Dr. Iryna Eihelson</li></ul><ul class="tk-org" data-l="uk"><li>Фонду EVZ</li><li>Нашим лекторкам:<br>докторці Діані Воннак<br>і докторці Ірині Ейгельсон</li></ul>
+    <ul class="tk-names" data-l="en"><li>Nahele Schoster</li><li>Sarah Kotsiwos</li><li>Sabine Reimann</li><li>Kateryna Andriichuk</li><li>Anna Gleser &amp;<br>Levke Nissen</li><li>Prof. Fabian Virchow</li><li>Jennifer Bittner</li><li>Prof. Anja Steidinger</li></ul><ul class="tk-names" data-l="de"><li>Nahele Schoster</li><li>Sarah Kotsiwos</li><li>Sabine Reimann</li><li>Kateryna Andriichuk</li><li>Anna Gleser &amp;<br>Levke Nissen</li><li>Prof. Fabian Virchow</li><li>Jennifer Bittner</li><li>Prof. Anja Steidinger</li></ul><ul class="tk-names" data-l="uk"><li>Нагіле Шостер</li><li>Сарі Коцівос</li><li>Сабіне Райман</li><li>Катерині Андрійчук</li><li>Анні Глезер<br>і Левке Ніссен</li><li>Проф. Фабіану Фірхову</li><li>Дженніфер Біттнер</li><li>Проф. Ані Штайдінгер</li></ul>
+    <p class="tk-end" data-l="en">&amp; <i>Anton Kryshtopa</i> for his thoughtful design of this special website.</p><p class="tk-end" data-l="de">&amp; <i>Anton Kryshtopa</i> für das feinsinnige Kreieren dieser besonderen Webseite.</p><p class="tk-end" data-l="uk">та <i>Антону Криштопі</i> за його вдумливий дизайн цього сайту.</p>
+  </div>
+  <div class="imp flow"><span>© 2026</span><div class="imp-l"><a href="#impressum">Impressum</a><a href="#special-thanks" data-l="en">Special Thanks</a><a href="#special-thanks" data-l="de">Danksagung</a><a href="#special-thanks" data-l="uk">Подяки</a></div></div>
 </section>
 
 
@@ -1498,6 +1537,7 @@ button.pj-btn{font-family:inherit;cursor:pointer}
   // channels: section pages and the detail pages that live under them
   const CH = {
     'impressum': { n: 0, name: { en: 'Impressum', de: 'Impressum', uk: 'Impressum' } },
+    'special-thanks': { n: 6, name: { en: 'Special Thanks', de: 'Danksagung', uk: 'Подяки' } },
     'home': { n: 1, name: { en: 'Home', de: 'Start', uk: 'Головна' } },
     'participants': { n: 2, name: { en: 'Participants', de: 'Teilnehmende', uk: 'Учасники' } },
     'discussion-group': { n: 3, name: { en: 'Discussion group', de: 'Diskussionsgruppe', uk: 'Дискусійна група' } },
