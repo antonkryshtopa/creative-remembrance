@@ -1,0 +1,61 @@
+# Автоматичне завантаження сайту на STRATO після кожного push у гілку main.
+# Місце файлу в репозиторії: .github/workflows/deploy.yml
+#
+# Потрібні три секрети (Settings → Secrets and variables → Actions):
+#   SFTP_HOST, SFTP_USER, SFTP_PASSWORD
+#
+# УВАГА: крок завантаження видаляє на сервері файли, яких немає в репозиторії.
+# Використовуйте лише SFTP-доступ зі стартовою папкою /creative-remembrance.
+
+name: Deploy to STRATO
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: # ручний запуск із вкладки Actions
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-strato
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # історія потрібна, щоб відновити дати файлів
+
+      - name: Install lftp
+        run: sudo apt-get update && sudo apt-get install -y lftp
+
+      # Ставить файлам дату останнього коміту, щоб завантажувалися лише змінені.
+      - name: Restore file dates
+        run: |
+          git ls-files -z | while IFS= read -r -d '' f; do
+            touch -d "@$(git log -1 --format=%ct -- "$f")" "$f"
+          done
+
+      - name: Upload via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+        run: |
+          test -f index.html || { echo "index.html не знайдено"; exit 1; }
+          cat > /tmp/deploy.lftp <<EOF
+          set cmd:fail-exit yes
+          set sftp:auto-confirm yes
+          set net:max-retries 2
+          set net:timeout 20
+          open --env-password -u $SFTP_USER sftp://$SFTP_HOST
+          # Запобіжник: зупиняємося, якщо доступ веде в корінь із чужими сайтами
+          glob -a --not-exist WordPress_* STRATO-app* cgi-bi*
+          mirror --reverse --delete --verbose --exclude-glob .git/ --exclude-glob .github/ --exclude-glob .gitignore --exclude-glob README.md --exclude-glob .htaccess --exclude-glob .htpasswd ./ ./
+          bye
+          EOF
+          lftp -f /tmp/deploy.lftp
